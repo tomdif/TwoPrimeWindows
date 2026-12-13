@@ -152,15 +152,23 @@ $$
 $$
 There are two cases.
 
-**Case A.** At some $j\in I$ we have $\epsilon\le t_j(k)\le 1/(2bm)$. Trim once, delete the remaining positions where $t_j(k)\ge1/(2b)$, and trim again. At most $b^2 E_*$ individual deletions are required between trims. On every remaining run before the last trim the centered representatives $z_j$ of $k\cdot x_j$ obey $z_{j+1}=a_jz_j$ over the reals. Hence each position surviving the last trim has $t_j(k)\le 2^{-H}$.
+**Case A.** At some $j\in I$ we have $\epsilon\le t_j(k)< 1/(2m)$. Trim once, delete the remaining positions where $t_j(k)\ge1/(2b)$, and trim again. At most $b^2 E_*$ individual deletions are required between trims. On every remaining run before the last trim the centered representatives $z_j$ of $k\cdot x_j$ obey $z_{j+1}=a_jz_j$ over the reals. Hence each position surviving the last trim has $t_j(k)\le 2^{-H}$.
 
-**Case B.** No such $j$ exists. Discard all runs of length at most $H$. In each longer run discard the positions with $t_j(k)>1/(2bm)$. They form an initial segment, because once $t_j(k)<\epsilon$, the next distance is at most $b\epsilon<1/(2bm)$ and must again be below $\epsilon$. So this operation creates no gaps. At most $b^2m^2E_*$ discarded positions in the longer runs belong to $I^\circ$. The first position of each affected long run is one of these. Allowing the last $H$ positions of each such run, the cost in long runs is at most $(H+1)b^2m^2E_*$.
+**Case B.** No such $j$ exists. Keep exactly
+$$
+                   J=\{j\in I:t_j(k)<\epsilon\}.
+$$
+Smallness persists along each run. If $j\in J$ and $j+1\in I$, then $t_{j+1}(k)\le b\epsilon<1/(2m)$, so the failure of Case A forces $j+1\in J$. This has two consequences. First, each run loses only an initial segment. Second, filtering commutes with trimming,
+$$
+                         J^\circ=J\cap I^\circ.
+$$
+Each position in $I^\circ\setminus J^\circ$ has $t_j(k)\ge1/(2m)$ and so costs at least $1/m^2$ in energy. Thus $|I^\circ|-|J^\circ|\le m^2 E_*$. This counts the cost on the trimmed set directly, including when entire short runs disappear.
 
 Each case leaves $\sum_{j\text{ surviving}} t_j(k)\le1/(8R)$. This is immediate in Case B from $v\epsilon\le1/(8R)$. Both cases delete at least one position.
 
 **Counting these operations.** There are fewer than $R$ applications of (5), even with arbitrary other deletions in between. Otherwise the first $R$ chosen frequencies have distinct subset sums. In an equality of subset sums, the last vector on which they differ would be a signed sum of earlier ones, violating (5) by the triangle inequality on the then current $I$. This gives $2^R\le(2RB+1)^d$, whereas the reverse strict inequality follows from $R=4du$ with $u=\lceil\log_2(8Bd)\rceil$ and $2RB+1\le u2^u+1<2^{4u}$.
 
-Moreover the number $n_A$ of Case A operations is $O_r(d)$. Among their frequencies no nontrivial relation with integer coefficients of magnitude at most $m$ is possible. At the witness position for the last vector with nonzero coefficient, its multiple has distance at least $\epsilon$ because its distance before multiplication was at most $1/(2bm)$. The earlier terms contribute at most $mR2^{-H}\le\epsilon/2$ there. Thus all sums with coefficients $0,\ldots,m$ are distinct and
+Moreover the number $n_A$ of Case A operations is $O_r(d)$. Among their frequencies no nontrivial relation with integer coefficients of magnitude at most $m$ is possible. At the witness position for the last vector with nonzero coefficient, its multiple has distance at least $\epsilon$ because its distance before multiplication was less than $1/(2m)$. The earlier terms contribute at most $mR2^{-H}\le\epsilon/2$ there. Thus all sums with coefficients $0,\ldots,m$ are distinct and
 $$
                        (m+1)^{n_A}\le(2mRB+1)^d.
 $$
@@ -311,14 +319,24 @@ We summarize the rule so the priority of the cases is unambiguous.
 | Otherwise, $t'\ge4t$ | Trim once |
 | Otherwise | Delete the single position specified in Section 6 |
 
-Each step strictly reduces the size of $I$ whenever $|I|\ge D$. For the last count write $u=\log(2v)$. There are $O_{b,r}(du^3)$ individual deletions capable of splitting runs, by (12) and the $O_r(d)$ Case A operations each deleting at most $b^2 E_*$ individual positions. Count a new run only at the start or upon a split into two. An interval shortened at one end remains the same run. Thus the total number of runs ever created, and in particular the number present at any one time, is $O_{b,r}(du^3)$.
+Each step strictly reduces the size of $I$ whenever $|I|\ge D$. Here is a finite count that works before passing to asymptotics.
 
-- There are $O_r(d)$ trims including both trims in Case A. Each costs at most $H=O_{b,r}(u)$ positions per current run. The total is $O_{b,r}(d^2 u^4)$.
-- Short runs discarded in Case B disappear entirely, costing at most $H$ times the total number of runs ever created.
-- The total cost in long runs in Case B is at most $R(H+1)b^2m^2 E_*=O_{b,r}(d^{3/2}u^3)$.
-- Fewer than $D=O_r(d)$ positions remain at termination.
+Let $e(I)=|\{j\in I:j+1\notin I\}|$ be the number of runs. The quantity we pay for at each step is the decrease of $|I^\circ|$. Initially $v\le H+|I^\circ|$, and at termination $|I^\circ|<D$. Three elementary facts give the cost.
 
-Together with the individual deletions, these estimates give $v\ll_{b,r}d^2\log^4(2v)$. To remove $v$ from the logarithm, first use $\log^4(2v)\ll v^{1/2}$ to get $v\ll_{b,r}d^4$. Substitution gives (1).
+1. Trimming cannot increase $e(I)$ and reduces $|I^\circ|$ by at most $H e(I)$. In fact every right endpoint after trimming, shifted by $H$, is an original right endpoint.
+2. Erasing one position creates at most one new right endpoint and removes at most $H+1$ members of $I^\circ$. Only windows containing the erased position are affected.
+3. Case B creates no right endpoints and costs at most $m^2 E_*$, by Section 3.
+
+Let $T$ bound the number of Case A steps, $U\ge b^2 E_*$ be an integer and $N$ bound the number of single-position steps from (12). The run count at each intermediate stage is at most $Q_*=1+N+(T+1)U$. There are at most $2D+1$ trims outside Case A by (7), since $2^{-D}\le M(I)t\le D$. Consequently
+$$
+\begin{aligned}
+v\le H+D &+ Rm^2 U + T\big(2H Q_*+(H+1)U\big)\\
+          &+(2D+1)H Q_*+N(H+1).
+\end{aligned}
+$$
+The first term on the right after $H+D$ pays for all Case B steps. The second pays for two trims and up to $U$ erasures at every Case A step. The last two terms pay for the regular steps.
+
+Taking $u=\log(2v)$ gives $T=O_r(d)$, $U=O_{b,r}(u)$, $Q_*=O_{b,r}(du^3)$, $H=O_{b,r}(u)$ and $v\ll_{b,r}d^2u^4$. To remove $v$ from the logarithm, first use $\log^4(2v)\ll v^{1/2}$ to get $v\ll_{b,r}d^4$. Substitution gives (1).
 
 ## 8. Cost at cuts
 
@@ -370,7 +388,7 @@ Inverting the preceding polynomial estimates proves both assertions. For (14) on
 
 ### What has been formalized
 
-Lean checks the finite kernel construction, (3), (4) and the passage from failure of (5) to the two score levels in Section 4. The proofs use only finite sums and real lifts of the torus points. The record and selection arguments in Sections 5 and 6 are also formalized. The sparse operations of Section 3, the final accounting in Section 7 and the asymptotic applications still use written proofs.
+Lean checks the complete finite argument through the displayed inequality in Section 7. In `Budget.find_return` the only assumptions beyond the equations of the orbit, dimension and radius are explicit numerical inequalities. The parameter choices giving (1) and the asymptotic applications still use written proofs.
 
 | Part of the argument | Lean file |
 |---|---|
@@ -379,6 +397,7 @@ Lean checks the finite kernel construction, (3), (4) and the passage from failur
 | The mean over the power set, (4) and the score hypotheses | [ReturnMean](TwoPrimeWindows/ReturnMean.lean), `Kernel.start` and `Kernel.regular` |
 | Binomial coefficients, complete grid and short average | [ReturnTrig](TwoPrimeWindows/ReturnTrig.lean) and [ReturnAverage](TwoPrimeWindows/ReturnAverage.lean) |
 | Decay and the product polynomial in (2) | [ReturnTail](TwoPrimeWindows/ReturnTail.lean) and [ReturnTensor](TwoPrimeWindows/ReturnTensor.lean), `Trig.positive_kernel` |
+| The two sparse operations and the two counting bounds | [ReturnPacking](TwoPrimeWindows/ReturnPacking.lean) and [ReturnSparse](TwoPrimeWindows/ReturnSparse.lean) |
 | Score comparison, threshold exponent and doubling at a trim | [ReturnSpectrum](TwoPrimeWindows/ReturnSpectrum.lean) and [ReturnExponent](TwoPrimeWindows/ReturnExponent.lean) |
 | Total weight in (10) and the condition on the number of nonzero entries | [ReturnRecords](TwoPrimeWindows/ReturnRecords.lean) |
 | Comparison to a minimum-energy member, class bound and the probability estimate from the records | [ReturnClasses](TwoPrimeWindows/ReturnClasses.lean) and [ReturnProbability](TwoPrimeWindows/ReturnProbability.lean) |
@@ -389,6 +408,8 @@ Lean checks the finite kernel construction, (3), (4) and the passage from failur
 | One selection working throughout a nested family and disjoint layers | [ReturnLayers](TwoPrimeWindows/ReturnLayers.lean) |
 | The forward rule and the invariant at every prefix | [ReturnHistory](TwoPrimeWindows/ReturnHistory.lean) |
 | Separation of the subset sums in the torus and the combined bound | [ReturnTorus](TwoPrimeWindows/ReturnTorus.lean) |
+| Trimming and the count of right endpoints | [ReturnEnds](TwoPrimeWindows/ReturnEnds.lean) |
+| The two regular operations and the complete finite bound | [ReturnCounters](TwoPrimeWindows/ReturnCounters.lean) and [ReturnBudget](TwoPrimeWindows/ReturnBudget.lean), `Budget.finite` and `Budget.find_return` |
 
 In the namespace `TwoPrimeWindows.Returns`, `History.advance` chooses the next deletion assuming a common distribution on the currently available positions. It makes no assumption on the future history. The theorem `torus_history_bound` gives the following precise version of (12). Take $1\le 2^u\delta$ and $v+1\le 2^t$. Then
 $$

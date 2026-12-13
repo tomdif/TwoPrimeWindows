@@ -1,0 +1,104 @@
+module
+public import TwoPrimeWindows.ReturnSelection
+public import TwoPrimeWindows.ReturnSparse
+
+/-!
+# Counters for the two operations at regular inputs
+
+Both counters can be restricted to an arbitrary subset of the
+remaining positions. Thus a trim can be followed by any number of
+other operations before the next doubling comparison.
+-/
+@[expose] public section
+namespace TwoPrimeWindows.Returns
+
+open Finset
+noncomputable section
+
+variable {d H D r l t q u w n b B v L : ℕ} {I J V : Finset ℕ}
+    {E δ a : ℝ} {x : ℕ → Fin d → ℝ} {K : Kernel d}
+
+structure TrimCount (K : Kernel d) (x : ℕ → Fin d → ℝ)
+    (D : ℕ) (E : ℝ) (I : Finset ℕ) (l : ℕ) : Prop where
+  limit : l ≤ 2*D+1
+  future : ∀ J ⊆ I, ∀ q, (K.spectrum x).Level J (K.reserve x J) E q →
+    (2:ℝ)^l * (1/2:ℝ)^D ≤ K.reserve x J * q
+
+lemma TrimCount.start (hl : K.Localized D r) : TrimCount K x D E I 0 := by
+  refine ⟨by omega,?_⟩
+  intro J _ q hq
+  have h := K.reserve_min hl x J
+  have hm : 0 ≤ (1/2:ℝ)^D := by positivity
+  rw [pow_zero,one_mul]
+  exact (show (1/2:ℝ)^D ≤ K.reserve x J by linarith only [h,hm]).trans
+    (le_mul_of_one_le_right (by linarith only [h,hm]) (by exact_mod_cast hq.pos))
+
+lemma TrimCount.mono (h : TrimCount K x D E I l) (hs : J ⊆ I) : TrimCount K x D E J l :=
+  ⟨h.limit,fun A ha => h.future A (ha.trans hs)⟩
+
+lemma TrimCount.advance (h : TrimCount K x D E I l)
+    (hr : (K.spectrum x).Regular I (trim H I) D (K.reserve x I) E)
+    (ht : (K.spectrum x).Level I (K.reserve x I) E t) (htD : t < D)
+    (hq : (K.spectrum x).Level (trim H I) (K.reserve x I) E q) (hh : 4*t ≤ q) :
+    TrimCount K x D E (trim H I) (l+1) := by
+  have hu := h.future I subset_rfl t ht
+  constructor
+  · have hD : (2:ℝ)^l * (1/2:ℝ)^D ≤ (D:ℝ) := hu.trans
+      ((mul_le_of_le_one_left (Nat.cast_nonneg _) (K.reserve_le x I)).trans
+        (by exact_mod_cast htD.le))
+    rw [div_pow,one_pow,mul_one_div,div_le_iff₀ (by positivity)] at hD
+    have h₂ : D ≤ 2^D := (Nat.lt_two_pow_self).le
+    have hh' : 2^l ≤ 2^(D+D) := by
+      rw [pow_add]
+      apply le_trans _ (Nat.mul_le_mul_right _ h₂)
+      exact_mod_cast hD
+    have : l ≤ D+D := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp hh'
+    omega
+  intro A ha e he
+  rw [pow_succ',mul_assoc]
+  exact (mul_le_mul_of_nonneg_left hu (by norm_num : (0:ℝ) ≤ 2)).trans
+    (Spectrum.trim_doubles hr hq hh he ha
+      (K.reserve_mono (ha.trans (trim_sub ..)) x))
+
+def SingleCount (x : ℕ → Fin d → ℝ) (δ : ℝ) (V : Finset ℕ)
+    (H u L : ℕ) (I : Finset ℕ) (n : ℕ) : Prop :=
+  ∃ S W, History (Approx x δ) V H (d*u) L S W n ∧
+    (∀ T ∈ S, trim H I ⊆ T) ∧ Disjoint I W
+
+lemma SingleCount.start : SingleCount x δ V H u L I 0 :=
+  ⟨∅,∅,.start,by simp,by simp⟩
+
+lemma SingleCount.mono (h : SingleCount x δ V H u L I n) (hs : J ⊆ I) :
+    SingleCount x δ V H u L J n := by
+  obtain ⟨S,W,h,ht,hd⟩ := h
+  exact ⟨S,W,h,fun T hT => (trim_mono H hs).trans (ht _ hT),hd.mono_left hs⟩
+
+lemma SingleCount.limit (h : SingleCount x δ V H u L I n)
+    (hu : 1 ≤ ((2^u : ℕ):ℝ)*δ) (hw : V.card+1 ≤ 2^w) :
+    n < 2048*(w*(d*u*L)+(2*H+1)*(d*u*L)+1) := by
+  obtain ⟨S,W,h,_⟩ := h
+  exact torus_history_bound h hu hw
+
+theorem SingleCount.advance (h : SingleCount x δ V H u L I n)
+    (o : Orbit x b) (hs : K.Supported B) (hv : V.card ≤ v)
+    (hi : I ⊆ V) (p : Precision d B H v δ) (c : RecordBounds v b L E a)
+    (hr : (K.spectrum x).Regular I (trim H I) D (K.reserve x I) E)
+    (ht : (K.spectrum x).Level I (K.reserve x I) E t)
+    (hq : (K.spectrum x).Level (trim H I) (K.reserve x I) E q) (hh : q < 4*t) :
+    ∃ j ∈ I, SingleCount x δ V H u L (I.erase j) (n+1) := by
+  obtain ⟨S,W,h,ht',hd⟩ := h
+  obtain ⟨j,hj,ha⟩ := advance_orbit o (K.models hs x) hv hi p c
+    (K.centered x) hr.pos ht hq hh h ht' hd
+  refine ⟨j,hj,insert (trim H I) S,insert j W,ha,?_,?_⟩
+  · intro T hT
+    apply (trim_mono H (erase_subset j I)).trans
+    rcases mem_insert.mp hT with rfl|hy
+    · exact subset_rfl
+    exact ht' T hy
+  · rw [disjoint_left]
+    intro l hl hw
+    obtain ⟨hne,hli⟩ := mem_erase.mp hl
+    exact (mem_insert.mp hw).elim hne (fun h => disjoint_left.mp hd hli h)
+
+end
+end TwoPrimeWindows.Returns
