@@ -20,7 +20,7 @@ Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for de
 
 ## Results added after the main paper
 
-[A bounded additive error is impossible](SECOND_ORDER.md) settles the first question on page 37. The compactness argument gives arbitrarily many savings in a finite packing. A second proof using product measures gives the stronger conclusion about the size of the counterexample set. Both are written proofs.
+[A bounded additive error is impossible](SECOND_ORDER.md) settles the first question on page 37. The compactness argument gives arbitrarily many savings in a finite packing. A second proof using product measures gives the stronger conclusion about the size of the counterexample set. The [first theorem and the unconditional corollary](TwoPrimeWindows/SecondOrder.lean) are proved in Lean. The [formalization guide](SECOND_ORDER.md#scope-of-verification) maps each intermediate claim to its proof. The continuum strengthening uses product measures and remains a written proof.
 
 [The gap law](GAP_LAW.md) proves the sharp relation between the approximation exponent and the largest relative gap, and computes both joint dimensions. [Structure](scripts/check_gap_structure.py) certifies the finite inputs for all 19 sharp squares. [Cubic example](scripts/check_cubic_windows.py) checks a repeating path using actual residues independently of the graph traversal. [StripGaps](TwoPrimeWindows/StripGaps.lean) formally proves the two finite implications and the rational-slope criterion for fixed rigid middle-third strips. The general graph and dimension theorems have written proofs.
 

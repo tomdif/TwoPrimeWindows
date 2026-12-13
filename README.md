@@ -23,6 +23,8 @@ $$
 $$
 In particular no schedule works with $\log_s X+O(1)$ tests, since a logarithmic count implies summable reciprocals. If the surplus stays bounded above even on a subsequence and the reciprocals are summable, continuum many nonrational profiles pass **all** tests. The remaining question is how slowly the extra cost can grow.
 
+[Lean proof of divergence and impossibility](TwoPrimeWindows/SecondOrder.lean) · [What is formalized](SECOND_ORDER.md#scope-of-verification) · [Axiom audit](checks/lean.txt)
+
 ## How much information survives?
 
 Test the middle third at $2^h B^j$, for $0\le h\le L$ in every row $j$, with $B\ge2$ even. Eventual avoidance forces a common integer in the base-$B$ system exactly when $3\cdot2^L>B$. When equality holds, **one independent bit per step** survives. In general a nonzero strict interior representative has exactly

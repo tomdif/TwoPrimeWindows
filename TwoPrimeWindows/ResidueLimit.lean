@@ -13,9 +13,9 @@ The profile at unrelated moduli is left unspecified.
 open Filter
 namespace LocalTransfer.Dyadic.Profile
 
-theorem residue_limit (v : ℕ → ℤ) :
-    ∃ x : Profile, ∀ (n : ℕ), 0 < n → ∀ (a : ℤ),
-      (∃ K, ∀ k ≥ K, (n:ℤ) ∣ v k - a) → x.represents n a := by
+/-- Residues of a sequence can be realized simultaneously, each infinitely often. -/
+theorem residue_cluster (v : ℕ → ℤ) :
+    ∃ x : Profile, ∀ (n : ℕ), 0 < n → ∀ K : ℕ, ∃ k ≥ K, x.represents n (v k) := by
   classical
   let f := Ultrafilter.of (atTop : Filter ℕ)
   have hv (n : ℕ) : ∃ b : ℤ, 0 < n → ∀ᶠ k in f, (n:ℤ) ∣ v k - b := by
@@ -34,11 +34,20 @@ theorem residue_limit (v : ℕ → ℤ) :
     obtain ⟨k,hk,hl⟩ := ((hw m hm).and (hw n hn)).exists
     simpa using dvd_sub hk (dvd_trans (show (m:ℤ) ∣ (n:ℤ) by exact_mod_cast h) hl)
   refine ⟨⟨w,agree⟩,?_⟩
-  rintro n hn a ⟨K,hK⟩
+  intro n hn K
   have h : ∀ᶠ k in f, K ≤ k := (eventually_ge_atTop K).filter_mono
     (Ultrafilter.of_le (atTop : Filter ℕ))
   obtain ⟨k,hk,hl⟩ := ((hw n hn).and h).exists
-  change (n:ℤ) ∣ a - w n
+  exact ⟨k,hl,hk⟩
+
+theorem residue_limit (v : ℕ → ℤ) :
+    ∃ x : Profile, ∀ (n : ℕ), 0 < n → ∀ (a : ℤ),
+      (∃ K, ∀ k ≥ K, (n:ℤ) ∣ v k - a) → x.represents n a := by
+  obtain ⟨x,hx⟩ := residue_cluster v
+  refine ⟨x,?_⟩
+  rintro n hn a ⟨K,hK⟩
+  obtain ⟨k,hl,hk⟩ := hx n hn K
+  unfold represents at hk ⊢
   simpa using dvd_sub hk (hK k hl)
 
 theorem residue_chain {q : ℕ → ℕ} (hp : ∀ i, 0 < q i)

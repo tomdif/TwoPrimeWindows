@@ -156,4 +156,19 @@ Taking $n\to\infty$ contradicts positive measure. Therefore $K$ is uncountable. 
 
 ## Scope of verification
 
-These are written arguments. The first proof uses Baire's theorem, compactness and finite averaging. The strengthening additionally uses standard facts about Haar probability, product measures and uncountable compact metric spaces. Neither argument supplies a rate at which the surplus must grow.
+The first theorem and the unconditional no-bounded-cost corollary are formalized. The integer form in [SecondOrder.lean](TwoPrimeWindows/SecondOrder.lean) is
+$$
+             \forall K\in\mathbb N\ \exists L\ \forall X\ge L,\qquad
+                        KX<s^{N(X)}.
+$$
+Taking logarithms gives the stated limit. The hypothesis `Rigid` only asks that every profile passing **all** tests be ordinary. The hypothesis `SummableTails` is the finite Cauchy criterion. For every integer $c\ge0$, some $Y\ge c$ gives $\sum_{Y<q\le X,\,q\in\mathcal Q}c/q\le1/2$ for all $X$. The corollary `no_bounded_cost` has no reciprocal hypothesis and gives a violation above any cutoff.
+
+| Step | Lean proof |
+|---|---|
+| Isolation and finite witnesses | [CostIsolation](TwoPrimeWindows/CostIsolation.lean) constructs nested residue classes in place of Baire's theorem. [ResidueLimit](TwoPrimeWindows/ResidueLimit.lean) extracts a cluster point for the finite witness. |
+| Ordinary and strict packing | [CostPacking](TwoPrimeWindows/CostPacking.lean) counts grid points in **closed** arcs. The extra endpoint gives $\#R\,(q+1)\le sq$ for a set $R$ of separated residues. |
+| Repetition and final uniqueness | [CostSelection](TwoPrimeWindows/CostSelection.lean) keeps track of every witness cutoff and the surviving integer shifts. |
+| Finite estimate | [CostEstimate](TwoPrimeWindows/CostEstimate.lean) bounds the relative loss of a product by the sum of the losses. With $k$ savings and total loss at most $1/2$ it gives $Xs^k<4sM(s-1)^k s^{N(X)}$. |
+| Divergence and corollary | [SecondOrder](TwoPrimeWindows/SecondOrder.lean) uses an elementary power inequality and a telescoping reciprocal bound. |
+
+See the [axiom audit](checks/lean.txt). The continuum alternative in the second half of this note remains a written proof. Neither argument supplies a general rate at which the surplus must grow.

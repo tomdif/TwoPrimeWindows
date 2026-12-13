@@ -5,6 +5,7 @@ public import TwoPrimeWindows.RadixBlock
 public import TwoPrimeWindows.FourReadings
 public import TwoPrimeWindows.StripGaps
 public import TwoPrimeWindows.Cubic
+public import TwoPrimeWindows.SecondOrder
 
 /-!
 # Two-prime windows
@@ -47,3 +48,13 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Cubic.entry
 #print axioms TwoPrimeWindows.Cubic.failed_block
 #print axioms TwoPrimeWindows.Cubic.reset
+
+#print axioms residue_cluster
+#print axioms Cost.isolation
+#print axioms Cost.Base.witness
+#print axioms Cost.arc_packing
+#print axioms Cost.strict_packing
+#print axioms Cost.Base.savings
+#print axioms Cost.Savings.estimate
+#print axioms Cost.second_order
+#print axioms Cost.no_bounded_cost
