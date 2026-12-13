@@ -14,6 +14,7 @@ public import TwoPrimeWindows.ReturnSelection
 public import TwoPrimeWindows.ReturnTensor
 public import TwoPrimeWindows.ReturnBudget
 public import TwoPrimeWindows.ReturnTheorem
+public import TwoPrimeWindows.MarkedOne
 
 /-!
 # Two-prime windows
@@ -157,3 +158,20 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.mixed_digits
 #print axioms TwoPrimeWindows.Returns.binary_digits
 #print axioms TwoPrimeWindows.Returns.detector_bound
+
+#print axioms TwoPrimeWindows.Marked.digit
+#print axioms TwoPrimeWindows.Marked.pool
+#print axioms TwoPrimeWindows.Marked.upper
+#print axioms TwoPrimeWindows.Marked.gap_lower
+#print axioms TwoPrimeWindows.Marked.lower
+#print axioms TwoPrimeWindows.Marked.Slim.step
+#print axioms TwoPrimeWindows.Marked.slim
+#print axioms TwoPrimeWindows.Marked.full_grid
+#print axioms TwoPrimeWindows.Marked.two_lists
+#print axioms TwoPrimeWindows.Marked.extended
+#print axioms TwoPrimeWindows.Marked.grid_upper
+#print axioms TwoPrimeWindows.Marked.real_upper
+#print axioms TwoPrimeWindows.Marked.two_intervals
+#print axioms TwoPrimeWindows.Marked.full_closed
+#print axioms TwoPrimeWindows.Marked.one_grid
+#print axioms TwoPrimeWindows.Marked.one_real

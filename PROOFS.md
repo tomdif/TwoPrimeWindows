@@ -4,6 +4,8 @@ Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for de
 
 **Current upper bound.** [Recognition with cube-root overhead](TREE.md) improves on the original construction in the paper. The [combined Lean theorem](TwoPrimeWindows/TreeLower.lean) proves recognition on all profiles, an explicit upper bound at every cutoff and a matching lower bound for this schedule. The [module guide](TREE.md#what-lean-proves) lists the intermediate results. It settles the limiting ratio in the [ternary criterion](TERNARY.md). The [independent integer checks](scripts/check_tree.py) cover finite instances.
 
+**A fixed denominator.** [Marked positions](MARKERS.md) gives a two-interval packing, a list of probes for an unrestricted grid, and the effect of adding a single leading zero. See the [Lean proof for one mark](TwoPrimeWindows/MarkedOne.lean), [module guide](MARKERS.md#4-verification) and [integer checks](checks/marked.txt).
+
 **Restricted digits.** The [near-quadratic return theorem](QUADRATIC.md) proves that the number of multipliers has exponent $1/2$. The optimal surplus under bounded average extras has exponent $1/3$ in $\log X$ for prime power bases. Both statements allow logarithmic factors. See also the [shorter cubic proof](RETURNS.md) and the [independent search](scripts/check_returns.py) for three versions of the finite problem. The [Lean proof](TwoPrimeWindows/ReturnTheorem.lean) covers the Fourier kernel, both frequency packings, the choice of deletions and the numerical inequalities giving the length bound with an explicit constant. See the [module guide](QUADRATIC.md#what-has-been-formalized).
 
 ## Results in reading order

@@ -49,6 +49,18 @@ For a point in $d$ dimensions repeatedly multiplied by integers between $2$ and 
 
 The logarithmic gap and the unrestricted optimum remain open. Lean proves the [near-quadratic theorem and the length bound for detectors](TwoPrimeWindows/ReturnTheorem.lean) with an [explicit constant](QUADRATIC.md#an-explicit-version-checked-in-lean). The asymptotic applications at cuts have written proofs.
 
+## How much does one digit of precision buy?
+
+Write the numbers from $1$ to $s^{2h+1}-1$ in base $s\ge3$. Keep those whose middle digit is below $s-1$. Choose coordinates $y_i$ so every retained number $k$ satisfies $\|k y_i\|\ge1/s$ for at least one $i$.
+
+| Denominator | Minimum number of coordinates |
+|---|---:|
+| $s^{2h+1}$ | exactly $2h+1$ |
+| $s^{2h+2}$ | $h+O_s(\log(2+h))$ |
+| Arbitrary real coordinates | $h+O_s(\log(2+h))$ |
+
+Thus one extra digit of precision can halve the dimension asymptotically. [Proof for arbitrary marked positions](MARKERS.md) · [Lean theorem](TwoPrimeWindows/MarkedOne.lean) · [Integer checks](checks/marked.txt)
+
 ## How much information survives?
 
 Test the middle third at $2^h B^j$, for $0\le h\le L$ in every row $j$, with $B\ge2$ even. Eventual avoidance forces a common integer in the base-$B$ system exactly when $3\cdot2^L>B$. When equality holds, **one independent bit per step** survives. In general a nonzero strict interior representative has exactly

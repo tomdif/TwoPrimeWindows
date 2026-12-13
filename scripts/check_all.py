@@ -16,6 +16,7 @@ NAMES = (
     "cuts",
     "tree",
     "returns",
+    "marked",
     "row_information",
     "finite_rectangles",
     "general_windows",
