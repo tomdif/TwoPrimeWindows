@@ -82,22 +82,32 @@ theorem eventually_strict (hs : 0 < s) (pos : ∀ q ∈ Q, 0 < q)
   exact he (endpoints hs (pos _ hq) (pos _ hr) (hM r hr (by omega))
     (hL r hr (by omega)) ht)
 
-namespace Schedule
+/-- A sequence of finite lists with a common divisor growing at
+least as i factorial. The entry condition allows the same signed
+integer to be propagated from any sufficiently late list. -/
+structure Series (s : ℕ) where
+  cut : ℕ → ℕ
+  tests : ℕ → Finset ℕ
+  segment : ∀ i, Segment i.factorial (cut i) (cut (i+1)) (tests i)
+  enter : ∀ i (x : Profile), clear x s (tests i) → ∃ a : ℤ, x.represents (cut (i+1)) a ∧
+    s*a.natAbs < cut (i+1) ∧ ∀ z : ℤ, x.represents (cut i) z → s*z.natAbs < cut i → z = a
 
-variable (S : Schedule s)
+namespace Series
+
+variable (S : Series s)
 
 def moduli : Set ℕ := {q | q=S.cut 0 ∨ ∃ i, q ∈ S.tests i}
 
 lemma positive (q : ℕ) (hq : q ∈ S.moduli) : 0 < q := by
   rcases hq with he|⟨i,h⟩
-  · rw [he]; exact (S.stage 0).toSegment.start
-  · exact Nat.zero_lt_of_lt ((S.stage i).holds q h).1
+  · rw [he]; exact (S.segment 0).start
+  · exact Nat.zero_lt_of_lt ((S.segment i).holds q h).1
 
-lemma increasing : StrictMono S.cut := strictMono_nat_of_lt_succ fun i => (S.stage i).lt
+lemma increasing : StrictMono S.cut := strictMono_nat_of_lt_succ fun i => (S.segment i).lt
 
 lemma test_bounds (h : q ∈ S.tests i) : S.cut i < q ∧ q ≤ S.cut (i+1) ∧ i.factorial ∣ q := by
-  obtain ⟨ha,hb,hc⟩ := (S.stage i).holds q h
-  exact ⟨ha,Nat.le_of_dvd (S.stage i).pos hb,hc⟩
+  obtain ⟨ha,hb,hc⟩ := (S.segment i).holds q h
+  exact ⟨ha,Nat.le_of_dvd (S.segment i).pos hb,hc⟩
 
 lemma cofinal : Cofinal S.moduli := by
   intro m hm
@@ -121,22 +131,45 @@ theorem recognition (hs : 3 ≤ s) (x : Profile) :
       intro q hq
       have hl := S.increasing.id_le i
       exact hY q (.inr ⟨i,hq⟩) (hi.trans (hl.trans (S.test_bounds hq).1.le))
-    obtain ⟨a,ha,hle,_⟩ := (S.stage Y).enter x (hh Y le_rfl)
+    obtain ⟨a,ha,hle,_⟩ := S.enter Y x (hh Y le_rfl)
     have all (i : ℕ) (hi : Y ≤ i) :
         x.represents (S.cut (i+1)) a ∧ s*a.natAbs < S.cut (i+1) := by
       induction i,hi using Nat.le_induction with
       | base => exact ⟨ha,hle⟩
       | succ i hi ih =>
-        obtain ⟨b,hb,ht,he⟩ := (S.stage (i+1)).enter x (hh _ (by omega))
+        obtain ⟨b,hb,ht,he⟩ := S.enter (i+1) x (hh _ (by omega))
         rw [he a ih.1 ih.2]
         exact ⟨hb,ht⟩
     refine ⟨a,fun m hm => ?_⟩
     let i := max m Y
-    have hd := (S.test_bounds (S.stage i).last).2.2
-    exact (all i (le_max_right ..)).1.down hm (S.stage i).pos
+    have hd := (S.test_bounds (S.segment i).last).2.2
+    exact (all i (le_max_right ..)).1.down hm (S.segment i).pos
       (dvd_trans (Nat.dvd_factorial hm (le_max_left ..)) hd)
   · rintro ⟨a,ha⟩
     exact ordinary_pass ha S.positive
+
+end Series
+
+namespace Schedule
+
+variable (S : Schedule s)
+
+def series : Series s :=
+  ⟨S.cut,S.tests,fun i => (S.stage i).toSegment,fun i => (S.stage i).enter⟩
+
+def moduli : Set ℕ := S.series.moduli
+
+lemma positive (q : ℕ) (hq : q ∈ S.moduli) : 0 < q := S.series.positive q hq
+
+lemma increasing : StrictMono S.cut := S.series.increasing
+
+lemma test_bounds (h : q ∈ S.tests i) : S.cut i < q ∧ q ≤ S.cut (i+1) ∧ i.factorial ∣ q :=
+  S.series.test_bounds h
+
+lemma cofinal : Cofinal S.moduli := S.series.cofinal
+
+theorem recognition (hs : 3 ≤ s) (x : Profile) :
+    EventuallyOutside s S.moduli x ↔ ∃ a, x.ordinary a := S.series.recognition hs x
 
 end Schedule
 end LocalTransfer.Dyadic.Profile.Tree

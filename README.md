@@ -1,6 +1,6 @@
 # Two-prime windows
 
-**[Read the paper](output/pdf/Two_Prime_Windows.pdf)** · [Proof guide](PROOFS.md) · [Lean declarations](TwoPrimeWindows.lean) · [Recorded computations](checks/)
+**[Log-log theorem](PAIRED.md)** · **[Read the paper](output/pdf/Two_Prime_Windows.pdf)** · [Proof guide](PROOFS.md) · [Lean declarations](TwoPrimeWindows.lean) · [Recorded computations](checks/)
 
 A compatible residue system assigns a remainder to every positive modulus. If one modulus divides another, the larger remainder must reduce to the smaller. Such a system need not come from a single signed integer.
 
@@ -9,11 +9,15 @@ A compatible residue system assigns a remainder to every positive modulus. If on
 At a chosen modulus $q$, ask whether the remainder lies strictly between $q/3$ and $2q/3$. There is a fixed set of moduli such that a system comes from a signed integer **if and only if** only finitely many answers are yes. Counting distinct tests up to $X$, the leading constant is optimal.
 
 $$
-N(X)=\log_3 X+O((\log X)^{1/3}),\qquad
+N(X)=\log_3 X+O(\log\log X),\qquad
 \liminf_{X\to\infty}\frac{N(X)}{\log_3 X}\ge1\quad\text{for every recognizing set.}
 $$
 
-The same statement holds for the open interval $(1/s,1-1/s)$ with $\log_s X$ for every integer $s\ge3$. The [cube-root construction](TREE.md) groups digits into blocks, combines their phases by a tree of positive sums and supplies every divisor used by the resulting tests. Lean verifies both bounds on the surplus for this construction. [Simultaneous theorem](TwoPrimeWindows/TreeLower.lean) · [Proof guide](TREE.md#what-lean-proves) · [Earlier construction](OPTIMAL_SAMPLING.md) · [Exact checks](checks/tree.txt)
+The same statement holds for the open interval $(1/s,1-1/s)$ with $\log_s X$ for every integer $s\ge3$. The [two-chain construction](PAIRED.md) uses two digit words. If the tests all miss, the second word has to be a multiple of the first. A nonzero word would have an impossible digit. This allows the available length to double at a bounded extra cost. Lean verifies recognition and the exact order of the surplus for this schedule.
+
+Through $3^{1{,}000{,}000}$ the schedule uses **1,000,497 tests**. Run `python3 -B scripts/paired.py 3 1000000` to reproduce this count. For a small example, `python3 -B scripts/paired.py 3 10 --list` prints the moduli.
+
+[Simultaneous theorem](TwoPrimeWindows/PairedSchedule.lean) · [Proof](PAIRED.md) · [Exact counter](scripts/paired.py) · [Independent checks](checks/paired.txt)
 
 ### Can the error be bounded?
 
@@ -29,7 +33,7 @@ In particular no schedule works with $\log_s X+O(1)$ tests, since a logarithmic 
 
 A cut is a tested modulus divisible by every earlier one. At base three, consider a sequence of cuts $P_j$. In each block let $e_j$ count tests outside the list $P_j,P_j/3,P_j/9,\ldots$. If the averages of $e_j^2\log^4(2+e_j)$ stay bounded, the surplus must be at least of order $\sqrt{\log X}$. A construction attains this rate. [Proof](QUADRATIC.md#8-cost-at-cuts) · [Construction](CUTS.md#4-a-construction-attaining-the-rate) · [Lean cut bound](TwoPrimeWindows/CostCuts.lean) · [Lean valuation bound](TwoPrimeWindows/CostValuation.lean)
 
-With only bounded averages of $e_j$, the [finite ternary criterion](TERNARY.md) asks whether all nonzero words in $0,2$ of length $v$ can be detected with $o(v)$ extra multipliers. **Yes.** A [tree of positive sums](TREE.md#1-a-tree-of-positive-sums) needs $O(\sqrt v)$, giving limiting ratio zero. The stronger divisibility information in that construction leads to the cube-root error above. [Small exact optima](checks/cuts.txt)
+With only bounded averages of $e_j$, the [finite ternary criterion](TERNARY.md) asks whether all nonzero words in $0,2$ of length $v$ can be detected with $o(v)$ extra multipliers. **Yes.** A [tree of positive sums](TREE.md#1-a-tree-of-positive-sums) needs $O(\sqrt v)$, giving limiting ratio zero. That construction gives the [cube-root surplus](TREE.md) under the average bound. The two-chain construction uses a growing number of tests outside the descending chain. [Small exact optima](checks/cuts.txt)
 
 ### How many extra multipliers are necessary?
 

@@ -1,0 +1,15 @@
+grid cases=144 indices=4262562 including signed displacements
+ternary counterexamples without V=98
+distinct tests=4246 certified ends=141 cutoff checks=9612
+base exponent tests surplus
+3 10 16 6
+3 100 167 67
+3 1000 1147 147
+3 10000 10267 267
+3 100000 100302 302
+3 1000000 1000497 497
+4 1000 1171 171
+4 10000 10319 319
+5 1000 1253 253
+5 10000 10472 472
+PASS

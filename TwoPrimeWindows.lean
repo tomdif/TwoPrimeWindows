@@ -29,6 +29,8 @@ public import TwoPrimeWindows.FactorOptional
 public import TwoPrimeWindows.FactorCoincidence
 public import TwoPrimeWindows.FactorListSharp
 public import TwoPrimeWindows.FactorLimitSet
+public import TwoPrimeWindows.PairedSchedule
+public import TwoPrimeWindows.SeriesCost
 
 /-!
 # Two-prime windows
@@ -368,3 +370,24 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.gap_alternatives
 #print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.excess_iff_gap
 #print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.gap_limits
+
+#print axioms Paired.Word.rigid
+#print axioms Paired.word_of_misses
+#print axioms Paired.choose_setup
+#print axioms Paired.Setup.first_word
+#print axioms Paired.coupling
+#print axioms Paired.Setup.supply_unique
+#print axioms Paired.Setup.two_chains
+#print axioms Paired.Setup.extension_carry
+#print axioms Paired.Setup.trace_pair
+#print axioms Paired.Setup.block
+#print axioms Paired.build_run
+#print axioms Paired.build_cycle
+#print axioms Paired.schedule
+#print axioms Paired.Plan.price
+#print axioms Paired.Plan.lower
+#print axioms Paired.log_log_schedule
+
+#print axioms Tree.Series.recognition
+#print axioms Tree.Series.price_at
+#print axioms Tree.Series.lower_at

@@ -2,7 +2,7 @@
 
 [Sampling theorem](OPTIMAL_SAMPLING.md) · [Unbounded surplus](SECOND_ORDER.md) · [Lean declarations](TwoPrimeWindows.lean)
 
-Fix an integer $s\ge3$. Use the open interval $(1/s,1-1/s)$ and count distinct tested moduli. We prove a **sharp second-order result for a class of schedules**. The optimal rate for unrestricted schedules remains open. The [tree construction](TREE.md) achieves a smaller, cube-root overhead under the weaker bound on the average number of extra tests.
+Fix an integer $s\ge3$. Use the open interval $(1/s,1-1/s)$ and count distinct tested moduli. We prove a **sharp second-order result for a class of schedules**. The optimal rate for unrestricted schedules remains open. The [tree construction](TREE.md) achieves a smaller, cube-root overhead under the weaker bound on the average number of extra tests. When that bound is dropped, the [two-chain construction](PAIRED.md) achieves $O_s(\log\log X)$ surplus.
 
 A **cut** is a tested modulus divisible by every smaller tested modulus. It is the least common multiple of the tests through that point. Write $J(X)$ for the number of cuts through $X$. For two cuts $A<p$, write
 $$

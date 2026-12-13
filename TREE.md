@@ -14,7 +14,7 @@ $$
                    N(X)=\log_s X+\Theta_s((\log X)^{1/3}).}
 $$
 
-The upper bound improves the earlier square-root construction. The matching lower bound is for **this** schedule. For unrestricted schedules the impossibility of bounded surplus is known from the [second-order theorem](SECOND_ORDER.md). We do not know the optimal order in that generality.
+The upper bound improves the earlier square-root construction. With two long chains we can now reduce the surplus to [order $\log\log X$](PAIRED.md), outside the bounded-average regime considered below. The matching lower bound is for **this** schedule. For unrestricted schedules the impossibility of bounded surplus is known from the [second-order theorem](SECOND_ORDER.md). We do not know the optimal order in that generality.
 
 The proof has two parts. A list of $O_s(\sqrt v)$ extra multipliers detects every nonzero word of length $v$ made of the two extreme digits. The divisors needed to realize those multipliers as actual moduli can be supplied by earlier tests at small extra cost. This second point matters because a multiplier and a test at a reciprocal integer are different objects.
 

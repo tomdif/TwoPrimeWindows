@@ -15,6 +15,7 @@ NAMES = (
     "optimal_sampling",
     "cuts",
     "tree",
+    "paired",
     "returns",
     "marked",
     "completion",
