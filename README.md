@@ -42,6 +42,14 @@ $$
 
 [Proof](POWER_GAPS.md) · [Lean lower bound](TwoPrimeWindows/CostPowerGap.lean) · [Lean matching construction](TwoPrimeWindows/PairedSharp.lean)
 
+### Does a single test have to contain the past?
+
+The [recovery theorem](RECOVERY.md) proves the same lower bound whenever each interval determines even **one** of its tested residues by its right end. Work with a fixed initial congruence isolating an integer on the path of all misses. The proof counts disjoint intervals of recovery. It works without cuts and without a reciprocal-sum hypothesis.
+
+A schedule with $o(\log\log X)$ surplus would have to leave **every** newly tested residue undecided in a proportion tending to one of the bands $(B^{L^i},B^{L^{i+1}}]$, for any fixed integers $B,L\ge2$. Whether such a schedule exists remains open.
+
+[Lean recovery inequality](TwoPrimeWindows/CostRecovery.lean) · [Matching example with only finitely many cuts](TwoPrimeWindows/CostNoCuts.lean)
+
 ### When is the square root sharp?
 
 At base three, consider a sequence of cuts $P_j$. In each block let $e_j$ count tests outside the list $P_j,P_j/3,P_j/9,\ldots$. If the averages of $e_j^2\log^4(2+e_j)$ stay bounded, the surplus must be at least of order $\sqrt{\log X}$. A construction attains this rate. [Proof](QUADRATIC.md#8-cost-at-cuts) · [Construction](CUTS.md#4-a-construction-attaining-the-rate) · [Lean cut bound](TwoPrimeWindows/CostCuts.lean) · [Lean valuation bound](TwoPrimeWindows/CostValuation.lean)

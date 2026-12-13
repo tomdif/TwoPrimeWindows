@@ -14,6 +14,8 @@ Here $\log$ denotes natural logarithm. The [two-chain schedule](PAIRED.md) has t
 
 The [earlier cut estimate](CUTS.md#1-what-happens-at-a-cut) counts **every** cut under a summability assumption. Here we are free to select a subsequence. We need no bound on the number of tests between the selected cuts, no moment bound on the shape of the lists, and no summability of reciprocals.
 
+The [recovery theorem](RECOVERY.md) obtains the same asymptotic lower bound under the weaker condition that every late power interval recovers at least one of its tested residues, given a fixed isolating congruence. The proof on this page gives a bounded additive loss for the selected cuts under the growth condition below.
+
 ## 1. The more general inequality
 
 Choose any strictly increasing sequence of cuts $P_i$, starting at $i=0$, with

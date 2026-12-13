@@ -33,6 +33,7 @@ public import TwoPrimeWindows.PairedSchedule
 public import TwoPrimeWindows.SeriesCost
 public import TwoPrimeWindows.CostPowerGap
 public import TwoPrimeWindows.PairedSharp
+public import TwoPrimeWindows.CostNoCuts
 
 /-!
 # Two-prime windows
@@ -406,3 +407,21 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Paired.NearCuts.append
 #print axioms Paired.Plan.power_cuts
 #print axioms Paired.power_schedule
+
+#print axioms Cost.harmonic_pow
+#print axioms Cost.ContainsSmall.image_bound
+#print axioms Cost.ContainsSmall.log_loss
+#print axioms Cost.reserved_selection
+#print axioms Cost.packet_selection
+#print axioms Cost.ContainsSmall.selection
+#print axioms Cost.Savings.estimate_any
+#print axioms Cost.Isolated.reads
+#print axioms Cost.Reads.savings
+#print axioms Cost.Isolated.summable_recovery
+#print axioms Cost.Isolated.recovery
+#print axioms Cost.rigid_subpower
+#print axioms Cost.PowerReads.lower
+#print axioms Cost.PowerCuts.reads
+#print axioms Cost.Insertions.choose_extra
+#print axioms Cost.Insertions.Added.no_cut
+#print axioms Cost.Insertions.without_cuts

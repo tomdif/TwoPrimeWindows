@@ -66,29 +66,22 @@ theorem ordinary_selection (hs : 2 ≤ s) (ht : ∀ q ∈ T, c < q) (A : Finset 
       · exact hcc
       · exact (hbc p h).subset hC
 
-/-- Integer form of the estimate when the loss is at most one half. -/
-theorem Savings.estimate (h : Savings s Q a M Y L P)
+/-- A common last step for the summable and general estimates. -/
+theorem Savings.finish (h : Savings s Q a M Y L P)
     (hs : 2 ≤ s) (ha : Base s Q a M Y) (hl : L ≤ X) (hx : 2*Y ≤ X)
-    (ht : loss (s*a.natAbs) (late Q Y X) ≤ 1/2) :
-    X*s^P.card < 4*s*M*(s-1)^P.card * s^count Q X := by
+    (D : ℕ) (hb : B ⊆ shifts s M X)
+    (he : (shifts s M X).card ≤ D*s^(late Q Y X \ P).card*B.card)
+    (hbc : ∀ q ∈ late Q Y X \ P, Close s (s*a.natAbs) q B) :
+    X*s^P.card < 2*s*M*D*(s-1)^P.card * s^count Q X := by
   let T := late Q Y X \ P
   let A := shifts s M X
-  have hT : T ⊆ late Q Y X := sdiff_subset
-  have hq (q : ℕ) (hq : q ∈ T) : s*a.natAbs < q :=
-    ha.reserve.trans_lt (mem_late.mp (hT hq)).2.1
-  obtain ⟨B,hB,hb,hbc⟩ := ordinary_selection hs hq A
   obtain ⟨C,hC,hc,hcc⟩ := h.2 X hl B
-    (fun x he => shifts_multiples _ (hB he)) hbc
-  have hle : C.card ≤ 1 := ha.at_most_one hs hx (hC.trans hB) hcc
+    (fun x he => shifts_multiples _ (hb he)) hbc
+  have hle : C.card ≤ 1 := ha.at_most_one hs hx (hC.trans hb) hcc
   have hbl : B.card ≤ (s-1)^P.card := by
     simpa using hc.trans (Nat.mul_le_mul_left _ hle)
-  have hA : A.card ≤ 2*s^T.card*(s-1)^P.card := by
-    have he := (loss_mono hT).trans ht
-    have h₁ : (A.card:ℚ)*(1/2) ≤ (A.card:ℚ)*(1-loss (s*a.natAbs) T) :=
-      mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    have h₂ : (A.card:ℚ) ≤ 2*(s:ℚ)^T.card * B.card := by linarith [h₁.trans hb]
-    exact (show A.card ≤ 2*s^T.card * B.card by exact_mod_cast h₂).trans
-      (Nat.mul_le_mul_left _ hbl)
+  have hA : A.card ≤ D*s^T.card*(s-1)^P.card :=
+    he.trans (Nat.mul_le_mul_left _ hbl)
   have hcard : T.card + P.card ≤ count Q X := by
     have hsub : P ⊆ late Q Y X := h.1.trans (late_mono hl)
     unfold T count
@@ -102,9 +95,28 @@ theorem Savings.estimate (h : Savings s Q a M Y L P)
     exact (Nat.div_lt_iff_lt_mul (by positivity)).mp (Nat.lt_succ_self _)
   calc
     _ < 2*s*M*A.card*s^P.card := Nat.mul_lt_mul_of_pos_right hX (by positivity)
-    _ ≤ 2*s*M*(2*s^T.card*(s-1)^P.card)*s^P.card :=
+    _ ≤ 2*s*M*(D*s^T.card*(s-1)^P.card)*s^P.card :=
       Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hA)
-    _ = 4*s*M*(s-1)^P.card * s^(T.card+P.card) := by rw [pow_add]; ring
+    _ = 2*s*M*D*(s-1)^P.card * s^(T.card+P.card) := by rw [pow_add]; ring
     _ ≤ _ := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right hs' hcard)
+
+/-- Integer form of the estimate when the loss is at most one half. -/
+theorem Savings.estimate (h : Savings s Q a M Y L P)
+    (hs : 2 ≤ s) (ha : Base s Q a M Y) (hl : L ≤ X) (hx : 2*Y ≤ X)
+    (ht : loss (s*a.natAbs) (late Q Y X) ≤ 1/2) :
+    X*s^P.card < 4*s*M*(s-1)^P.card * s^count Q X := by
+  let T := late Q Y X \ P
+  let A := shifts s M X
+  have hT : T ⊆ late Q Y X := sdiff_subset
+  have hq (q : ℕ) (hq : q ∈ T) : s*a.natAbs < q :=
+    ha.reserve.trans_lt (mem_late.mp (hT hq)).2.1
+  obtain ⟨B,hB,hb,hbc⟩ := ordinary_selection hs hq A
+  have he := (loss_mono hT).trans ht
+  have h₁ : (A.card:ℚ)*(1/2) ≤ (A.card:ℚ)*(1-loss (s*a.natAbs) T) :=
+    mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+  have h₂ : (A.card:ℚ) ≤ 2*(s:ℚ)^T.card * B.card := by linarith [h₁.trans hb]
+  have hA : A.card ≤ 2*s^T.card * B.card := by exact_mod_cast h₂
+  rw [show 4*s*M=2*s*M*2 by ring]
+  exact h.finish hs ha hl hx 2 hB hA hbc
 
 end LocalTransfer.Dyadic.Profile.Cost

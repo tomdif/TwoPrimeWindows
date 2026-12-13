@@ -2,6 +2,8 @@
 
 Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for definitions, proofs and references. The [main argument](OPTIMAL_SAMPLING.md) can also be read on GitHub. This is a research note. A written proof, a finite calculation and a Lean theorem provide different kinds of evidence.
 
+**Recovery without cuts.** [The price of recovering earlier residues](RECOVERY.md) counts disjoint intervals that settle even one of their tested residues. [CostRecovery](TwoPrimeWindows/CostRecovery.lean) requires no reciprocal-sum hypothesis. [CostNoCuts](TwoPrimeWindows/CostNoCuts.lean) attains log-log order in this class with no sufficiently late cuts.
+
 **Sharp order with frequent cuts.** [Power intervals](POWER_GAPS.md) proves the matching $\Omega(\log\log X)$ lower bound if every sufficiently large $(X,X^L]$ contains a cut. See [CostTelescope](TwoPrimeWindows/CostTelescope.lean) for selected cuts, [CostPowerGap](TwoPrimeWindows/CostPowerGap.lean) for the lower bound and [PairedSharp](TwoPrimeWindows/PairedSharp.lean) for the upper bound in this class.
 
 **Current upper bound.** [Recognition with log-log overhead](PAIRED.md) gives one schedule that works at every cutoff and for every profile. [PairedSchedule](TwoPrimeWindows/PairedSchedule.lean) proves both surplus bounds for the constructed set. The [module guide](PAIRED.md#6-verification) also links the [counter](scripts/paired.py) and [exact checks](checks/paired.txt).

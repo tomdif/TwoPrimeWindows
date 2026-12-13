@@ -24,6 +24,8 @@ The [construction in the original note](OPTIMAL_SAMPLING.md) gives a recognizing
 
 **Further results.** [Cuts and divisibility](CUTS.md) gives an explicit lower bound from the number of common multiples and a matching square-root estimate for a class of schedules. [Ternary words](TERNARY.md) reduces the corresponding question for a larger class to an asymptotic covering problem.
 
+**Without summability.** [The recovery inequality](RECOVERY.md#2-the-bound) proves that for every $\varepsilon>0$, the surplus is eventually at least $-\varepsilon\log\log X$, even for a schedule with divergent reciprocal sum. It also gives a positive lower bound of order $\log\log X$ under a condition on the time needed to recover past residues.
+
 ## Why the finite packing bound can be improved
 
 The usual packing argument gives about $s$ possibilities per observation. Fix all but one coordinate of a compatible survivor. If that leaves a choice of remainders on the last circle, the possible centers have to be **strictly** more than $1/s$ apart. There can be at most $s-1$ of them.

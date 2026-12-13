@@ -54,7 +54,7 @@ theorem determine_modulus (pos : ∀ q ∈ Q, 0 < q)
 lemma Small.congr (h : Small s 0 q a) (hd : (q:ℤ) ∣ b-a) : Small s 0 q b := by
   simpa using h.add_dvd hd
 
-lemma Base.at_cut (ha : Base s Q a M Y) (hp : Cut Q p) (hm : M ∣ p)
+lemma Isolated.at_cut (ha : Isolated s Q a M) (hp : Cut Q p) (hm : M ∣ p)
     (hd : (M:ℤ) ∣ b-a)
     (hb : ∀ q ∈ Q, q ≤ p → Small s 0 q b) : (p:ℤ) ∣ b-a := by
   obtain ⟨z,hz,h⟩ := hb p hp.1 le_rfl
@@ -67,6 +67,11 @@ lemma Base.at_cut (ha : Base s Q a M Y) (hp : Cut Q p) (hm : M ∣ p)
     simpa using dvd_add (dvd_trans (show (M:ℤ) ∣ p by exact_mod_cast hm) hz) hd)
   subst z
   simpa using dvd_neg.mpr hz
+
+lemma Base.at_cut (ha : Base s Q a M Y) (hp : Cut Q p) (hm : M ∣ p)
+    (hd : (M:ℤ) ∣ b-a)
+    (hb : ∀ q ∈ Q, q ≤ p → Small s 0 q b) : (p:ℤ) ∣ b-a := by
+  exact ha.toIsolated.at_cut hp hm hd hb
 
 lemma Savings.extend {P : Finset ℕ} (h : Savings s Q a M Y L P)
     (hl : L ≤ X) : Savings s Q a M Y X P :=
