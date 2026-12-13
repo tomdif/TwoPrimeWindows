@@ -1,0 +1,21 @@
+p,r 3 3 smaller w 1 S 18 k 1 loop [0, 3, 0]
+p,r,w 3 3 2 S 108 pruning [10, 2] survivors [0, 107]
+bad run counts [10] D 2 max 2/27
+bad word counts [10, 12] stable after 1 max per starting cell 2
+p,r 3 4 smaller w 3 S 864 k 2 loop [0, 288, 48, 8, 1, 0]
+p,r,w 3 4 4 S 5184 pruning [74, 6, 2] survivors [0, 5183]
+bad run counts [74] D 6 max 1/48
+bad word counts [74, 90] stable after 1 max per starting cell 5
+p,r 5 3 smaller w 4 S 30000 k 25 loop [0, 15000, 7500, 750, 75, 7, 0]
+p,r,w 5 3 5 S 300000 pruning [318, 72, 24, 12, 8, 6] survivors [0, 99999, 100000, 199999, 200000, 299999]
+bad run counts [318, 226, 166, 110, 70] D 15 max 1/125
+bad word counts [318, 364, 402, 468, 432, 432] stable after 5 max per starting cell 12
+p,r 5 4 smaller w 4 S 40000 k 25 loop [0, 20000, 10000, 1000, 100, 10, 1, 0]
+p,r,w 5 4 5 S 400000 pruning [528, 94, 32, 10, 6, 4] survivors [0, 133333, 266666, 399999]
+bad run counts [528, 374, 276, 184, 118] D 15 max 321/40000
+bad word counts [528, 642, 794, 1022, 1034, 1088, 1128] stable after 6 max per starting cell 18
+p,r 5 5 smaller w 4 S 50000 k 25 loop [0, 25000, 12500, 1250, 125, 12, 1, 0]
+p,r,w 5 5 5 S 500000 pruning [944, 166, 36, 10, 6, 4] survivors [0, 166666, 333333, 499999]
+bad run counts [944, 662, 496, 336, 220] D 15 max 201/25000
+bad word counts [944, 1170, 1508, 1942, 1974, 2062, 2140] stable after 6 max per starting cell 19
+recurrent upper bounds and smaller counterexamples verified

@@ -1,0 +1,13 @@
+impossible p,r,w = 3 3 3 M 648 pairs (distance numerator,witness numerator) [(12, 2), (72, 636), (216, 612)]
+works p,r,w = 3 3 4 D0 6 max 1/54 number of valid multipliers 7
+impossible p,r,w = 3 4 6 M 186624 pairs (distance numerator,witness numerator) [(288, 6), (1728, 186588), (6912, 186480), (20736, 186192), (62208, 185328)]
+works p,r,w = 3 4 7 D0 48 max 1/162 number of valid multipliers 23
+impossible p,r,w = 5 3 8 M 300000000 pairs (distance numerator,witness numerator) [(240, 2), (2400, 280000020), (19200, 262499840), (96000, 187500800), (480000, 262496000), (2400000, 187520000), (12000000, 262400000), (60000000, 188000000)]
+works p,r,w = 5 3 9 D0 120 max 1/781250 number of valid multipliers 71022
+impossible p,r,w = 5 4 8 M 400000000 pairs (distance numerator,witness numerator) [(720, 6), (5760, 399999952), (25680, 349999786), (128160, 250001068), (640080, 349994666), (3200160, 250026668), (16000080, 349866666), (80000160, 250666668)]
+works p,r,w = 5 4 9 D0 120 max 9/6250000 number of valid multipliers 63131
+impossible p,r,w = 5 5 11 M 500000000000 pairs (distance numerator,witness numerator) [(960, 8), (9600, 499999999920), (96000, 499999999200), (960000, 499999992000), (3840000, 499999968000), (19200000, 499999840000), (96000000, 499999200000), (480000000, 499996000000), (2400000000, 499980000000), (12000000000, 499900000000), (120000000000, 499000000000)]
+works p,r,w = 5 5 12 D0 3000 max 3/156250 number of valid multipliers 4734
+works p,r,w = 5 5 13 D0 600 max 3/7812500 number of valid multipliers 236742
+works p,r,w = 5 5 14 D0 120 max 3/390625000 number of valid multipliers 11837121
+all exact width certificates checked

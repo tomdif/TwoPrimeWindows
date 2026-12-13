@@ -1,0 +1,13 @@
+p r w 3 3 5 d e f 6 6 1 cycle (L,C) [(72, 18)] |R_inf| 7 integral 7 nonnegative numerators (segments, first 12) (2, '0..2,4')
+p r w 3 4 8 d e f 48 48 1 cycle (L,C) [(3936, 120)] |R_inf| 19 integral 19 nonnegative numerators (segments, first 12) (6, '0..4,6,9,12,18,36')
+p r w 5 3 9 d e f 120 40 3 cycle (L,C) [(17520, 90)] |R_inf| 23 integral 9 nonnegative numerators (segments, first 12) (6, '0..6,10,15,17,20,30')
+p r w 5 4 9 d e f 120 40 3 cycle (L,C) [(29280, 150)] |R_inf| 37 integral 19 nonnegative numerators (segments, first 12) (9, '0..7,9..10,12,14..15,17..18,20,30,33,36')
+p r w 5 5 17 d e f 120 40 3 cycle (L,C) [(73920, 538)] |R_inf| 101 integral 67 nonnegative numerators (segments, first 12) (36, '0..10,12,14..18,20,24,27,30,32..33,36,40,48,60')
+arcs 3 [('1/3', '2/3')] (3, 3, 6, 2, 3, 1) [(6, 3)] 1
+arcs 3 [('0', '0')] (1, 1, 0, 0, 1, 1) [(0, 1)] 1
+arcs 3 [('2/3', '1/3')] (3, 1, 0, 1, 1, 1) [(0, 0)] 0
+arcs 3 [('1/7', '4/7')] (7, 1, 6, 2, 1, 1) [(4, 1)] 1
+arcs 5 [('1/8', '7/8'), ('8/9', '1/4')] (72, 3, 192, 3, 1, 3) [(318, 1)] 1
+arcs 3 [('3/17', '1/17')] (17, 1, 0, 1, 1, 1) [(0, 0)] 0
+arcs 6 [('0', '2/3')] (3, 1, 1, 2, 1, 1) [(1, 1)] 1
+exact shadow and residue checks passed

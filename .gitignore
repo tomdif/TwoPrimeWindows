@@ -1,0 +1,11 @@
+.lake/
+.DS_Store
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.fls
+*.out
+*.synctex.gz
+*.xdv
+_build/

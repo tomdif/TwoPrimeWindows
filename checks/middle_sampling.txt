@@ -1,0 +1,12 @@
+schedule rows 100 individual probes 5050
+p,r,w 3 3 3 pieces 21 singletons 14 max 1/3 at 1/18 first endpoint 2 den 648
+p,r,w 3 3 4 pieces 17 singletons 10 max 1/54 at 1/324 first endpoint 2 den 3888
+p,r,w 3 4 6 pieces 125 singletons 90 max 1/3 at 1/144 first endpoint 6 den 186624
+p,r,w 3 4 7 pieces 115 singletons 80 max 1/162 at 1/7776 first endpoint 6 den 1119744
+p,r,w 5 3 8 pieces 133 singletons 2 max 1/5 at 28/75 first endpoint 2 den 300000000
+p,r,w 5 3 9 pieces 91 singletons 2 max 1/781250 at 1/93750000 first endpoint 2 den 3000000000
+p,r,w 5 4 8 pieces 211 singletons 80 max 500001/2500000 at 37333333/100000000 first endpoint 6 den 400000000
+p,r,w 5 4 9 pieces 151 singletons 62 max 9/6250000 at 3/250000000 first endpoint 6 den 4000000000
+p,r,w 5 5 12 pieces 505 singletons 302 max 2/5 at 1/1000 first endpoint 8 den 5000000000000
+p,r,w 5 5 13 pieces 509 singletons 306 max 3/7812500 at 1/1562500000 first endpoint 8 den 50000000000000
+all five stated maxima checked exactly
