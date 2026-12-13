@@ -1,0 +1,193 @@
+# One set of positions for all subset sums
+
+[Uniform probability](DENSITY.md) · [Length theorem](QUADRATIC.md) · [Sharp power](TREE.md)
+
+## 1. Universal completion
+
+Let $d\ge1$, $b,r\ge2$ be integers. Start at any point of the torus $\mathbb T^d$ and put $x_{j+1}=a_jx_j$, with $a_j\in\{2,\ldots,b\}$. Write
+$$
+ V=\{0,\ldots,v-1\}, \qquad S(A)=\sum_{j\in A}x_j,\qquad
+ |z|_{\mathbb T}=\max_i\|z_i\|.
+$$
+Here $v$ can be arbitrarily large. Call $P\subseteq V$ a set of **correction positions** if
+$$
+ \forall C\subseteq V,\quad\forall A\subseteq V\setminus P,\quad
+ \exists B\subseteq P,\qquad |S(A)+S(B)-S(C)|_{\mathbb T}<1/r.       \tag{1}
+$$
+
+**Theorem.** There is such a set with
+$$
+             \boxed{\quad |P|=O_{b,r}(d^2\log^4(2d)).\quad}
+$$
+It is chosen *before* the target $C$ and the fixed outside digits $A$. The target can be any attainable sum. There is no assertion about targets outside the set of subset sums.
+
+In fact write $P=F\sqcup J$. One can copy the target on $F$ and then use fair independent choices on $J$. For every $C,A$ in (1), **more than** a $2^{-D}$ fraction of the $2^{|J|}$ choices succeed, where
+$$
+                         D=(\lceil\log_2(4r)\rceil+6)d.
+$$
+
+### Four consequences of choosing the positions first
+
+1. **Approximation by a sublist.** Set $A=\varnothing$. The subset sums of a single bounded sublist approximate every subset sum of the original list, in any dimension and uniformly in its length.
+2. **Prescribed digits.** Set $C=\varnothing$. The return set projects onto the *whole* binary cube on the positions outside $P$. Those positions can be specified adversarially.
+3. **Changing a word.** Start with any word and any attainable target. Only positions in $P$ need to change. For target zero this bounds the covering radius of the returning words in Hamming distance.
+4. **Correlated digits.** Suppose each binary digit in $P$, conditional on all the other digits, takes either value with probability at least $\lambda>0$. There is no independence hypothesis. Conditional on any outside assignment of positive probability, every prescribed pattern on $P$ has probability at least $\lambda^{|P|}$ by the chain rule and averaging. Consequently every target in (1) is hit with probability at least $\lambda^{|P|}$. The exponent in the [independent-digit result](DENSITY.md#6-independent-digits-with-unequal-probabilities) therefore holds for this whole class of joint laws.
+
+**Sharp power, even for just one target.** Take $b=r=s\ge3$. The [tree example](QUADRATIC.md#1-statement) gives arbitrarily large $d$ and $v\gg_s d^2$ with only the empty return. For the target $C=\varnothing$, a single prescribed one outside $P$ would contradict this property. Hence $P=V$ is necessary. Even the first consequence by itself forces $P=V$. Use $C=V$. If $S(B)$ approximates $S(V)$, then $V\setminus B$ returns, so $B=V$.
+
+## 2. Stop before choosing a target
+
+Use the kernel $G$, weights $\nu$ and frequency box of the [length proof](QUADRATIC.md#2-a-finite-positive-fourier-kernel). We recall the quantities on an input $I$.
+$$
+ \begin{aligned}
+ t_j(k)&=\|k\cdot x_j\|,& w_j(k)&=\sin^2(\pi k\cdot x_j),\\
+ T_I(k)&=\sum_{j\in I}t_j(k),& E_I(k)&=\sum_{j\in I}w_j(k),\\
+ M_I&=\sum_{T_I(k)\le1/8}\nu(k),&
+ \rho_I(k)&=\prod_{j\in I}(1-w_j(k)/2),\qquad
+ Z_I=\sum_k\nu(k)\rho_I(k).
+ \end{aligned}
+$$
+Thus $M_I\ge64\cdot2^{-D}$, $\sum_k\nu(k)\le1$ and $0\le G\le1$. Outside the open box, $G\le2^{-D}$.
+
+We need the stopping criterion *inside* the [uniform count argument](DENSITY.md), with the parameters from its explicit version. Write $I^\circ=\{j:j,\ldots,j+H\in I\}$, and let $F_0$ be the loss bound in that argument. There is $I\subseteq V$ such that
+$$
+              |V\setminus I^\circ|+D\le F_0,
+              \qquad Z_I<6M_I/5.                                    \tag{2}
+$$
+To see this, take a smallest reachable input with the accounting invariants. At every prefix the bound on the decrease of the *trimmed* size gives the first inequality. Any sparse operation would give a smaller reachable input. If $Z_I\ge6M_I/5$, all hypotheses of the regular operation therefore hold. The high modes have positive mass, so $I$ is nonempty. The regular operation would again reduce the input. This proves (2), with no word and no target used in the argument.
+
+Put $F=V\setminus I$. We will copy the target on $F$, choose a smaller set $J\subseteq I$ of free positions, and allow *arbitrary* prescribed digits on $U=I\setminus J$.
+
+## 3. Spending more layers once
+
+The selection argument used logarithmically many layers at repeated steps. Here we use
+$$
+                           L'=2b^2D+1
+$$
+layers just once. Apply the [disjoint layer lemma](QUADRATIC.md#6-a-single-set-for-all-the-nested-inputs) to the one input $I^\circ$. It gives $A_0\subseteq I^\circ$ of size at most $duL'$, where $u$ is the exponent in the precision bound $2^u\delta\ge1$. Put
+$$
+ J=(I\cap N_H(A_0))\cup(I\setminus I^\circ),\quad U=I\setminus J,
+ \qquad P=F\cup J.
+$$
+Every readout interval of a layer lies in $J$. Every $j\in U$ has a signed approximation using each layer. Moreover
+$$
+      |P|\le |V\setminus I^\circ|+(2H+1)duL'
+         \le F_0+(2H+1)duL'.                                        \tag{3}
+$$
+The extra term is $O_{b,r}(d^2\log^2(2d))$.
+
+Write $Q$ for the polynomial bound on the size of the candidate universe used to set the precisions. The numerical inequalities needed here are
+$$
+  |A_0|\le Q,\quad 20b(1+|P|)\le Q,\quad
+  2Q\,2^{-H}+2Bd\delta\le 1/(100Q).
+$$
+
+**Claim.** For every frequency in the box,
+$$
+                    E_J(k)<2D\quad\Longrightarrow\quad b T_U(k)\le1/1000. \tag{4}
+$$
+Indeed, a nonzero carry costs at least $1/b^2$ energy. By disjointness some entire layer has zero carries on all its edges. Its starting phases have distance at most $2^{-H}$ from zero. Projecting the signed approximation for each omitted $j$ onto $k$ gives $t_j(k)\le1/(100Q)$. On each run of $U$ these distances grow at least twofold up to the last position, since $2bt_j<1$. There are at most $1+|P|$ runs. Thus
+$$
+                    bT_U(k)\le\frac{2b(1+|P|)}{100Q}\le1/1000 .
+$$
+
+If (4) applies, $E_U\le 8 T_U\le1/32$, so $\rho_U\ge\exp(-E_U)\ge31/32$. If $E_J\ge2D$, then $\rho_J\le\exp(-D)\le2^{-D}$. Summing these alternatives gives
+$$
+          Z_J\le(32/31)Z_I+2^{-D}\le (5/4)M_I+2^{-D}.                \tag{5}
+$$
+This proves that $J$ retains enough of the original cancellation.
+
+## 4. Choose the exterior word last
+
+Here is a slightly stronger formulation. For every shift $z\in\mathbb T^d$ satisfying
+$$
+                  \|k\cdot z\|\le bT_U(k)
+                  \quad(k\in\mathbb Z^d)                           \tag{6}
+$$
+and every $C_J\subseteq J$, a uniform random subset $B_J$ of $J$ satisfies
+$$
+              \Pr\big(|z+S(B_J)-S(C_J)|_{\mathbb T}<1/r\big)>2^{-D}.  \tag{7}
+$$
+In particular (6) holds for any sum of the points of $U$ with integer coefficients between $-b$ and $b$.
+
+**Proof.** For $T_I(k)\le1/8$ in the frequency box, $E_J(k)\le8T_I(k)\le1<2D$. Equations (4) and (6) give $\|k\cdot z\|\le1/1000$. For every $B_J\subseteq J$ we have
+$$
+      \|k\cdot(z+S(B_J)-S(C_J))\|
+             \le 1/1000+1/8
+$$
+by cancellation on $B_J\cap C_J$. The real part of the character is at least $2/3$, since $1-2\sin^2(\pi t)\ge1-2(2/5)^2$ in this range.
+
+Let $\psi(k)$ be the expectation of that character. For *every* $k$, the shift has unit modulus and the [ordinary product estimate](QUADRATIC.md#2-a-finite-positive-fourier-kernel) gives $|\psi(k)|\le\rho_J(k)$. Therefore $\rho_J(k)+\Re\psi(k)\ge0$ everywhere, and the sum is at least $4/3$ on the good frequencies. Average against $\nu$ and use (5).
+$$
+ \begin{aligned}
+ \mathbb E\,G(z+S(B_J)-S(C_J))
+     &\ge (4/3)M_I-Z_J\\
+     &\ge M_I/12-2^{-D}> 2\cdot 2^{-D}.
+ \end{aligned}
+$$
+The kernel is bounded by one and contributes at most $2^{-D}$ outside the open box. This proves (7).
+
+To obtain (1), take $z=S(A)-S(C\cap U)$ and $C_J=C\cap J$. Use $B=(C\cap F)\cup B_J$. No restriction on the target or the outside word has entered the choice of $F,J,U$.
+
+### Numerical bound
+
+The [explicit loss in the exponent](DENSITY.md#an-explicit-bound-checked-in-lean) is $F_0=32^4 R$, where $R=C(b,r)d^2(1+\lfloor\log_{16}d\rfloor)^4$ is the verified length in the first theorem. In (3) the extra term is at most $R$, so we may take
+$$
+                          |P|\le (32^4+1) R .
+$$
+These constants are for verification. They far exceed the sizes useful in small examples.
+
+## 5. An exact one-dimensional law
+
+Let $m_b(v)$ be the worst, over all real starting points on one circle and all allowed multipliers $2,\ldots,b$, of the minimum size of $P$ in (1) at strict radius $1/3$. Then $m_b(0)=0$, and for all positive $v$,
+$$
+ \boxed{\displaystyle
+          m_b(v)=1+\min\left(\left\lfloor\frac v2\right\rfloor,
+                              \left\lfloor\frac{b+1}{3}\right\rfloor\right).}   \tag{8}
+$$
+
+**Two ways to succeed.** Write $t_j=\|x_j\|$. If $\sum_{j\in P}t_j>1/3$, the subset sums on $P$ alone cover the circle at strict radius $1/3$. Indeed, changing the signs of negative centered representatives translates the whole set of subset sums. Add the resulting nonnegative numbers until first passing $1/3$. The partial sums start at zero and stop at or below $5/6$. All gaps between successive points are at most $1/2$, and the wraparound gap is strictly less than $2/3$. This proves (1).
+
+If instead $\sum_{j\notin P} t_j<1/3$, copy the target on $P$. Whatever happens outside, the error is less than $1/3$.
+
+**Length bound.** Put $m=1+\lfloor v/2\rfloor$. Suppose every set of at most $m$ positions has sum at most $1/3$. If all terms are zero we are done. Otherwise put one positive term aside and split the remaining positions into two groups of size at most $m-1$. Each group has sum strictly less than $1/3$ by adding back the positive term. Leave one group outside and take the other together with the positive term. This argument works for any list on the circle.
+
+**Multiplier bound.** Now put $m=1+\lfloor(b+1)/3\rfloor$ and again suppose every set of size at most $m$ has sum at most $1/3$. Mark each position before the last with $t_{j+1}<2t_j$. There is a nonzero carry at every mark, so $1\le b t_j+t_{j+1}$. If there were $m$ marks, summing this inequality over them would give
+$$
+                         m\le b/3+1/3<m
+$$
+because the successors are also $m$ distinct positions. Put every mark and the last position in $P$, and write $U=V\setminus P$. Since $2t_j\le t_{j+1}$ on $U$,
+$$
+               2\sum_U t_j\le\sum_V t_j-t_0,
+               \qquad \sum_U t_j\le\sum_P t_j-t_0<1/3 .
+$$
+The last inequality uses $t_0>0$. When $t_0=0$ every term is zero.
+
+**Sharp examples.** Write $k=m_b(v)-1$ using the proposed value in (8). If $k=0$, the one-term list $1/3$ requires one position. Otherwise put $q=3k$, take $x_0=1/q$ and use the constant multiplier $q-1$. This is allowed since $2\le q-1\le b$. The points alternate between $1/q$ and $-1/q$.
+
+Take any $P$ of at most $k$ positions. Since $v\ge2k$ we can choose $k$ positions $U_0$ outside it. Let $C$ consist of the positive positions in $P\cup U_0$, and let $A$ consist of the negative positions in $U_0$. For any $B\subseteq P$, the numerator of $S(C)-S(A)-S(B)$ in units of $1/q$ is congruent to
+$$
+        k+\#\{\text{positive positions in }P\setminus B\}
+         +\#\{\text{negative positions in }B\}.
+$$
+This lies in $[k,2k]$. All those residues fail, including both endpoints. This proves (8). The multiplier is allowed to vary over the class in the definition of $m_b$.
+
+### Five powers of three modulo 29
+
+Take $x_0=1/29$, multiplier 3 and $v=5$. In units of $1/29$ the points are $1,3,9,27,23$. Errors from $-9$ through $9$ are allowed.
+
+With just position 2 (value 9), every target can be approximated from zero, and every exterior word can be completed to a return to zero. Yet if the exterior has sum 3 and the target is 22, the two possible final sums are 3 and 12. Both fail. None of the other single positions even covers all targets from zero. Positions 0 and 2 give sums $0,1,9,10$, whose allowed translates cover all 29 residues. At length eight, one position again suffices.
+
+[Exact search](scripts/check_completion.py) · [Output including the failing pairs](checks/completion.txt)
+
+## Verification guide
+
+| Step | Lean source |
+|---|---|
+| The small score and the cost of the trimmed input | [ReturnBudget](TwoPrimeWindows/ReturnBudget.lean), `Budget.stable` |
+| The Fourier estimate for a shifted sum | [ReturnShift](TwoPrimeWindows/ReturnShift.lean), `Kernel.shifted_many` |
+| Selecting layers and preserving the score | [ReturnRetain](TwoPrimeWindows/ReturnRetain.lean), `Adequate.omitted` and `Spectrum.retain_score` |
+| All shifts satisfying (6) | [ReturnControl](TwoPrimeWindows/ReturnControl.lean), `Kernel.control` and `Budget.select` |
+| Cost, quantifier order and sharp obstruction | [ReturnCompletion](TwoPrimeWindows/ReturnCompletion.lean), `many_completions`, `universal_completion`, `approximate_sublist`, `full_projection` and `Avoids.all_ones` |
+
+The finite theorem (1) and the stronger count in (7) are machine checked. The probabilistic corollary and the exact scalar law (8) have written proofs.

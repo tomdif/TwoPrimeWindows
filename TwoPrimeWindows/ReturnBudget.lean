@@ -34,6 +34,19 @@ structure Budget where
   δ : ℝ
   ε : ℝ
 
+lemma Kernel.regular_of_score {d r D : ℕ} {I C : Finset ℕ} {K : Kernel d}
+    {E : ℝ} {x : ℕ → Fin d → ℝ} (hl : K.Localized D r)
+    (hC : C ⊆ I) (he : 30 ≤ E)
+    (low : ∀ k ∈ K.modes, (K.spectrum x).energy C k ≤ E → variation x I k ≤ 1/8)
+    (hs : 6*K.reserve x I/5 ≤ (K.spectrum x).score I 1) :
+    (K.spectrum x).Regular I C D (K.reserve x I) E := by
+  refine ⟨hC,he,?_,?_,hs⟩
+  · linarith only [K.reserve_min hl x I,show 0 < (1/2:ℝ)^D by positivity]
+  · apply sum_le_sum_of_subset_of_nonneg _ (fun k hk _ => K.nonneg k (mem_filter.mp hk).1)
+    intro k hk
+    obtain ⟨hm,hlow⟩ := (K.spectrum x).mem_low.mp hk
+    exact mem_filter.mpr ⟨hm,low k hm hlow⟩
+
 namespace Budget
 variable (p : Budget)
 
@@ -120,8 +133,9 @@ lemma State.runs (s : p.State x K N W I n a l g) (h : p.Valid d b)
 
 /-- The trimmed-set accounting controls actual deletions at every
 prefix of the process, including the last step. -/
-theorem State.deletions (s : p.State x K N W I n a l g) (h : p.Valid d b)
-    (c : p.Coverage x K N W) : (range N \ I).card + p.D ≤ p.bound d := by
+theorem State.trimmed (s : p.State x K N W I n a l g) (h : p.Valid d b)
+    (c : p.Coverage x K N W) :
+    (range N \ trim p.H I).card + p.D ≤ p.bound d := by
   have hm : p.cost d n a l g ≤ p.cost d p.R p.T (2*p.D+1) (p.singles d) := by
     have hn := s.sparse.total.le
     have ha := s.sparse.rare.le
@@ -129,10 +143,14 @@ theorem State.deletions (s : p.State x K N W I n a l g) (h : p.Valid d b)
     have hl := s.trims.limit
     unfold cost
     gcongr
-  rw [card_sdiff_of_subset s.inside,card_range,bound]
-  have hi := card_le_card (trim_sub p.H I)
+  rw [card_sdiff_of_subset ((trim_sub ..).trans s.inside),card_range,bound]
   have := s.paid
   omega
+
+theorem State.deletions (s : p.State x K N W I n a l g) (h : p.Valid d b)
+    (c : p.Coverage x K N W) : (range N \ I).card + p.D ≤ p.bound d := by
+  exact (Nat.add_le_add_right (card_le_card
+    (sdiff_subset_sdiff subset_rfl (trim_sub p.H I))) _).trans (s.trimmed h c)
 
 /-- A strictly smaller input with the accounting invariant. -/
 def Reduces (p : Budget) (x : ℕ → Fin d → ℝ) (K : Kernel d) (N : ℕ) (W I : Finset ℕ) :=
@@ -173,15 +191,23 @@ lemma erase_count {j : ℕ} (hj : j ∈ I) : (I \ I.erase j).card = 1 := by
   omega
 
 theorem State.regular (s : p.State x K N W I n a l g) (h : p.Valid d b)
-    (c : p.Coverage x K N W) (hc : p.D ≤ I.card)
+    (c : p.Coverage x K N W)
     (hr : (K.spectrum x).Regular I (trim p.H I) p.D (K.reserve x I) p.E) :
     p.Reduces x K N W I := by
   obtain ⟨t,ht,hs₁⟩ := hr.exponent hr.sub subset_rfl
   obtain ⟨q,_,hs₂⟩ := hr.exponent subset_rfl hr.sub
+  have hne : I.Nonempty := by
+    by_contra! hn
+    have hy := hs₁.abundant
+    have hm := hr.pos
+    have he : 0 ≤ p.E := le_trans (by norm_num) h.threshold
+    rw [hn] at hy hm
+    simp [Spectrum.high,Spectrum.energy,not_lt.mpr he] at hy
+    linarith only [hy,hm]
   have he := s.endpoints
   have h₀ := s.paid
   rcases le_or_gt (4*t) q with hq|hq
-  · refine ⟨trim p.H I,trim_strict h.length (card_pos.mp (h.degree.trans_le hc)),
+  · refine ⟨trim p.H I,trim_strict h.length hne,
       n,a,l+1,g,hr.sub.trans s.inside,s.sparse.mono hr.sub,
       s.trims.advance hr hs₁ ht hs₂ hq,s.single.mono hr.sub,(ends_trim ..).trans he,?_⟩
     have hh := (trim_twice p.H I).trans (Nat.add_le_add_left
@@ -205,45 +231,46 @@ theorem State.regular (s : p.State x K N W I n a l g) (h : p.Valid d b)
 
 theorem State.step (s : p.State x K N W I n a l g) (h : p.Valid d b)
     (c : p.Coverage x K N W) (o : Orbit x b) (hs : K.Supported p.B) (hl : K.Localized p.D r)
-    (ha : 2^p.D * (returning x r I).card ≤ 2^I.card) (hc : p.D ≤ I.card) : p.Reduces x K N W I := by
+    (ha : 6*K.reserve x I/5 ≤ (K.spectrum x).score I 1) : p.Reduces x K N W I := by
   by_cases hw : ∀ k ∈ K.modes, (K.spectrum x).energy (trim p.H I) k ≤ p.E →
       variation x I k ≤ 1/8
-  · exact s.regular h c hc (K.regular_count hl ha (trim_sub ..) h.threshold hw)
+  · exact s.regular h c (Kernel.regular_of_score hl (trim_sub ..) h.threshold hw ha)
   push Not at hw
   obtain ⟨k,hk,he,hg⟩ := hw
   exact s.first h c o hs hk he hg
 
-/-- Stop as soon as the fraction is large enough or the remaining
-number of positions is small. -/
-theorem stop (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
+/-- Stop at a small score, independently of all later shifts. -/
+theorem stable (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
     (hs : K.Supported p.B) (hl : K.Localized p.D r) :
-    ∃ I ⊆ range N, (range N \ I).card + p.D ≤ p.bound d ∧
-      (I.card < p.D ∨ 2^I.card < 2^p.D * (returning x r I).card) := by
+    ∃ I ⊆ range N, (range N \ trim p.H I).card + p.D ≤ p.bound d ∧
+      (K.spectrum x).score I 1 < 6*K.reserve x I/5 := by
   classical
   let F := fun z : ℕ => ∃ I : Finset ℕ, I.card = z ∧ ∃ n a l g, p.State x K N W I n a l g
   have h0 : ∃ z, F z := ⟨N,range N,card_range _,0,0,0,0,start h hl⟩
   obtain ⟨I,hi,n,a,l,g,s⟩ := Nat.find_spec h0
-  refine ⟨I,s.inside,s.deletions h c,?_⟩
-  by_contra! he
-  obtain ⟨J,hj,hJ⟩ := s.step h c o hs hl he.2 he.1
-  exact Nat.find_min h0 (hj.trans_eq hi) ⟨J,rfl,hJ⟩
+  refine ⟨I,s.inside,s.trimmed h c,?_⟩
+  have hn : ¬ p.Reduces x K N W I := by
+    rintro ⟨J,hj,hJ⟩
+    exact Nat.find_min h0 (hj.trans_eq hi) ⟨J,rfl,hJ⟩
+  exact lt_of_not_ge (fun hh => hn (s.step h c o hs hl hh))
+
+/-- The score forces a large proportion of returning subsets. -/
+theorem stop (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
+    (hs : K.Supported p.B) (hl : K.Localized p.D r) :
+    ∃ I ⊆ range N, (range N \ I).card + p.D ≤ p.bound d ∧
+      2^I.card < 2^p.D * (returning x r I).card := by
+  obtain ⟨I,hi,hd,hscore⟩ := stable h c o hs hl
+  refine ⟨I,hi,(Nat.add_le_add_right (card_le_card
+    (sdiff_subset_sdiff subset_rfl (trim_sub p.H I))) _).trans hd,?_⟩
+  exact lt_of_not_ge (fun hh => hscore.not_ge (K.start_count hl hh).le)
 
 /-- Conditioning on at most bound(d)-D zero digits yields a fraction
 strictly greater than 2^(-D). -/
 theorem condition (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
-    (hs : K.Supported p.B) (hl : K.Localized p.D r) (hr : 1 ≤ r) :
+    (hs : K.Supported p.B) (hl : K.Localized p.D r) (_hr : 1 ≤ r) :
     ∃ I ⊆ range N, (range N \ I).card + p.D ≤ p.bound d ∧
       2^I.card < 2^p.D * (returning x r I).card := by
-  obtain ⟨I,hi,hb,hI⟩ := stop h c o hs hl
-  refine ⟨I,hi,hb,?_⟩
-  rcases hI with hc|hc
-  · have hem : ∅ ∈ returning x r I := by
-      refine mem_returning.mpr ⟨empty_subset _,fun i => ?_⟩
-      simp only [pointSum,sum_empty,circleDist_zero]
-      positivity
-    apply (Nat.pow_lt_pow_right (by decide : 1 < 2) hc).trans_le
-    exact Nat.le_mul_of_pos_right _ (card_pos.mpr ⟨∅,hem⟩)
-  exact hc
+  exact stop h c o hs hl
 
 /-- A probability lower bound for the unconditioned choices. -/
 theorem proportion (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
@@ -267,7 +294,7 @@ theorem finite (h : p.Valid d b) (o : Orbit x b)
   obtain ⟨I,hi,hb,hI⟩ := stop h (Coverage.full h o hs) o hs hl
   have hc : I.card < p.D := by
     by_contra! hh
-    exact (hI.resolve_left hh.not_gt).not_ge (ha.count hi hh)
+    exact hI.not_ge (ha.count hi hh)
   rw [card_sdiff_of_subset hi,card_range] at hb
   omega
 

@@ -2,6 +2,8 @@
 
 [Near-quadratic length](QUADRATIC.md) · [Matching obstruction](TREE.md) · [Marked positions](MARKERS.md)
 
+**Stronger conclusion.** [Universal completion](COMPLETION.md) shows that every word can be changed on a fixed set of positions to reach any attainable target within the same tolerance. It gives a probability bound even for correlated digits under a uniform lower bound on the probabilities of both values conditional on all other digits.
+
 ## 1. The result
 
 Take $b,r\ge2$, $d\ge1$ and any finite orbit on the $d$-torus

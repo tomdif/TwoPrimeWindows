@@ -16,6 +16,7 @@ public import TwoPrimeWindows.ReturnBudget
 public import TwoPrimeWindows.ReturnTheorem
 public import TwoPrimeWindows.MarkedOne
 public import TwoPrimeWindows.ReturnDensity
+public import TwoPrimeWindows.ReturnCompletion
 
 /-!
 # Two-prime windows
@@ -195,3 +196,17 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.many_returns
 #print axioms TwoPrimeWindows.Returns.mixed_proportion
 #print axioms TwoPrimeWindows.Returns.binary_proportion
+
+#print axioms TwoPrimeWindows.Returns.Budget.stable
+#print axioms TwoPrimeWindows.Returns.Kernel.shifted_many
+#print axioms TwoPrimeWindows.Returns.Adequate.omitted
+#print axioms TwoPrimeWindows.Returns.Spectrum.retain_score
+#print axioms TwoPrimeWindows.Returns.Kernel.control
+#print axioms TwoPrimeWindows.Returns.Budget.select
+#print axioms TwoPrimeWindows.Returns.Scale.Fits.correction_bound
+#print axioms TwoPrimeWindows.Returns.correction_positions
+#print axioms TwoPrimeWindows.Returns.many_completions
+#print axioms TwoPrimeWindows.Returns.universal_completion
+#print axioms TwoPrimeWindows.Returns.approximate_sublist
+#print axioms TwoPrimeWindows.Returns.full_projection
+#print axioms TwoPrimeWindows.Returns.Avoids.all_ones
