@@ -1,6 +1,29 @@
 # Two-prime windows
 
-A compatible residue system gives a point of the circle at every positive modulus. How much of this data does it take to distinguish an ordinary integer from a nonintegral system?
+A compatible residue system assigns a remainder to every positive modulus. If one modulus divides another, the larger remainder must reduce to the smaller. Such a system need not come from a single signed integer.
+
+## How many tests force an integer?
+
+At a chosen modulus $q$, ask whether the remainder lies strictly between $q/3$ and $2q/3$. There is a fixed set of moduli such that a system comes from a signed integer **if and only if** only finitely many answers are yes. Counting distinct tests up to $X$, the leading constant is optimal.
+
+$$
+N(X)=\log_3 X+O(\sqrt{\log X}),\qquad
+\liminf_{X\to\infty}\frac{N(X)}{\log_3 X}\ge1\quad\text{for every recognizing set.}
+$$
+
+The same statement holds for the open interval $(1/s,1-1/s)$ with $\log_s X$ for every integer $s\ge3$. [Proof and explicit schedule](OPTIMAL_SAMPLING.md) · [Lean proof of the block lemma](TwoPrimeWindows/RadixBlock.lean)
+
+## How much information survives?
+
+Test the middle third at $2^h B^j$, for $0\le h\le L$ in every row $j$, with $B\ge2$ even. Eventual avoidance forces a common integer in the base-$B$ system exactly when $3\cdot2^L>B$. When equality holds, **one independent bit per step** survives. In general a nonzero strict interior representative has exactly
+
+$$
+1+\left\lfloor\frac{B}{3\cdot2^L}\right\rfloor+\left\lfloor\frac{B-1}{3\cdot2^L}\right\rfloor
+$$
+
+continuations. The bit stream can be read from the exact residues even though all the middle-third tests say no. The Lean code proves the [threshold and nonrational examples](TwoPrimeWindows/MiddleHidden.lean), the [branch count](TwoPrimeWindows/Branching.lean), and a [bijection for variable rows with nested terminal moduli](TwoPrimeWindows/RowCoding.lean).
+
+## Two-prime grids
 
 **Seven exceptions.** Divide the least nonnegative residue modulo $2^i3^j$ by that modulus, for every $i,j\ge0$. At least one of the three open thirds of the circle is missed forever **if and only if** the 2-adic and 3-adic components are the same integer from
 $$
@@ -33,7 +56,7 @@ python3 -B scripts/check_all.py
 
 The first command fetches the Mathlib build cache on a fresh checkout. The root file prints the axioms of the principal Lean theorems. The Python checks require Python 3.9 or newer and the standard library. They use exact arithmetic, with a second direct enumeration for the sharp windows. The runner compares the results with the [recorded checks](checks/).
 
-The Lean proofs also cover the [exact strip threshold and hidden binary sequences](TwoPrimeWindows/MiddleHidden.lean), the [global test](TwoPrimeWindows/MiddleGlobal.lean), and [one test per dyadic interval](TwoPrimeWindows/OnePerInterval.lean). These are mathematical theorems about infinite profiles. A finite transcript alone can always be matched by an ordinary integer.
+The Lean proofs also cover the [exact strip threshold and hidden binary sequences](TwoPrimeWindows/MiddleHidden.lean), the [global test](TwoPrimeWindows/MiddleGlobal.lean), [one test per dyadic interval](TwoPrimeWindows/OnePerInterval.lean), and [four simultaneous readings for all thirds](TwoPrimeWindows/FourReadings.lean). These are mathematical theorems about infinite profiles. A finite transcript alone can always be matched by an ordinary integer.
 
 ## Background and scope
 
