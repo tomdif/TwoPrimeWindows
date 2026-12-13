@@ -1,0 +1,8 @@
+detector cases, extreme words and full-grid inputs: 280 1260109 252395
+ordinary lifts, including the zero index: 920178
+stages, groups, new moduli: 28 504 120140
+base 3 length 4096 tree list length 229
+base 4 length 4096 tree list length 255
+base 5 length 4096 tree list length 276
+base 6 length 4096 tree list length 293
+base 10 length 4096 tree list length 340

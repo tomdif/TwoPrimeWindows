@@ -2,6 +2,8 @@
 
 Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for definitions, proofs and references. The [main argument](OPTIMAL_SAMPLING.md) can also be read on GitHub. This is a research note. A written proof, a finite calculation and a Lean theorem provide different kinds of evidence.
 
+**Current upper bound.** [Recognition with cube-root overhead](TREE.md) improves on the original construction in the paper. It settles the limiting ratio in the [ternary criterion](TERNARY.md). The [independent integer checks](scripts/check_tree.py) cover finite instances.
+
 ## Results in reading order
 
 | Pages | Question and result | What to inspect |

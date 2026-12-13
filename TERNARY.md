@@ -30,7 +30,7 @@ $$
              \liminf_{X\to\infty}\frac{N(X)-\log_3 X}{\sqrt{\log X}}=0 .
 $$
 
-If $\eta>0$, every recognizing schedule satisfying (1) has surplus at least $\Omega_{\mathcal Q}(\sqrt{\log X})$. A [matching schedule](CUTS.md#4-a-construction-attaining-the-rate) is already available. **The value of $\eta$ is unresolved here.** This reduction leaves schedules without (1) unrestricted.
+**Resolved by a direct construction.** The [tree of positive sums](TREE.md#1-a-tree-of-positive-sums) gives $E(v)=O(\sqrt v)$, hence $\eta=0$. The [specific supply of divisors](TREE.md#3-the-schedule) gives an even better rate for the schedule than the general conversion below. We retain the equivalence because it explains the two directions of the relationship, including the constraint on every pair of late cuts.
 
 ## First bounds and subadditivity
 

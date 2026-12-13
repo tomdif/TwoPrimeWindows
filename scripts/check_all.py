@@ -14,6 +14,7 @@ NAMES = (
     "recurrent_windows",
     "optimal_sampling",
     "cuts",
+    "tree",
     "row_information",
     "finite_rectangles",
     "general_windows",

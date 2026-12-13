@@ -9,11 +9,11 @@ A compatible residue system assigns a remainder to every positive modulus. If on
 At a chosen modulus $q$, ask whether the remainder lies strictly between $q/3$ and $2q/3$. There is a fixed set of moduli such that a system comes from a signed integer **if and only if** only finitely many answers are yes. Counting distinct tests up to $X$, the leading constant is optimal.
 
 $$
-N(X)=\log_3 X+O(\sqrt{\log X}),\qquad
+N(X)=\log_3 X+O((\log X)^{1/3}),\qquad
 \liminf_{X\to\infty}\frac{N(X)}{\log_3 X}\ge1\quad\text{for every recognizing set.}
 $$
 
-The same statement holds for the open interval $(1/s,1-1/s)$ with $\log_s X$ for every integer $s\ge3$. [Proof and explicit schedule](OPTIMAL_SAMPLING.md) · [Lean proof of the block lemma](TwoPrimeWindows/RadixBlock.lean)
+The same statement holds for the open interval $(1/s,1-1/s)$ with $\log_s X$ for every integer $s\ge3$. The [cube-root construction](TREE.md) groups digits into blocks, combines their phases by a tree of positive sums and supplies every divisor used by the resulting tests. [Earlier construction](OPTIMAL_SAMPLING.md) · [Exact checks](checks/tree.txt)
 
 ### Can the error be bounded?
 
@@ -29,7 +29,7 @@ In particular no schedule works with $\log_s X+O(1)$ tests, since a logarithmic 
 
 A cut is a tested modulus divisible by every earlier one. At base three, consider a sequence of cuts $P_j$. In each block let $e_j$ count tests outside the list $P_j,P_j/3,P_j/9,\ldots$. If the averages of $3^{e_j}$ stay bounded, the surplus must be at least of order $\sqrt{\log X}$. A construction attains this rate. [Proof and construction](CUTS.md) · [Lean cut bound](TwoPrimeWindows/CostCuts.lean) · [Lean valuation bound](TwoPrimeWindows/CostValuation.lean)
 
-If only the averages of $e_j$ are bounded, improving this order is equivalent to detecting all nonzero length-$v$ ternary words made of $0,2$ with $o(v)$ extra multipliers. The [finite criterion](TERNARY.md) includes both directions and the [first six exact values](checks/cuts.txt). The limiting ratio and the unrestricted minimum remain open here.
+With only bounded averages of $e_j$, the [finite ternary criterion](TERNARY.md) asks whether all nonzero words in $0,2$ of length $v$ can be detected with $o(v)$ extra multipliers. **Yes.** A [tree of positive sums](TREE.md#1-a-tree-of-positive-sums) needs $O(\sqrt v)$, giving limiting ratio zero. The stronger divisibility information in that construction leads to the cube-root error above. [Small exact optima](checks/cuts.txt)
 
 ## How much information survives?
 
