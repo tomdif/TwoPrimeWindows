@@ -167,7 +167,17 @@ The surplus is the number of tests through $X$ minus $\log_s X$. The following b
 
 The stage has $j+1$ supply blocks, six extensions and $b$ final blocks. Thus it changes the surplus by $O_s(b)$, and all previous stages do so in total by geometric summation. The final blocks alone increase the logarithm by at least $2vb=2b^3$. The whole stage increases it by $O_s(b^3)$. For $X$ in stage $j\ge2$ the preceding stage supplies the lower comparison, giving $\log X=\Theta_s(b^3)$. This proves the upper bound.
 
-For the matching lower bound on this schedule, every final block ends at a [cut](CUTS.md), and the preceding stage provides at least $b/2$ of them. The upper estimate implies reciprocal summability, so the [cut rate](CUTS.md#1-what-happens-at-a-cut) gives surplus $\Omega_s(b)$. The chosen ends also have a bounded **average** number of extra tests per block. Each stage contributes $O_s(b)$ of them and already has $\Omega(b)$ earlier ends. For $s=3$ this realizes the improved side of the [finite criterion](TERNARY.md).
+There is a direct matching lower bound for this schedule. Follow only the preparation and the main lists in increasing order. All jumps have ratio at most $s$. In an ordinary block the first ratio even satisfies
+$$
+       \frac{R_d}{s^{d-1}}\le s-1
+$$
+since $s^d-R_d=1+s+\cdots+s^{d-1}\ge s^{d-1}$. For an extension the same calculation applies with $d=2v+1$ because the extra factor $s^v$ cancels from the first ratio. If $k$ such smaller jumps are complete by $X\ge s^8$, multiplication of the ratios, allowing one final incomplete jump, gives
+$$
+             X\le s^8 s^{N(X)}\left(\frac{s-1}{s}\right)^k .
+$$
+Here the initial $s^8$ is itself one counted test. For $X$ in stage $j\ge2$ the preceding stage alone gives $k\ge b/2$. This proves the lower bound.
+
+Every final block also ends at a [cut](CUTS.md), so the [cut rate](CUTS.md#1-what-happens-at-a-cut) gives a second proof. The chosen ends have a bounded **average** number of extra tests per block. Each stage contributes $O_s(b)$ of them and already has $\Omega(b)$ earlier ends. For $s=3$ this realizes the improved side of the [finite criterion](TERNARY.md).
 
 ## Verification
 
@@ -187,6 +197,8 @@ For the matching lower bound on this schedule, every final block ends at a [cut]
 | Repetition, preparation and transfer between stages | [TreeRuns](TwoPrimeWindows/TreeRuns.lean), [TreePrepare](TwoPrimeWindows/TreePrepare.lean), [TreeFinish](TwoPrimeWindows/TreeFinish.lean) and [TreeStage](TwoPrimeWindows/TreeStage.lean), `make_stage` |
 | Construction on all scales, endpoint removal and recognition | [TreeSchedule](TwoPrimeWindows/TreeSchedule.lean), `exists_schedule`, `eventually_strict` and `Schedule.recognition` |
 | All-cutoff bound and combined existence theorem | [TreeCost](TwoPrimeWindows/TreeCost.lean), `Schedule.price` and `cube_root_schedule` |
+| Accumulating the smaller jumps | [TreeWalk](TwoPrimeWindows/TreeWalk.lean) and [TreePath](TwoPrimeWindows/TreePath.lean), `Walk.gain` and `usable.route` |
+| Matching lower bound and simultaneous theorem | [TreeLower](TwoPrimeWindows/TreeLower.lean), `Schedule.lower` and `cube_root_two_sided` |
 
 These results are in the namespace `LocalTransfer.Dyadic.Profile.Tree`. See the [root audit](TwoPrimeWindows.lean) and [its recorded output](checks/lean.txt).
 
@@ -197,4 +209,11 @@ $$
 $$
 Take $k=1+\lfloor(\log_s X)^{1/3}\rfloor$. This gives the stated upper bound. The explicit constant is convenient for verification and is not optimized.
 
-The matching lower bound for this construction in §5 is a written deduction using the [formal cut inequality](TwoPrimeWindows/CostCuts.lean). [The exact checker](scripts/check_tree.py) compares the detector with every word in the tested finite ranges, checks whole grids at small parameters, tests perturbed lifts with both signs and examines all actual moduli in four stages at seven bases. See [its output](checks/tree.txt). Numerical checks alone do not establish the infinite assertion.
+**Exact formal lower bound.** For that same set and every $X\ge s^8$ there is an integer $k$ satisfying both
+$$
+              X<s^{512s k^3},\qquad
+              s^k X\le(s-1)^k s^{N(X)+9}.
+$$
+Thus $N(X)-\log_s X>\log_s(s/(s-1))\,(\log_s X/(512s))^{1/3}-9$. All powers and counts in the Lean statement are over the natural numbers. The upper and lower assertions use separate choices of $k$.
+
+[The exact checker](scripts/check_tree.py) compares the detector with every word in the tested finite ranges, checks whole grids at small parameters, tests perturbed lifts with both signs and examines all actual moduli in four stages at seven bases. See [its output](checks/tree.txt). Numerical checks alone do not establish the infinite assertion.

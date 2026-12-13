@@ -63,3 +63,7 @@
 'LocalTransfer.Dyadic.Profile.Tree.Schedule.recognition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LocalTransfer.Dyadic.Profile.Tree.Schedule.price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LocalTransfer.Dyadic.Profile.Tree.cube_root_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Tree.Walk.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Tree.usable.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Tree.Schedule.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Tree.cube_root_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]

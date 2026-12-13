@@ -1,5 +1,5 @@
 module
-public import TwoPrimeWindows.TreeBudget
+public import TwoPrimeWindows.TreePath
 
 /-!
 # Repeated blocks and the supply of divisors
@@ -26,6 +26,23 @@ lemma Packed.weaken (h : Packed s F P T c A) (hs : 0 < s) (he : c ≤ d) :
 lemma Packed.of_dvd (h : Packed s F P T c A) (he : G ∣ F) :
     Packed s G P T c A := ⟨h.toSegment.of_dvd he,h.price⟩
 
+/-- A segment with a price bound and a selected increasing sequence
+of length at most n, gaining k factors of s/(s-1). -/
+structure Traced (s F P T c n k : ℕ) (A : Finset ℕ) : Prop extends Packed s F P T c A where
+  route : Route s P T n k A
+
+variable {n k l e : ℕ}
+
+lemma Traced.append (h : Traced s F P T c n k A) (h' : Traced s F T V d l e B)
+    (hs : 0 < s) : Traced s F P V (c+d) (n+l) (k+e) (A ∪ B) :=
+  ⟨h.toPacked.append h'.toPacked hs,h.route.append h'.route⟩
+
+lemma Traced.weaken (h : Traced s F P T c n k A) (hs : 0 < s) (he : c ≤ d) (hl : n ≤ l) :
+    Traced s F P T d l k A := ⟨h.toPacked.weaken hs he,h.route.weaken hl⟩
+
+lemma Traced.of_dvd (h : Traced s F P T c n k A) (he : G ∣ F) :
+    Traced s G P T c n k A := ⟨h.toPacked.of_dvd he,h.route⟩
+
 lemma clear.left (h : clear x s (A ∪ B)) : clear x s A :=
   fun q hq => h q (mem_union_left _ hq)
 
@@ -43,27 +60,27 @@ lemma Carries.append (h : Carries s P T H A) (h' : Carries s T V H B)
 
 theorem repeat_blocks (hs : 0 < s)
     (single : ∀ U : ℕ, 0 < U → G ∣ U →
-      ∃ A, Packed s F U (V*U) c A ∧ Carries s U (V*U) H A)
+      ∃ A, Traced s F U (V*U) c n 1 A ∧ Carries s U (V*U) H A)
     (hp : 0 < P) (hg : G ∣ P) (d : ℕ) (hd : 0 < d) :
-    ∃ A, Packed s F P (V^d*P) (d*c) A ∧ Carries s P (V^d*P) H A := by
+    ∃ A, Traced s F P (V^d*P) (d*c) (d*n) d A ∧ Carries s P (V^d*P) H A := by
   induction d,hd using Nat.le_induction with
   | base => simpa using single P hp hg
   | succ i _ ih =>
     obtain ⟨A,ha,hA⟩ := ih
     obtain ⟨B,hb,hB⟩ := single _ ha.pos (dvd_mul_of_dvd_right hg _)
-    rw [pow_succ',Nat.mul_assoc V, Nat.succ_mul]
+    rw [pow_succ',Nat.mul_assoc V, Nat.succ_mul, Nat.succ_mul]
     exact ⟨A ∪ B,ha.append hb hs,hA.append hB ha.lt.le⟩
 
 theorem ordinary_packed (hs : 3 ≤ s) (hd : 0 < d) (hp : 0 < P)
     (hf : s^d*F ∣ P) :
-    ∃ A, Packed s F P (ratio s d*P) 1 A ∧ Carries s P (ratio s d*P) (s^d) A := by
+    ∃ A, Traced s F P (ratio s d*P) 1 d 1 A ∧ Carries s P (ratio s d*P) (s^d) A := by
   cases d with
   | zero => omega
   | succ k =>
     have he : s^k*F ∣ P := dvd_trans
       (mul_dvd_mul (pow_dvd_pow s (Nat.le_succ k)) (dvd_refl _)) hf
     exact ⟨ordinaryBlock s k P,
-      ⟨ordinary_segment hs hp he,ordinary_budget hs hp he⟩,
+      ⟨⟨ordinary_segment hs hp he,ordinary_budget hs hp he⟩,ordinary_route hs hp he⟩,
       fun _ _ hh hx ha => ordinary_carry hs hp he hx ha hh⟩
 
 /-- Doubling the length of the next block is safe if one factor of two
@@ -82,7 +99,7 @@ lemma double_length (hs : 3 ≤ s) {w : ℕ} (h : 2*s^d*w < P) :
 /-- The exact sequence of ordinary blocks that creates the required stock. -/
 theorem supply_blocks (hs : 3 ≤ s) (hb : 0 < b) (hp : 0 < P)
     (hf : s^(b*2^j)*F ∣ P) :
-    ∃ A, Packed s F P (P*supply s b (j+1)) (j+1) A ∧
+    ∃ A, Traced s F P (P*supply s b (j+1)) (j+1) (2*(b*2^j)) (j+1) A ∧
       ∀ (x : Profile) (a : ℤ) (w : ℕ), clear x s A → x.represents P a →
       a.natAbs ≤ w → 2^(j+1)*s^b*w < P →
       x.represents (P*supply s b (j+1)) a ∧
@@ -93,7 +110,7 @@ theorem supply_blocks (hs : 3 ≤ s) (hb : 0 < b) (hp : 0 < P)
     simp only [pow_zero,Nat.mul_one,zero_add,pow_one,supply,one_mul] at hf ⊢
     obtain ⟨A,hA,ha⟩ := ordinary_packed hs hb hp hf
     rw [Nat.mul_comm (ratio s b)] at hA ha
-    refine ⟨A,hA,fun x a w hx he hw hlt => ?_⟩
+    refine ⟨A,hA.weaken hs' le_rfl (by omega),fun x a w hx he hw hlt => ?_⟩
     have h₁ : s^b*a.natAbs < P := by
       apply lt_of_le_of_lt _ hlt
       exact Nat.mul_le_mul (Nat.le_mul_of_pos_left _ (by decide : 0 < 2)) hw
@@ -108,7 +125,7 @@ theorem supply_blocks (hs : 3 ≤ s) (hb : 0 < b) (hp : 0 < P)
       (dvd_mul_of_dvd_left hf _)
     rw [supply,← Nat.mul_assoc P]
     rw [Nat.mul_comm (ratio s (b*2^(j+1)))] at hB hh
-    refine ⟨A ∪ B,hA.append hB hs',fun x a w hx hx' hw hlt => ?_⟩
+    refine ⟨A ∪ B,(hA.append hB hs').weaken hs' le_rfl (by omega),fun x a w hx hx' hw hlt => ?_⟩
     obtain ⟨hm,hn⟩ := ha x a (2*w) hx.left hx' (by omega) (by
       rw [show 2^(j+1)*s^b*(2*w) = 2^(j+1+1)*s^b*w by ring]
       exact hlt)

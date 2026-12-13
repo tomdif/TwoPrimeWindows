@@ -78,6 +78,43 @@ lemma preparation (hs : 3 ≤ s) (hp : 0 < P) (hg : G ∣ P)
   rw [card_range,card_range]
   omega
 
+lemma prep_route (hs : 3 ≤ s) (hp : 0 < P) (ht : t ≤ h)
+    (hl : 2^t < F) (hf : F ≤ 2^(t+1)) :
+    Route s P (2^h*F*P) (2*h+2) 0 (prep P F t h) := by
+  have hf' : 0 < F := Nat.zero_lt_of_lt hl
+  have hd : 2 ≤ s := by omega
+  have first (i : ℕ) (hi : i ≤ t) : Walk s P (prep P F t h) (2^i*P) i 0 := by
+    induction i with
+    | zero => rw [pow_zero,one_mul]; exact .start
+    | succ i ih =>
+      apply (ih (by omega)).regular
+      · rw [pow_succ',Nat.mul_assoc]
+        have hx : 0 < 2^i*P := by positivity
+        omega
+      · exact mem_union_left _ (mem_image.mpr ⟨i,mem_range.mpr hi,rfl⟩)
+      · rw [pow_succ',Nat.mul_assoc]; exact Nat.mul_le_mul_right _ hd
+  have second (i : ℕ) (hi : i ≤ h) :
+      Walk s P (prep P F t h) (2^i*F*P) (t+1+i) 0 := by
+    have hm : 2^i*F*P ∈ prep P F t h :=
+      mem_union_right _ (mem_image.mpr ⟨i,mem_range.mpr (by omega),rfl⟩)
+    induction i with
+    | zero =>
+      refine (first t le_rfl).regular ?_ hm ?_
+      · rw [pow_zero,one_mul]; exact Nat.mul_lt_mul_of_pos_right hl hp
+      · rw [pow_zero,one_mul]
+        apply (Nat.mul_le_mul_right P hf).trans
+        rw [pow_succ',Nat.mul_assoc]
+        exact Nat.mul_le_mul_right _ hd
+    | succ i ih =>
+      have he : 2^(i+1)*F*P = 2*(2^i*F*P) := by ring
+      refine (ih (by omega) (mem_union_right _ (mem_image.mpr
+        ⟨i,mem_range.mpr (by omega),rfl⟩))).regular ?_ hm ?_
+      · rw [he]
+        have hx : 0 < 2^i*F*P := by positivity
+        omega
+      · rw [he]; exact Nat.mul_le_mul_right _ hd
+  exact ⟨_,by omega,second h le_rfl⟩
+
 /-- The integer found on the second list also agrees with any short
 representative available at the preceding end. -/
 theorem preparation_start (hs : 3 ≤ s) (hp : 0 < P) (hf : 1 < F)

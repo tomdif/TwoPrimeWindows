@@ -16,7 +16,7 @@ open Finset
 variable {s j b F l t P T n v G : ℕ} {A : Finset ℕ}
 
 structure Stage (s j G P T : ℕ) (A : Finset ℕ) : Prop
-    extends Packed s G P T (32*s*2^j) A where
+    extends Traced s G P T (32*s*2^j) (32*s*(2^j)^3) (0+(j+1)+(6+2^j)) A where
   next : s^(8*(2^j*2^j))*(G*j) ∣ T
   growth : s^((2^j)^3) ≤ T
   enter : ∀ x : Profile, clear x s A → ∃ a : ℤ, x.represents T a ∧
@@ -32,7 +32,7 @@ lemma bracket (hf : 1 < F) : ∃ t : ℕ, 2^t < F ∧ F ≤ 2^(t+1) := by
 
 lemma parameters (hs : 3 ≤ s) (hj : 0 < j) (hb : b=2^j) (hf : F=s*j*(s-1)^j) :
     1 < F ∧ ∃ l t : ℕ, s^b ≤ 2^l ∧ 2^l < 2*s^b ∧ l ≤ s*b ∧
-    t ≤ l+j+3 ∧ F ≤ 2^(t+1) := by
+    t ≤ l+j+3 ∧ 2^t < F ∧ F ≤ 2^(t+1) := by
   have hp : 0 < b := by rw [hb]; positivity
   have hsj : s ≤ s*j := Nat.le_mul_of_pos_right _ hj
   have hF : 1 < F := by
@@ -58,7 +58,7 @@ lemma parameters (hs : 3 ≤ s) (hj : 0 < j) (hb : b=2^j) (hf : F=s*j*(s-1)^j) :
     (hl.trans_le hsb)
   have ht' : t < l+1+j := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp
     (ht.trans_le hF')
-  exact ⟨hF,l+1,t,hL,by rw [pow_succ']; omega,hl',by omega,hT⟩
+  exact ⟨hF,l+1,t,hL,by rw [pow_succ']; omega,hl',by omega,ht,hT⟩
 
 lemma stage_price (hs : 3 ≤ s) (hb : b=2^j) (hl : l ≤ s*b) :
     (2*(l+j+3)+2+(j+1))+(6*(2*2^j+l)+b) ≤ 32*s*2^j := by
@@ -67,13 +67,25 @@ lemma stage_price (hs : 3 ≤ s) (hb : b=2^j) (hl : l ≤ s*b) :
   rw [← hb, Nat.mul_assoc]
   omega
 
+lemma stage_length (hs : 3 ≤ s) (hb : b=2^j) (hl : l ≤ s*b) :
+    2*(l+j+3)+2+2*(b*2^j)+(6*(3*(b*2^j)+1)+b*(2*(b*2^j)+1))
+      ≤ 32*s*(2^j)^3 := by
+  have hj : j < b := hb.symm ▸ j.lt_two_pow_self
+  have hp : 0 < b := by omega
+  have h₁ : b ≤ b^3 := by simpa using Nat.pow_le_pow_right hp (by decide : 1 ≤ 3)
+  have h₂ : b*b ≤ b^3 := by simpa [sq] using Nat.pow_le_pow_right hp (by decide : 2 ≤ 3)
+  have h₃ := Nat.mul_le_mul_left s h₁
+  have h₄ := Nat.mul_le_mul_right (b^3) hs
+  rw [← hb,show b*(2*(b*b)+1)=2*b^3+b by ring,Nat.mul_assoc 32]
+  omega
+
 theorem make_stage (hs : 3 ≤ s) (hj : 0 < j) (hp : 0 < P)
     (hg : s^(2*(2^j*2^j))*G ∣ P) : ∃ T A, Stage s j G P T A := by
   let b := 2^j
   let v := b*2^j
   let n := s^v
   let F := s*j*(s-1)^j
-  obtain ⟨hF,l,t,hl,hl',hls,ht,ht'⟩ := parameters hs hj (show b=2^j from rfl)
+  obtain ⟨hF,l,t,hl,hl',hls,ht,ht₀,ht'⟩ := parameters hs hj (show b=2^j from rfl)
     (show F=s*j*(s-1)^j from rfl)
   let H := l+j+3
   let A := 2^H*F*P
@@ -83,7 +95,9 @@ theorem make_stage (hs : 3 ≤ s) (hj : 0 < j) (hp : 0 < P)
     change (s^v)^2*G ∣ P
     rw [← pow_mul,Nat.mul_comm v]
     exact hg
-  have he := preparation hs hp (dvd_trans (dvd_mul_left _ _) hh) hF ht
+  have he : Traced s G P A (2*H+2) (2*H+2) 0 (prep P F t H) :=
+    ⟨preparation hs hp (dvd_trans (dvd_mul_left _ _) hh) hF ht,
+      prep_route hs hp ht ht₀ ht'⟩
   have hsmall : s^v*G ∣ A := by
     exact dvd_mul_of_dvd_right (dvd_trans
       (mul_dvd_mul (dvd_pow_self n (by decide : (2:ℕ) ≠ 0)) (dvd_refl G)) hh) _
@@ -100,7 +114,7 @@ theorem make_stage (hs : 3 ≤ s) (hj : 0 < j) (hp : 0 < P)
     finish_stage hs hb hl hl' (show v=b*2^j from rfl) rfl (show n=s^v from rfl)
       hC.pos hstock
   have hpack := (he.append hC hs').append (hB.of_dvd (dvd_mul_right _ _)) hs'
-  refine ⟨T,_,⟨hpack.weaken hs' (stage_price hs rfl hls),?_,hg',?_⟩⟩
+  refine ⟨T,_,⟨hpack.weaken hs' (stage_price hs rfl hls) (stage_length hs rfl hls),?_,hg',?_⟩⟩
   · change s^(8*v)*(G*j) ∣ T
     rw [Nat.mul_comm 8 v,pow_mul]
     exact hd

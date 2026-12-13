@@ -16,7 +16,7 @@ theorem finish_stage (hs : 3 ≤ s) (hb : 0 < b)
     (hl : s^b ≤ 2^l) (hl' : 2^l < 2*s^b)
     (hv : v=b*2^j) (hj : b=2^j) (hn : n=s^v) (hp : 0 < P)
     (hg : n^2*stock s b j l*G ∣ P) :
-    ∃ T A, Packed s G P T (6*(2*2^j+l)+b) A ∧
+    ∃ T A, Traced s G P T (6*(2*2^j+l)+b) (6*(3*v+1)+b*(2*v+1)) (6+b) A ∧
       n^8*G ∣ T ∧ s^(b^3) ≤ T ∧ Carries s P T (s^(2*v+1)) A := by
   let R := ratio s (2*v+1)
   let W := stock s b j l
@@ -24,10 +24,11 @@ theorem finish_stage (hs : 3 ≤ s) (hb : 0 < b)
   have hr : 0 < R := ratio_pos ..
   have hn' : 0 < n := hn.symm ▸ Nat.pow_pos hs'
   have he (U : ℕ) (hu : 0 < U) (hw : n^2*W*G ∣ U) :
-      ∃ A, Packed s G U (n*R*U) (2*2^j+l) A ∧ Carries s U (n*R*U) (s^(2*v+1)) A := by
+      ∃ A, Traced s G U (n*R*U) (2*2^j+l) (3*v+1) 1 A ∧ Carries s U (n*R*U) (s^(2*v+1)) A := by
     rw [Nat.mul_assoc]
     exact ⟨extension s b j l U,
-      ⟨extension_segment hs hb hl' hv hn hu hw,extension_budget hs hb hl' hv hn hu hw⟩,
+      ⟨⟨extension_segment hs hb hl' hv hn hu hw,extension_budget hs hb hl' hv hn hu hw⟩,
+        extension_route hs hb hl' hv hn hu hw⟩,
       fun _ _ h hx ha => extension_carry hs hb hl hl' hv hn hu hw hx ha h⟩
   obtain ⟨A,hA,ha⟩ := repeat_blocks hs' he hp hg 6 (by decide)
   let U := (n*R)^6*P
@@ -38,8 +39,9 @@ theorem finish_stage (hs : 3 ≤ s) (hb : 0 < b)
     rw [show n^8*G = n^6*(n^2*G) by ring]
     exact mul_dvd_mul h₆ h₂
   have hc (V : ℕ) (hp' : 0 < V) (hf : s^(2*v)*G ∣ V) :
-      ∃ B, Packed s G V (R*V) 1 B ∧ Carries s V (R*V) (s^(2*v+1)) B :=
-    ⟨ordinaryBlock s (2*v) V,⟨ordinary_segment hs hp' hf,ordinary_budget hs hp' hf⟩,
+      ∃ B, Traced s G V (R*V) 1 (2*v+1) 1 B ∧ Carries s V (R*V) (s^(2*v+1)) B :=
+    ⟨ordinaryBlock s (2*v) V,⟨⟨ordinary_segment hs hp' hf,ordinary_budget hs hp' hf⟩,
+      ordinary_route hs hp' hf⟩,
       fun _ _ h hx ha => ordinary_carry hs hp' hf hx ha h⟩
   have hf : s^(2*v)*G ∣ U := by
     rw [Nat.mul_comm 2 v,pow_mul,← hn]
