@@ -68,6 +68,8 @@ $$
              1+\min\{\lfloor v/2\rfloor,\lfloor(b+1)/3\rfloor\}.
 $$
 
+[Requiring all earlier lengths at once](COMPLETION.md#8-the-exact-prefix-law-on-one-circle) gives the very same sharp formula. For an infinite orbit the exact bound is $1+\lfloor(b+1)/3\rfloor$. A particular orbit can cost more jointly. For doubling from $1/8$, each of the first three lengths can be handled with one position, yet they need two together. [Lean proof of both prefix laws](TwoPrimeWindows/CirclePrefixes.lean)
+
 [Universal completion and the exact scalar law](COMPLETION.md) · [Lean proof of the dimension bound](TwoPrimeWindows/ReturnCompletion.lean) · [Lean proof of the exact formula](TwoPrimeWindows/CircleSharp.lean) · [Exact examples](checks/completion.txt)
 
 ## How much does one digit of precision buy?

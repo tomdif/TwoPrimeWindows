@@ -9,7 +9,13 @@ Single-position failures for universal completion
   P={4}  outside=0  target=10
 Every optimal pair = [(0, 2), (1, 2), (2, 3), (2, 4)]
 At length 8 the same initial point needs only one position.
+Doubling 1/8 at lengths 1 to 3
+  new positions each length [0, 1, 1]
+  shared positions [0, 1, 2]
+Alternating witness then one large step, k=2,...,9.
+  final prefix alone needs 1, the preceding prefix needs k+1.
 Upper bound checked on 9438 labeled mixed orbits, lengths 1 to 5.
+Strict joint cost increase over the largest individual minimum on 426 orbits.
 Direct comparison of both algorithms for every mask through length 3.
 Sharp witness sizes, columns v=1,...,10
   b= 2 1 2 2 2 2 2 2 2 2 2

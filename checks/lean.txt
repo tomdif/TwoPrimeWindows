@@ -190,3 +190,8 @@
 'TwoPrimeWindows.Returns.prefix_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoPrimeWindows.Returns.prefix_completions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoPrimeWindows.Returns.prefix_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Circle.full_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Circle.prefix_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Circle.prefix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Circle.prefix_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Circle.infinite_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

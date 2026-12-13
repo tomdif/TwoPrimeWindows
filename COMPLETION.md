@@ -261,6 +261,58 @@ For each $N$, take a set $P_N$ as just constructed. Among finite sets contained 
 
 Fix $n$. For each of the finitely many $j\in V_n\setminus P$, maximality implies that $P\cup\{j\}\subseteq P_N$ only for bounded $N$. Beyond these bounds take $N\ge n$ with $P\subseteq P_N$. Then $P\cap V_n=P_N\cap V_n$, so every assertion for that length transfers, including the conditional count. This proves (9).
 
+## 8. The exact prefix law on one circle
+
+For strict radius $1/3$, the sharp worst-case size in (8) is **unchanged** if $P$ has to work at every prefix through $v$. On the infinite orbit the sharp size with all restrictions is
+$$
+                         1+\left\lfloor(b+1)/3\right\rfloor.          \tag{11}
+$$
+The finite lower bound follows by testing the full length alone. The infinite one follows by taking $v=2\lfloor(b+1)/3\rfloor$. The compactness argument in Section 7 passes any uniform finite upper bound to all lengths.
+
+### Why this costs something on particular orbits
+
+Start at $1/8$ and double. In units of eighths the first three points are $1,2,4$. At length two, with no correction, the empty word misses the target $3$. Either of the first two positions alone suffices by the small exterior criterion. At length three the last position alone covers the circle. Neither earlier position works alone. If only $1$ is selected, the target $4$ is missed from the empty word. If only $2$ is selected, the target $5$ is missed. Thus each individual minimum is at most one, yet two positions are required jointly.
+
+The gap with the **last** length alone is unbounded. Take the alternating example in Section 5 with $k\ge2$, $q=3k$, $b=q-1$, through length $2k$. Then use multiplier $\lfloor q/2\rfloor$ once. The new point has distance $>1/3$, so it suffices by itself for the full word. The preceding prefix already requires $k+1$ positions.
+
+The [exact computation](scripts/check_completion.py) finds 426 instances of a joint cost exceeding *every* individual minimum among 9,438 labelled small orbits. It keeps all admissible masks, extending each by both choices of the next bit. [Report](checks/completion.txt)
+
+### Save one position before the first crossing
+
+Write $k=\min(\lfloor v/2\rfloor,\lfloor(b+1)/3\rfloor)$ and $t_i=\|x_i\|$. Call a prefix light if every set of at most $k+1$ positions in it has total distance at most $1/3$.
+
+**Lemma.** In a light prefix of length strictly less than $v$, at most $k$ positions can be selected so that the *unselected* total is strictly less than $1/3$.
+
+First see why this suffices. If there is a first prefix that is not light, let $j$ be its last index. Keep the $k$ heaviest earlier positions, or all earlier positions if fewer are available. They minimize the unselected total and so work for all the earlier prefixes by the lemma. Now add $j$. The selected total is strictly greater than $1/3$, because any first crossing uses $j$ and at most $k$ earlier terms. Hence the circle is covered from now on. If no crossing occurs, apply the lemma before the last position and add that position. This works by the small exterior criterion throughout.
+
+**Proof for the length bound.** When $k=\lfloor v/2\rfloor$, the shorter prefix has length at most $2k$. If there are more than $k$ terms, leave $k$ outside, keeping one positive term inside. Adding that term to the outside set proves strictness. If all terms vanish or the length is at most $k$, the conclusion is immediate. This part applies to arbitrary lists.
+
+**Proof for the multiplier bound.** Take $k=\lfloor(b+1)/3\rfloor\ge1$, so $b\le3k+1$. Consider a nonempty light prefix ending at index $m$. We may assume $t_0>0$. Let $S$ be the positions $j<m$ where the centered carry is nonzero and $U$ the complement, including the last index. Write $T_A=\sum_{j\in A}t_j$. By the same summation as in Section 5, $|S|\le k$, since $1\le b t_j+t_{j+1}$ at each carry. On $U$ before the last index, $2t_j\le t_{j+1}$.
+
+Whenever numbers $f_j$ equal $t_j$ on $U$ and $2t_j\le f_{j+1}$ on $U\setminus\{m\}$, summing gives
+$$
+ T_U+f_0+\sum_{j\in S} f_{j+1}\ \le\ \sum_{j\in S} f_j+2t_m.         \tag{12}
+$$
+Use $f=t$. If $|S|<k$, keep $S\cup\{m\}$. Then $T_U-t_m\le T_S+t_m-t_0<1/3$ by lightness.
+
+It remains to handle $|S|=k$. Put $u=1/3-T_S$. Every $t_j$ in $U$ is at most $u$. Suppose $T_U\ge1/3$. Equation (12) with $f=t$ gives
+$$
+                         Z=\sum_{j\in S}t_{j+1}\le2t_m-u-t_0<u .
+$$
+In particular $u>0$. Apply (12) a second time with $f_j=\min(t_j,2u)$. It still applies since $t_j\le u$ on $U$. The clipping leaves every successor of a carry unchanged because its distance is at most $Z<u$. Also $f_0>0$. Thus
+$$
+ \begin{aligned}
+ T_U &< 2(k+1)u-Z \\
+     &\le 2(k+1)u-k+(3k+1)(1/3-u) \\
+     &= 1/3-(k-1)u \le 1/3 .
+ \end{aligned}
+$$
+Here the second line uses $k\le bT_S+Z$. This contradiction proves the lemma and the sharp prefix law.
+
+### A limit on what can be fixed in advance
+
+Even on one circle it is impossible to choose one setting of the correction bits that works unchanged at every stopping time for arbitrary exterior data. Use doubling from $1/3$. Beyond the last correction position, prescribe a single one against the zero target. Every partial sum is a multiple of $1/3$. To succeed strictly it must be zero modulo one, which cannot hold immediately before and immediately after that one.
+
 ## Verification guide
 
 | Step | Lean source |
@@ -276,5 +328,6 @@ Fix $n$. For each of the finitely many $j\in V_n\setminus P$, maximality implies
 | All prefixes use one candidate universe | [ReturnCapture](TwoPrimeWindows/ReturnCapture.lean), `Orbit.capture_all` and [ReturnCapacity](TwoPrimeWindows/ReturnCapacity.lean), `Budget.Capacity.cover_all` |
 | The shared budget (10) and the final readout | [ReturnTrace](TwoPrimeWindows/ReturnTrace.lean), `Budget.stable_prefixes` and [ReturnPrefixLayers](TwoPrimeWindows/ReturnPrefixLayers.lean), `Budget.certify_prefixes` |
 | Compactness and all prefixes (9) | [ReturnPrefixes](TwoPrimeWindows/ReturnPrefixes.lean), `frequent_restrictions`, `prefix_controls`, `prefix_completions` and `prefix_completion` |
+| Exact one-dimensional costs with every prefix required | [CirclePrefixes](TwoPrimeWindows/CirclePrefixes.lean), `Circle.full_jumps`, `Circle.prefix_sharp` and `Circle.infinite_sharp` |
 
-The finite theorem (1), the stronger count (7), the exact scalar law (8) and both infinite completion theorems including (9) are machine checked. The probability corollary has a written proof.
+The finite theorem (1), the stronger count (7), the exact scalar law (8) and the all-prefix theorems (9) and (11), and the padded infinite version are machine checked. The probability corollary has a written proof.

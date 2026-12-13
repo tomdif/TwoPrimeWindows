@@ -89,6 +89,23 @@ def witness(b, v):
     return q, phases(q, 1, [q - 1] * (v - 1))
 
 
+def prefix_minima(n, points):
+    """Optimize separately and jointly, retaining every working mask at each stage."""
+    table = sums(n, points)
+    valid = [0]
+    indiv = []
+    common = []
+    for j in range(len(points)):
+        end = 1 << (j + 1)
+        sums_prefix = table[:end]
+        ok = [w for w in range(end) if tests(n, sums_prefix, w)[2]]
+        good = set(ok)
+        valid = [v + t for v in valid for t in (0, end // 2) if v + t in good]
+        indiv.append(min(bin(w).count("1") for w in ok))
+        common.append(min(bin(w).count("1") for w in valid))
+    return indiv, common
+
+
 def main():
     points = phases(29, 1, (3,) * 4)
     residues = sums(29, points)
@@ -111,22 +128,43 @@ def main():
     print("Every optimal pair =", best)
     print("At length 8 the same initial point needs only one position.")
 
+    separate, joint = prefix_minima(8, [1, 2, 4])
+    assert separate == [0, 1, 1] and joint == [0, 1, 2]
+    print("Doubling 1/8 at lengths 1 to 3")
+    print("  new positions each length", separate)
+    print("  shared positions", joint)
+    for k in range(2, 10):
+        q = 3 * k
+        b = q - 1
+        values = phases(q, 1, [b] * (2 * k - 1) + [q // 2])
+        assert 3 * min(values[-1], q - values[-1]) > q
+        assert values[:-1] == [1, b] * k
+    print("Alternating witness then one large step, k=2,...,9.")
+    print("  final prefix alone needs 1, the preceding prefix needs k+1.")
+
     count = 0
+    gaps = 0
     for v in range(1, 6):
         for multipliers in product(range(2, 5), repeat=v - 1):
             b = max(multipliers, default=2)
             for q in range(1, 13):
                 for initial in range(q):
                     values = phases(q, initial, multipliers)
-                    assert first(q, values, v <= 3)[-1] <= bound(b, v)
+                    separate, joint = prefix_minima(q, values)
+                    assert first(q, values, v <= 3)[-1] == separate[-1]
+                    assert max(separate) <= joint[-1] <= bound(b, v)
+                    gaps += max(separate) < joint[-1]
                     count += 1
     print(f"Upper bound checked on {count} labeled mixed orbits, lengths 1 to 5.")
+    print(f"Strict joint cost increase over the largest individual minimum on {gaps} orbits.")
     print("Direct comparison of both algorithms for every mask through length 3.")
 
     print("Sharp witness sizes, columns v=1,...,10")
     for b in (2, 3, 4, 5, 8, 11, 14, 17):
         row = [first(*witness(b, v))[-1] for v in range(1, 11)]
         assert row == [bound(b, v) for v in range(1, 11)]
+        assert all(prefix_minima(*witness(b, v))[1][-1] == row[v - 1]
+                   for v in range(1, 8))
         print(f"  b={b:2d}", *row)
     print("All checks passed.")
 

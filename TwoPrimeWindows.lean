@@ -20,6 +20,7 @@ public import TwoPrimeWindows.ReturnCompletion
 public import TwoPrimeWindows.CircleSharp
 public import TwoPrimeWindows.ReturnInfinite
 public import TwoPrimeWindows.ReturnPrefixes
+public import TwoPrimeWindows.CirclePrefixes
 
 /-!
 # Two-prime windows
@@ -240,3 +241,9 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.prefix_controls
 #print axioms TwoPrimeWindows.Returns.prefix_completions
 #print axioms TwoPrimeWindows.Returns.prefix_completion
+
+#print axioms TwoPrimeWindows.Returns.Circle.full_jumps
+#print axioms TwoPrimeWindows.Returns.Circle.prefix_length
+#print axioms TwoPrimeWindows.Returns.Circle.prefix_upper
+#print axioms TwoPrimeWindows.Returns.Circle.prefix_sharp
+#print axioms TwoPrimeWindows.Returns.Circle.infinite_sharp
