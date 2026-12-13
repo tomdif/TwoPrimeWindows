@@ -1,6 +1,6 @@
 # Simultaneous returns in nearly quadratic length
 
-[Lean theorem](TwoPrimeWindows/ReturnTheorem.lean) · [Explicit bound](#an-explicit-version-checked-in-lean) · [Shorter cubic proof](RETURNS.md) · [Matching power in the construction](TREE.md) · [Applications to cost](#8-cost-at-cuts)
+[Uniform proportion](DENSITY.md) · [Lean theorem](TwoPrimeWindows/ReturnTheorem.lean) · [Explicit bound](#an-explicit-version-checked-in-lean) · [Shorter cubic proof](RETURNS.md) · [Matching power in the construction](TREE.md) · [Applications to cost](#8-cost-at-cuts)
 
 ## 1. Statement
 

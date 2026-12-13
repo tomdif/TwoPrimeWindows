@@ -49,6 +49,14 @@ For a point in $d$ dimensions repeatedly multiplied by integers between $2$ and 
 
 The logarithmic gap and the unrestricted optimum remain open. Lean proves the [near-quadratic theorem and the length bound for detectors](TwoPrimeWindows/ReturnTheorem.lean) with an [explicit constant](QUADRATIC.md#an-explicit-version-checked-in-lean). The asymptotic applications at cuts have written proofs.
 
+### How many words return?
+
+Fix any point in $d$ dimensions and multiply it successively by integers from $2$ to $b$. Choose a subset of the first $v$ positions uniformly among all $2^v$ possibilities. For any fixed $r\ge2$, the probability that the sum is strictly within $1/r$ of zero in every coordinate is at least
+$$
+                       2^{-C_{b,r}d^2\log^4(2d)} .
+$$
+This lower bound is independent of $v$ and of the starting point. In base three there are examples with proportion $2^{-\Omega(d^2)}$ for every sufficiently large length. The [density proof](DENSITY.md) also covers independent unequal probabilities bounded away from zero and one.
+
 ## How much does one digit of precision buy?
 
 Write the numbers from $1$ to $s^{2h+1}-1$ in base $s\ge3$. Keep those whose middle digit is below $s-1$. Choose coordinates $y_i$ so every retained number $k$ satisfies $\|k y_i\|\ge1/s$ for at least one $i$.
