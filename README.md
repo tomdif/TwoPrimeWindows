@@ -66,7 +66,7 @@ $$
              1+\min\{\lfloor v/2\rfloor,\lfloor(b+1)/3\rfloor\}.
 $$
 
-[Universal completion and the exact scalar law](COMPLETION.md) · [Lean proof of the dimension bound](TwoPrimeWindows/ReturnCompletion.lean) · [Exact examples](checks/completion.txt)
+[Universal completion and the exact scalar law](COMPLETION.md) · [Lean proof of the dimension bound](TwoPrimeWindows/ReturnCompletion.lean) · [Lean proof of the exact formula](TwoPrimeWindows/CircleSharp.lean) · [Exact examples](checks/completion.txt)
 
 ## How much does one digit of precision buy?
 

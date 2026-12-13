@@ -189,5 +189,7 @@ With just position 2 (value 9), every target can be approximated from zero, and 
 | Selecting layers and preserving the score | [ReturnRetain](TwoPrimeWindows/ReturnRetain.lean), `Adequate.omitted` and `Spectrum.retain_score` |
 | All shifts satisfying (6) | [ReturnControl](TwoPrimeWindows/ReturnControl.lean), `Kernel.control` and `Budget.select` |
 | Cost, quantifier order and sharp obstruction | [ReturnCompletion](TwoPrimeWindows/ReturnCompletion.lean), `many_completions`, `universal_completion`, `approximate_sublist`, `full_projection` and `Avoids.all_ones` |
+| The two one-dimensional upper bounds | [CircleCompletion](TwoPrimeWindows/CircleCompletion.lean), `Circle.length_bound` and `Circle.multiplier_bound` |
+| The alternating witness and the exact law (8) | [CircleSharp](TwoPrimeWindows/CircleSharp.lean), `Circle.obstruction` and `Circle.sharp` |
 
-The finite theorem (1) and the stronger count in (7) are machine checked. The probabilistic corollary and the exact scalar law (8) have written proofs.
+The finite theorem (1), the stronger count in (7) and the exact scalar law (8) are machine checked. The probability corollary has a written proof.

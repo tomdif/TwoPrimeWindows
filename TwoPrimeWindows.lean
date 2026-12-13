@@ -17,6 +17,7 @@ public import TwoPrimeWindows.ReturnTheorem
 public import TwoPrimeWindows.MarkedOne
 public import TwoPrimeWindows.ReturnDensity
 public import TwoPrimeWindows.ReturnCompletion
+public import TwoPrimeWindows.CircleSharp
 
 /-!
 # Two-prime windows
@@ -210,3 +211,12 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.approximate_sublist
 #print axioms TwoPrimeWindows.Returns.full_projection
 #print axioms TwoPrimeWindows.Returns.Avoids.all_ones
+
+#print axioms TwoPrimeWindows.Returns.Circle.large
+#print axioms TwoPrimeWindows.Returns.Circle.small
+#print axioms TwoPrimeWindows.Returns.Circle.length_bound
+#print axioms TwoPrimeWindows.Returns.Circle.multiplier_bound
+#print axioms TwoPrimeWindows.Returns.Circle.upper
+#print axioms TwoPrimeWindows.Returns.Circle.obstruction
+#print axioms TwoPrimeWindows.Returns.Circle.lower
+#print axioms TwoPrimeWindows.Returns.Circle.sharp
