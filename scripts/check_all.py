@@ -13,6 +13,7 @@ NAMES = (
     "window_shadows",
     "recurrent_windows",
     "optimal_sampling",
+    "cuts",
     "row_information",
     "finite_rectangles",
     "general_windows",

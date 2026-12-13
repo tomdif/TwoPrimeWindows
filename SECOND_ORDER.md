@@ -22,6 +22,8 @@ More strongly, if the reciprocals are summable and the displayed difference is b
 
 The [construction in the original note](OPTIMAL_SAMPLING.md) gives a recognizing schedule with $N(X)=\log_s X+O_s(\sqrt{\log X})$. The optimal order of the diverging surplus remains open here. We do not claim the limit assertion for arbitrary schedules with divergent reciprocal sum.
 
+**Further results.** [Cuts and divisibility](CUTS.md) gives an explicit lower bound from the number of common multiples and a matching square-root estimate for a class of schedules. [Ternary words](TERNARY.md) reduces the corresponding question for a larger class to an asymptotic covering problem.
+
 ## Why the finite packing bound can be improved
 
 The usual packing argument gives about $s$ possibilities per observation. Fix all but one coordinate of a compatible survivor. If that leaves a choice of remainders on the last circle, the possible centers have to be **strictly** more than $1/s$ apart. There can be at most $s-1$ of them.

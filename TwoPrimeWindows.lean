@@ -6,6 +6,7 @@ public import TwoPrimeWindows.FourReadings
 public import TwoPrimeWindows.StripGaps
 public import TwoPrimeWindows.Cubic
 public import TwoPrimeWindows.SecondOrder
+public import TwoPrimeWindows.CostValuation
 
 /-!
 # Two-prime windows
@@ -58,3 +59,9 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Cost.Savings.estimate
 #print axioms Cost.second_order
 #print axioms Cost.no_bounded_cost
+
+#print axioms Cost.determine_modulus
+#print axioms Cost.cut_rate
+#print axioms Cost.chain_difference
+#print axioms Cost.Base.power_obstruction
+#print axioms Cost.valuation_bound

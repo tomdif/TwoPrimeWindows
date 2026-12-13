@@ -38,3 +38,8 @@
 'LocalTransfer.Dyadic.Profile.Cost.Savings.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LocalTransfer.Dyadic.Profile.Cost.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LocalTransfer.Dyadic.Profile.Cost.no_bounded_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Cost.determine_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Cost.cut_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Cost.chain_difference' depends on axioms: [propext, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Cost.Base.power_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Cost.valuation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

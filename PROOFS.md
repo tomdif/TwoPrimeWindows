@@ -26,6 +26,8 @@ Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for de
 
 [Cubic.lean](TwoPrimeWindows/Cubic.lean) proves the cell transition and label formulas, absence of endpoints along digit lifts of the starting residue, the length-$7s$ failed walk at all $s\ge7$, and the six-digit return from any cell. It does not formalize the centered changes or the limiting ratios.
 
+[Cost at common multiples](CUTS.md) proves a matching square-root bound under a restriction on how blocks are organized. [CostCuts](TwoPrimeWindows/CostCuts.lean) and [CostValuation](TwoPrimeWindows/CostValuation.lean) prove the two component inequalities in Lean. The asymptotic deduction, the new construction and the [equivalence with a ternary covering problem](TERNARY.md) are written proofs. The [exact search](scripts/check_cuts.py) certifies small optima and checks finite stages.
+
 [Algebraic returns](ALGEBRAIC_RETURNS.md) gives the exceptional-scale estimate, a cumulative lower bound and the transfer to higher-dimensional grids. The quantitative input is [Bugeaud and Evertse, Theorem 5.1](https://arxiv.org/pdf/0709.1560#page=8). The paper and this supplement concern different hypotheses on the local inputs.
 
 ## Scope of the statements

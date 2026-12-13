@@ -185,15 +185,13 @@ lemma Base.early (ha : Base s Q a M Y)
   (ha.pass q hq).add_dvd (dvd_trans
     (show (q:ℤ) ∣ M by exact_mod_cast ha.first q hq hy) hd)
 
-/-- Finite certificate for a strict packing saving at p. There is no
-prime assumption or divisibility relation between the late moduli. -/
-theorem Base.witness (ha : Base s Q a M Y) (hr : Rigid s Q)
-    (hp : p ∈ Q) (hy : Y < p) :
-    ∃ L : ℕ, ∀ b : ℤ, (M:ℤ) ∣ b →
-      (∀ q ∈ Q, Y < q → q ≤ L → q ≠ p → Small s (s*a.natAbs) q b) →
-      Small s 0 p b → (p:ℤ) ∣ b := by
-  obtain ⟨L,hL⟩ := ha.finite ha.positive hr (ha.positive p hp)
-  refine ⟨L,fun b hd hb hbp => ?_⟩
+/-- A congruence forced by the prefix up to L gives a witness at p. -/
+lemma Base.of_prefix (ha : Base s Q a M Y) (hy : Y < p) {L : ℕ}
+    (hL : ∀ b : ℤ, (M:ℤ) ∣ b-a →
+      (∀ q ∈ Q, q ≤ L → Small s 0 q b) → (p:ℤ) ∣ b-a)
+    (b : ℤ) (hd : (M:ℤ) ∣ b)
+    (hb : ∀ q ∈ Q, Y < q → q ≤ L → q ≠ p → Small s (s*a.natAbs) q b)
+    (hbp : Small s 0 p b) : (p:ℤ) ∣ b := by
   have go (z : ℤ) (hm : (M:ℤ) ∣ z)
       (hh : ∀ q ∈ Q, Y < q → q ≤ L → q ≠ p → Small s (s*a.natAbs) q z)
       (ht : Small s 0 p (a+z)) : (p:ℤ) ∣ z := by
@@ -209,5 +207,15 @@ theorem Base.witness (ha : Base s Q a M Y) (hr : Rigid s Q)
   · exact go b hd hb ht
   · exact dvd_neg.mp (go (-b) (dvd_neg.mpr hd)
       (fun q hq h₁ h₂ h₃ => (hb q hq h₁ h₂ h₃).neg) ht)
+
+/-- Finite certificate for a strict packing saving at p. There is no
+prime assumption or divisibility relation between the late moduli. -/
+theorem Base.witness (ha : Base s Q a M Y) (hr : Rigid s Q)
+    (hp : p ∈ Q) (hy : Y < p) :
+    ∃ L : ℕ, ∀ b : ℤ, (M:ℤ) ∣ b →
+      (∀ q ∈ Q, Y < q → q ≤ L → q ≠ p → Small s (s*a.natAbs) q b) →
+      Small s 0 p b → (p:ℤ) ∣ b := by
+  obtain ⟨L,hL⟩ := ha.finite ha.positive hr (ha.positive p hp)
+  exact ⟨L,ha.of_prefix hy hL⟩
 
 end LocalTransfer.Dyadic.Profile.Cost

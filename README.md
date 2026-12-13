@@ -25,6 +25,12 @@ In particular no schedule works with $\log_s X+O(1)$ tests, since a logarithmic 
 
 [Lean proof of divergence and impossibility](TwoPrimeWindows/SecondOrder.lean) · [What is formalized](SECOND_ORDER.md#scope-of-verification) · [Axiom audit](checks/lean.txt)
 
+### When is the square root sharp?
+
+A cut is a tested modulus divisible by every earlier one. At base three, consider a sequence of cuts $P_j$. In each block let $e_j$ count tests outside the list $P_j,P_j/3,P_j/9,\ldots$. If the averages of $3^{e_j}$ stay bounded, the surplus must be at least of order $\sqrt{\log X}$. A construction attains this rate. [Proof and construction](CUTS.md) · [Lean cut bound](TwoPrimeWindows/CostCuts.lean) · [Lean valuation bound](TwoPrimeWindows/CostValuation.lean)
+
+If only the averages of $e_j$ are bounded, improving this order is equivalent to detecting all nonzero length-$v$ ternary words made of $0,2$ with $o(v)$ extra multipliers. The [finite criterion](TERNARY.md) includes both directions and the [first six exact values](checks/cuts.txt). The limiting ratio and the unrestricted minimum remain open here.
+
 ## How much information survives?
 
 Test the middle third at $2^h B^j$, for $0\le h\le L$ in every row $j$, with $B\ge2$ even. Eventual avoidance forces a common integer in the base-$B$ system exactly when $3\cdot2^L>B$. When equality holds, **one independent bit per step** survives. In general a nonzero strict interior representative has exactly

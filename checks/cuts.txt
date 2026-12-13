@@ -1,0 +1,11 @@
+schedule blocks and new tests: 2470 67884
+forward differences and grid checks: 130350 686866
+modulus 81, normalized five-sets checked and six-set witness: 1502501 (1, 41, 20, 8, 35, 50)
+finite stages, cuts, tests, signed lifts: 6 169 4950 5460
+v modulus nonzero_words minimum_extras witness
+1 3 1 1 (2,)
+2 9 3 2 (2, 5)
+3 27 7 3 (5, 2, 14)
+4 81 15 3 (14, 47, 62)
+5 243 31 4 (41, 14, 141, 197)
+6 729 63 4 (122, 425, 141, 521)
