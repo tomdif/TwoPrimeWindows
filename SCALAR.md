@@ -1,14 +1,16 @@
 # The price of choosing correction positions in advance
 
-[The correction problem](COMPLETION.md) · [Several circles](FACTORS.md) · [Lean theorem](TwoPrimeWindows/FactorAccuracy.lean) · [Constructor](scripts/scalar.py) · [Checks](checks/scalar.txt)
+[The correction problem](COMPLETION.md) · [Several circles](FACTORS.md) · [Lean comparison](TwoPrimeWindows/FactorGap.lean) · [Cost calculator](scripts/costs.py) · [Constructor](scripts/scalar.py) · [Checks](checks/scalar.txt)
 
-**How much does it cost to use one set of positions at every length?** On one circle with the final list of points known, the worst cost is [exactly the same](COMPLETION.md#8-the-exact-prefix-law-on-one-circle) for one length and for all prefixes. Allow a choice between the two endpoints of each step *after* the positions are fixed. The worst costs for steps between $2$ and $b$ now satisfy
+**How much does it cost to use one set of positions at every length?** On one circle with the final list of points known, the worst cost is [exactly the same](COMPLETION.md#8-the-exact-prefix-law-on-one-circle) for one length and for all prefixes. Allow a choice between the endpoints of each step *after* the positions are fixed. Now the cost of covering all lengths grows by at least $b-25$ positions for **every** set of integer multipliers with maximum $b\ge5$ and minimum at least two.
+
+For the full set $\{2,\ldots,b\}$, the cost at one specified length is $F$, the cost of covering every prefix is $H$, and
 $$
-      F=\frac{2}{3}b^2+O(b),\qquad
-      H=\frac{35}{48}b^2+O(1),\qquad
-      H-F=\frac{b^2}{16}+O(b).
+      F=\frac{2b^2-b}{3}+O(1),\qquad
+      H=\frac{35b^2}{48}+O(1),\qquad
+      H-F=\frac{b^2}{16}+\frac b3+O(1).
 $$
-Thus $H/F\to35/32$. Even restricting the choices to endpoints in the harder problem and allowing all modular factorizations in the easier one gives a strict gap for $b\ge34$. This is a sufficient cutoff. The first $b$ with a gap is open here.
+The ratio tends to $35/32$. Other sets can realize any order of growth between a linear and a quadratic difference. The finite bounds below explain which feature of the set decides the scale.
 
 ## 1. The order of choices
 
@@ -42,49 +44,71 @@ $$
        c_*=\max_{h\in\mathcal A}c(l,h).
 $$
 
-**Theorem.** For $b\ge5$, under each of the three rules,
+**Theorem.** For $b\ge5$ put
 $$
-\begin{aligned}
- \frac{2b^2-11b}{3}&\le F\le\frac{2b(b+1)}3+9,\\
- c_*\frac{b^2}{3}-39&\le H\le c_*\frac{b^2}3+11.
-\end{aligned}
+ X=(b^2-b)/3,\qquad Y=b^2/3,\qquad
+ F_0=2X+\frac{(\rho-1)b}{3},\qquad H_0=c_* Y.
 $$
-The same errors work when the set of multipliers varies with $b$. The upper bounds use the modular rule. The lower bounds use only endpoints.
+Under each of the three rules,
+$$
+ \boxed{\quad F_0-7 < F\le F_0+13,\qquad H_0-11\le H\le H_0+11.\quad}
+$$
+The errors are uniform as the multiplier set varies. The upper bounds use the modular rule and the lower bounds use only endpoints. Here are some consequences.
 
-For the full set $\{2,\ldots,b\}$, the maximum occurs at $h=5$. Indeed $\rho=2$, and $c(2,h)\le35/16$ reduces to
+* For one length, retaining just $l,b$ as allowed multipliers and restricting the choices to endpoints decreases the worst budget by at most **19 positions**. Both costs are integers in an interval of length 20 open on the left.
+* For all prefixes, keeping $l,h,b$ for any maximizing $h$, again with endpoints only, costs at most **22 positions** in the same comparison.
+* Put $\Delta=H-F$ and $\Delta_0=(c_*-2)Y+(3-\rho)b/3$. Then
 $$
-                         (h-5)(3h-14)\ge0.
+               \Delta_0-24\le\Delta<\Delta_0+18.
 $$
-The two roots enclose no integer. Taking the difference in the finite bounds gives
-$$
-  \frac{b^2}{16}-\frac{2b}{3}-48
-    \le H-F \le
-  \frac{b^2}{16}+\frac{11b}{3}+11.
-$$
-The lower expression is positive from $34$ on.
+This still holds if the two budgets use different rules and if the fixed-length problem uses any multiplier set with the same extremes. In particular, adding doubling to $\{b\}$ raises **each** budget by $b/3+O(1)$.
 
-The smaller multipliers make a measurable difference. The examples below are for $b\ge5$, with repeated entries ignored.
+For example, these are inclusive integer intervals from [the calculator](scripts/costs.py). The budget at one length hardly distinguishes the middle three sets with minimum two. Their prefix budgets are separated by hundreds of positions.
 
-| Allowed multipliers | $H/b^2$ as $b\to\infty$ |
-|---|---:|
-| $\{b\}$ or $\{2,b\}$ | $2/3$ |
-| $\{3,5,b\}$ | $5/7$ |
-| $\{2,5,b\}$ or $\{2,\ldots,b\}$ | $35/48$ |
+| Allowed multipliers | $F$ | $H$ | $H-F$ |
+|---|---:|---:|---:|
+| $100$ | 6594–6613 | 6689–6710 | 76–116 |
+| $2,100$ | 6627–6646 | 6721–6742 | 75–115 |
+| $2,10,100$ | 6627–6646 | 7132–7153 | 486–526 |
+| $2,5,100$ or all of $2,\ldots,100$ | 6627–6646 | 7281–7302 | 635–675 |
+| $10,100$ | 6597–6616 | 6923–6944 | 307–347 |
 
-In particular just three multipliers recover the worst leading cost. Much more is true. Keeping only $l,h,b$ for a maximizer $h$, and at the same time reducing the modular rule to endpoints, lowers $H$ by **at most 50** for every $b\ge5$. Compare the two ends of the same interval in the theorem.
+### Which multipliers matter?
 
-The first row of the table conceals a linear difference. The two centers are
+For $2\le u<v$ the sign of $c(l,u)-c(l,v)$ is the sign of
 $$
- \begin{aligned}
-  c(b,b)b^2/3&=(2b^2+b-2)/3,\\
-  c(2,b)b^2/3&=2b(b+1)/3-\frac{2b(3b+2)}{3(b^2+b+2)} .
- \end{aligned}
+                    (u-2)(v-2)-6-\rho .
 $$
-The last fraction is between zero and two. Hence adding doubling to a single multiplier gives
+To see this, clear the two positive denominators and divide by $\rho(v-u)$. Since $1<\rho\le2$, the smaller multiplier wins or ties precisely when $(u-2)(v-2)\ge8$. Equality of rates requires $l=2$ and product eight, giving the pairs $3,10$ and $4,6$. The rate increases up to five and decreases thereafter on integer arguments. Compare just the largest available step below five with the smallest at or above five, ignoring an empty side.
+
+In the full interval this gives $c_*=c(2,5)=35/16$, also the universal maximum. For fixed $h\ge2$, $c(l,h)$ increases weakly with $\rho$. It follows that
 $$
- \frac{b-154}{3}\le H(\{2,b\})-H(\{b\})\le\frac{b+152}{3}.
+     b^2/16+b/3-24\le H-F < b^2/16+b/3+18
 $$
-In particular the increase is $b/3+O(1)$. The finite bounds hold even if the two budgets use different rules.
+for the full interval. In particular $H>F$ for $b\ge18$. For the general case use
+$$
+ (c(l,b)-2)Y=\frac{\rho b}{3}-
+     \frac{\rho b(3b+\rho)}{3(b^2+b+\rho)}.
+$$
+The fraction subtracted is in $[0,2)$, so
+$$
+ b+(c_*-c(l,b))Y-26 < H-F < b+(c_*-c(l,b))Y+18.
+$$
+Integrality gives $H-F\ge b-25$, including for a single multiplier. The cutoffs 18 and 26 suffice for strict separation. We do not assert they are least possible.
+
+### Every scale from linear to quadratic
+
+Write $m=\min\{a\in\mathcal A:a\ge3\}$. The [scale theorem](TwoPrimeWindows/FactorGrowth.lean) gives
+$$
+  \frac{b^2}{9m}+\frac b3 \le \Delta_0\le\frac{b^2}{m}.
+$$
+Indeed $c_*\ge c(l,m)\ge c(m,m)=2+(m-2)/m^2$. If $h$ maximizes the rate then $h\ge m$ because $c(l,b)>2$. Thus
+$$
+                \frac13 \le m(c_*-2)\le h(c_*-2)\le\rho .
+$$
+Use $m\le b$ and $1\le\rho\le2$ in the expression for $\Delta_0$. Both factors in the scale bound are sharp in the limit. For $\{3,b\}$ the maximizer is three for $b\ge10$, giving $m\Delta/b^2\to1/9$. The singleton $\{b\}$ gives limit one.
+
+In particular $\Delta=\Theta(b^2/m)$ uniformly as $b\to\infty$. Taking $m=\max(3,\lfloor b^\alpha\rfloor)$, $0\le\alpha\le1$, in the pair $\{m,b\}$ realizes every power $b^{2-\alpha}$. Once $m\ge5$, it is a maximizer. Both centers then depend only on $m,b$ and whether doubling is allowed.
 
 ## 3. From characters to modular factors
 
@@ -145,13 +169,34 @@ If the remaining sum is at most $T+2$ and $|E|\le T$, at most **five** extra pos
 
 ### A specified length
 
-For a nonempty word use $m=n-1$. Write $S=\sum_{i\in E} w_i$ and $U=\sum_{j\in W} w_j$.
+For a nonempty word use $m=n-1$ as the terminal index. Write $S=\sum_{i\in E}w_i$ and $U=\sum_{j\in W}w_j$. Put $r=L_0/(b^2+1)\in[1,3/2]$. We will use the [count for consecutive marks](#counting-consecutive-marks) below. A mark followed by weight less than one weighs at least $r$.
 
-* If $|E|>T$, take $\lfloor T\rfloor+1$ marks. Their weight exceeds $T$.
-* If $|E|\le T$ but $S+U>T$, take $E\cup W$. This costs at most $2T$.
-* Otherwise use the common construction with $\lceil U\rceil$ ends from $W$. Each following weight at these ends is at least one, and $U\le|W|$. Since $\rho\le2$, (1) is at most $S+U+2\le T+2$. The cost before the last adjustment is at most $2|E|+U+4\le2T+4$.
+Put $k=|E|$, let $t$ count the marks followed by weight less than one and put $d=k+t$. The marks and their successors, apart from the terminal position, cost at most $d$. Also
+$$
+                    S\ge k+(r-1)t\ge rd/2.
+$$
+There are $t$ or $t+1$ maximal runs of consecutive marks. The possible extra run reaches $m-1$ with $w_m\ge1$. Except for a run starting at zero, every run has a distinct unmarked predecessor. Each such predecessor has weight at least $1/b$, since $w_i\ge(b+1)t_{i+1}$ and $w_{i+1}\le L_0t_{i+1}$.
 
-This gives $F\le2T+9$. The empty word needs no positions.
+Let $Q=\lfloor 2X+3\rfloor$. If any set of at most $Q+1$ positions has weight greater than $T$, take it and finish. Sorting weights in decreasing order suffices to decide this. Otherwise $k\le Q$, since $Q>T$. In fact $d\le Q$. If $d>Q$, we can take the $k$ marks and $Q-k\le t-1$ unmarked predecessors. Then
+$$
+ T\ \ge\ S+(Q-k)/b
+ \ \ge\ (r-1/b)d/2+Q/b
+ \ >\ (r+1/b)Q/2.
+$$
+The middle inequality uses $t\le k$ and $r+1/b\le2$. This contradicts
+$$
+           \frac{2T}{r+1/b}-2X=
+           \frac{2b(3b^2+1)}{3(b^3+2b^2+1)} < 2.
+$$
+Now $|W|\le t+1$ gives $S+U\le T$ by testing $E\cup W$. Use the common construction with $\lceil(\rho-1)U\rceil$ positions from $W$, possible because every $w_j$ there is below one. Each following weight is at least one. The remaining sum in (1) is at most $S+U+2\le T+2$. After the adjustment the cost is at most
+$$
+                  d+(\rho-1)(T-S)+9 .
+$$
+Here three positions pay for boundaries, one for rounding and five for the adjustment. Substitute $S\ge rd/2$, use $1-(\rho-1)r/2\ge0$ and $d\le2X+3$, then use
+$$
+                T-rX=\frac b3+\frac{2b^2}{3(b^2+1)} .
+$$
+This proves $F\le F_0+13$. The empty word needs no positions.
 
 ### Every prefix
 
@@ -201,13 +246,13 @@ Finally [take a cluster point](TwoPrimeWindows/ReturnPrefixes.lean) of the sets 
 
 ## 6. Matching lower bounds using only endpoints
 
-Choose $h\in\mathcal A$ maximizing $c(l,h)$. Use $L$ copies of $l$ followed by $h,b,b$ and repeat. Here $L$ is a separate parameter from $L_0$. Take
+Choose $h\in\mathcal A$. Use $L$ copies of $l$ followed by $h,b,b$ and repeat. Here $L$ is a separate parameter from $L_0$. Take
 $$
    x_0=\frac1{h l^L b^2-1},\qquad
    \eta=\frac1{h l^L},\qquad
    z=\frac1{b^2-\eta},\qquad K=\frac1{3z}.
 $$
-The orbit returns modulo one after $L+3$ steps, since $b^2 z=1+\eta z$. Given $P$, at selected positions use the smaller of the two endpoint representatives. At omitted positions use the larger. In units of $z$, one period is as follows.
+The orbit returns modulo one after $L+3$ steps, since $b^2 z=1+\eta z$. Given $P$, at selected positions use the smaller of the two endpoint representatives. At omitted positions start with the larger, with some changes specified below. In units of $z$, one period is as follows.
 
 | Position in the period | Selected | Omitted |
 |---|---:|---:|
@@ -216,45 +261,70 @@ The orbit returns modulo one after $L+3$ steps, since $b^2 z=1+\eta z$. Given $P
 | $L+1$ | $1$ | $b$ |
 | $L+2$ | $\eta$ | $b$ |
 
-Write $G_j$ for the selected total in these units in the first $j$ full periods. If $G_j\le K-b$, the omitted total must be less than $K$. Otherwise take omitted positions until their total first reaches $K$. It is at most $K+b$. Let the target use these positions and **all** retained positions of the prefix. Prescribe an empty exterior. For any correction the target minus the answer lies in $[K,2K]$ in units of $z$, giving an error in the closed middle third.
+Let $G_j$ be the selected total in the first $j$ full periods, measured in these units. Let $p$ count all positions in $P$ of types $L+1,L+2$ and $q$ the others, including any positions after the prefix. Write $M=p+q$. The two final types will be called large. If no positions are selected, the small positions contribute
+$$
+           D=1+\rho(1/h-\eta)
+$$
+per period, by geometric summation. For the total $E_j$ of the omitted column and the selected total we have
+$$
+  E_j\ge jD-q+b\max(0,2j-p),\qquad
+  G_j\le j(1+\eta)+q/h .                                     \tag{2}
+$$
+Indeed one selection of a small type removes at most one and gains at most $1/h$. The large types contribute at most $1+\eta$ to the selected column per period. In either lower test take $L=2\lceil\log_l b\rceil$, so that $b^2\eta\le1/h$. Also $K=Y-\eta/3$.
 
-Let $p$ count all positions in $P$ of types $L+1,L+2$, and $q$ the others. Thus $p+q=|P|$. If $G_j\le K-b$ then
+### A signed obstruction
+
+Suppose $G_j\le K-a$ and two subsets of the omitted positions have total weights differing by a number in $[K,K+a]$ for a single choice of the endpoints. Take the positive subset together with **all** selected positions of the prefix as the target. Use the negative subset as the prescribed exterior. For any correction the target minus the answer is in $[K,2K]$ in units of $z$. This puts the error in the closed middle third, contradicting the strict radius.
+
+Use $a=1$ and suppose $E_j\ge K$. Start with $t=\lfloor(b+1)/3\rfloor$ omitted large positions of value $b$. The two differences $K-tb$ and $tb-K-1$ are at most $b/3$. At every remaining omitted position take the largest available value at most one. This is the omitted column on small types and the selected column on large types. If these remaining weights sum to at least $b/3$, we can force failure.
+
+* If $tb<K$, add terms until reaching $K$.
+* If $tb>K+1$, subtract terms until reaching or crossing $K+1$ from above.
+* Otherwise $tb$ is already in the desired interval.
+
+The last term of either adjustment weighs at most one. If fewer than $t$ large positions are available, use them all. Their total is then below $K$. The remaining small weights suffice to reach $K$ since $E_j\ge K$. This proves, in particular, that if $P$ works and $G_j\le K-1$, then
 $$
-           p\ge2j-b/3,\qquad
-           q\ge jD-K,\qquad
-           D=1+\rho(1/h-\eta).                              \tag{2}
-$$
-Indeed each omitted position of the last two types contributes $b$. The total outside the last two types, with none selected, is $D$ per period. Each selection there removes at most one unit. Independently,
-$$
-                    G_j\le j(1+\eta)+q/h .                  \tag{3}
+            E_j<K\quad\text{or the omitted small types contribute less than }b/3 .
+                                                                    \tag{3}
 $$
 
 ### Lower bound at a specified length
 
-Take $L=0,\ h=b$, so that all multipliers are $b$. Use $j=\lceil(b^2-5b)/3\rceil$ periods. Even if every position is selected,
+Use $h=b$, so only the two extreme multipliers are needed. Take $j=\lfloor X-1\rfloor$. Since $3X$ is an integer,
 $$
-                  G_j\le j(1+2/b)\le K-b.
+            X-5/3\le j\le X-1,\qquad t\le j,\qquad 3j\le b^2.
 $$
-By (2), $|P|\ge2j-b/3\ge(2b^2-11b)/3$.
+Suppose $M\le F_0-7$. Only one position per period can gain more than $1/b$, so
+$$
+          bG_j\le M+(b-1)j\le b(K-1).
+$$
+For the last inequality substitute $M\le2X+(\rho-1)b/3-7$, $j\le X-1$ and use $\rho\le2,\ b\eta\le1$. We also have
+$$
+              jD\ge X+\rho b/3-10/3.
+$$
+Indeed $j\rho\eta\le1/3$ and $\rho j/b\ge\rho b/3-4/3$. Thus (2) gives $E_j\ge jD+2j-M\ge Y$, since $b\max(0,2j-p)\ge2j-p$.
+
+It remains to ensure enough weight for the signed adjustment if at least $t$ large positions are available. Take as many of type $L+2$ as possible first. With $J$ the resulting set of $t$ positions, $P\cup J$ contains at least $t$ positions of type $L+2$ in the test. Indeed, either all $t$ choices have that type, or every one of the $j$ positions of that type lies in the union.
+
+The largest values at most one sum to $j(D+1+\eta)$ before any removals. Removing $P\cup J$ costs at most $M+t\eta$, since the type $L+2$ value is $\eta$. The remainder is at least $j(D+1)-M\ge b/3$. The signed obstruction now applies in every case, proving $M>F_0-7$.
 
 ### Lower bound when every prefix must work
 
-Put $Y=b^2/3$, so $Y-1/6\le K\le Y$. Take $L=2\lceil\log_l b\rceil$, so $b^2\eta\le1/2$. We use only the prefixes ending at the first $b^2$ period boundaries. In this proof $h\ge3$, since $c(l,b)>2=c(l,2)$. In particular $1\le D\le5/3$.
-
-The largest possible selected total per period is $D+2\eta$, by summing the selected column. Thus $G_n\le nD+1$ for $n\le b^2$. For $a=1$ or $b$, take the last period before the first strict crossing of $K-a$, or the final period if there is no crossing. Its index $n$, the number of periods completed, satisfies
+Now use a maximizing $h$. Then $h\ge3$, since $c(l,b)>2=c(l,2)$. We have $1\le D\le5/3$. Use only the first $b^2$ period boundaries. For $a=1$ and $a=2b/3+\eta/3$ take the last boundary before $G_n$ first exceeds $K-a$, or the final boundary if it never does. In both cases
 $$
-                G_n\le K-a,\qquad nD\ge Y-a-3.
+       G_n\le K-a,\qquad nD\ge Y-a-\eta/3-1/6-D .
 $$
-In the crossing case use $K-a<G_{n+1}\le(n+1)D+1$.
+To see the second inequality in the crossing case, sum the selected column. Then $K-a<G_{n+1}\le(n+1)(D+2\eta)$. Also $D+2\eta\ge1+1/h\ge4/h$, so $2\eta Y\le(D+2\eta)/6$. Multiply the crossing inequality by $D/(D+2\eta)$, losing at most $1/6$ on the left.
 
-Write $j$ for this index at $a=1$. Call the omitted weight at types $0,\ldots,L$ the small part. At this prefix at least one of the following holds.
+Call the two boundary indices $j,k$ respectively. We have $2\eta/3\le1/30$, so
+$$
+            jD\ge Y-6/5-D,\qquad kD\ge Y-2b/3-1/5-D .
+$$
+At the second boundary there must be fewer than $\lceil b/3\rceil$ omitted large positions. Otherwise taking just that many gives a total in $[K,K+2b/3+\eta/3]$, a forbidden value. Consequently $p\ge2k-(b-1)/3$.
 
-* The total omitted weight is less than $K$.
-* The small part is less than $b$.
+Use (3) at the first boundary.
 
-Indeed, suppose both inequalities fail. If the large omitted positions alone have total at least $K$, take them until their sum first reaches $K-b$, with sum then at most $K$. Otherwise take all large omitted positions. Complete the sum to $[K,K+1]$ with the small part. This works since every small term is at most one. The same target as before, together with $G_j\le K-1$, rules out a correction.
-
-**When the total is small**, put $d=\max(0,2j-p)$ and $M=p+q$. At least $d$ large positions have been omitted. Therefore
+**When $E_j<K$**, put $d=\max(0,2j-p)$. At least $d$ large positions have been omitted. Therefore
 $$
         bd+jD-q<K,\qquad p\ge2j-d .
 $$
@@ -262,7 +332,7 @@ Since $j\rho\eta\le1$, we get
 $$
  M\ge (3+\rho/h)j-Y-1+(b-1)d.                              \tag{4}
 $$
-If $j=b^2$ then $p\ge2b^2-b/3$ already suffices. Otherwise $G_{j+1}>K-1$, so by (3) and $(j+1)\eta\le1/2$ we have $q\ge h(Y-3-j)$. Hence
+If $j=b^2$ then $p\ge2b^2-b/3$ already suffices. Otherwise $G_{j+1}>K-1$, so by (2) and $(j+1)\eta\le1/2$ we have $q\ge h(Y-3-j)$. Hence
 $$
  M\ge h(Y-3)-(h-2)j-d.                                    \tag{5}
 $$
@@ -272,26 +342,31 @@ $$
 $$
 Consequently $M\ge c(l,h)Y-10$.
 
-**When the small part is small**, there is at most one small term per period exceeding $1/3$, namely the type $L$ position. Selecting $q$ small positions can remove at most $(q+2j)/3$ of the original $jD$. Thus
+**When the omitted small types contribute less than $b/3$**, there is at most one small term per period exceeding $1/3$, namely type $L$. Selecting $q$ small positions removes at most $(q+2j)/3$ of the original $jD$. Hence
 $$
-                     q\ge(3D-2)j-3b.
+        q\ge(3D-2)j-b,\qquad p\ge2k-(b-1)/3 .
 $$
-Take the earlier index $k$ for $a=b$, so $p\ge2k-b/3$ by (2). Set $i=\min(j,k+b)$. Both $jD$ and $(k+b)D$ are at least $Y-4$. Add the last two count estimates, using $j\ge i$ and $k\ge i-b$, to get
+Multiply their sum by $D$ and use the two boundary estimates to get
 $$
-         M\ge 3Di-16b/3\ge 3Y-16b/3-12\ge c(l,h)Y-39 .
+          MD\ge 3YD-(4b/3+49/15)D-3D^2-(4b/3-2).
 $$
-The final step uses $c(l,h)\le35/16$ and $13b^2/48-16b/3+27\ge0$, by completing the square. This proves the lower bound with an error independent of the multipliers. Every adverse choice uses only endpoints.
+On $1\le D\le5/3$ we have $3D^2+4b/3-2\le(4b/3+17/15)D$. Check the two endpoints and use convexity. Thus
+$$
+          M\ge3Y-8b/3-22/5\ge c_*Y-11.
+$$
+The last step uses $c_*\le35/16$ and $13b^2/48-8b/3+33/5\ge0$, by completing the square. Every adverse choice used only endpoints, and one orbit provided all boundaries in the test.
 
 ## 7. Reproduce the results
 
 The constructor accepts a numerator, a positive denominator and the multiplier list, including the last step. Its optional `--fixed` flag serves just the final length. The output uses zero-based indices. No divisor choices are supplied.
 
 ```sh
+python3 -B scripts/costs.py 2 5 100
 python3 -B scripts/scalar.py 1 99999 2 2 2 2 2 5 7 7 3 2 5 5 3
 python3 -B scripts/check_scalar.py
 ```
 
-The example returns $\{0,7,8,9,10,11,12\}$. The [checker](scripts/check_scalar.py) compares every character with bounded multiples on small two-dimensional tori, independently tests the worst signed modular choices for the constructed sets, checks 9,375 joint rounding instances and verifies actual adverse words against every possible correction on small periodic instances. The larger examples report sizes of valid sets, with no assertion of exact finite optimality. See the [full output](checks/scalar.txt).
+The second command returns $\{0,7,8,9,10,11,12\}$. The [checker](scripts/check_scalar.py) compares every character with bounded multiples on small two-dimensional tori, independently tests the worst signed modular choices for the constructed sets, checks 9,375 joint rounding instances and verifies actual adverse words against every possible correction on small periodic instances. It tests the integer comparison and the budget intervals on all 8,184 admissible subsets of the multipliers 2 through 14. For the fixed-length lower bound it constructs 48 witnesses against proposed sets just below the guarantee. Sixteen use a nonempty prescribed exterior. The larger examples report sizes of valid sets, with no assertion of exact finite optimality. See the [full output](checks/scalar.txt).
 
 | Claim | Lean source |
 |---|---|
@@ -300,7 +375,12 @@ The example returns $\{0,7,8,9,10,11,12\}$. The [checker](scripts/check_scalar.p
 | Runs, rounding and strict inequalities | [FactorWeights](TwoPrimeWindows/FactorWeights.lean), [FactorRounding](TwoPrimeWindows/FactorRounding.lean), [FactorMasks](TwoPrimeWindows/FactorMasks.lean), [FactorFractional](TwoPrimeWindows/FactorFractional.lean) |
 | Upper bounds, including one set on the infinite orbit | [FactorUpper](TwoPrimeWindows/FactorUpper.lean), [FactorRates](TwoPrimeWindows/FactorRates.lean), [FactorTight](TwoPrimeWindows/FactorTight.lean) |
 | Adverse words and periodic examples | [FactorObstruction](TwoPrimeWindows/FactorObstruction.lean), [FactorCycle](TwoPrimeWindows/FactorCycle.lean), [FactorPeriod](TwoPrimeWindows/FactorPeriod.lean) |
-| Matching lower bounds | [FactorLower](TwoPrimeWindows/FactorLower.lean), [FactorFine](TwoPrimeWindows/FactorFine.lean) |
-| The two costs, finite errors and strict separation | [FactorCost](TwoPrimeWindows/FactorCost.lean), [FactorAccuracy](TwoPrimeWindows/FactorAccuracy.lean) |
+| Specified length, upper bound | [FactorPrior](TwoPrimeWindows/FactorPrior.lean), [FactorSpecified](TwoPrimeWindows/FactorSpecified.lean) |
+| Specified length, lower bound | [FactorAdjust](TwoPrimeWindows/FactorAdjust.lean), [FactorReserve](TwoPrimeWindows/FactorReserve.lean), [FactorLength](TwoPrimeWindows/FactorLength.lean) |
+| Prefix crossing bounds | [FactorLower](TwoPrimeWindows/FactorLower.lean), [FactorFine](TwoPrimeWindows/FactorFine.lean) |
+| Definition of the budgets and upper prefix estimate | [FactorCost](TwoPrimeWindows/FactorCost.lean), [FactorAccuracy](TwoPrimeWindows/FactorAccuracy.lean) |
+| Fixed interval and two-step reduction | [FactorWindow](TwoPrimeWindows/FactorWindow.lean) |
+| Two prefix counts and the eleven-position error | [FactorNearest](TwoPrimeWindows/FactorNearest.lean), [FactorEleven](TwoPrimeWindows/FactorEleven.lean) |
+| Comparison, strict separation and gap scale | [FactorGap](TwoPrimeWindows/FactorGap.lean), [FactorPeak](TwoPrimeWindows/FactorPeak.lean), [FactorGrowth](TwoPrimeWindows/FactorGrowth.lean) |
 
-The finite inequalities, including their constants, are Lean theorems. The limit and the asymptotic table are direct consequences. This addresses the correction problem defined above. Sharp lower-order terms and finite optima remain open here.
+The finite inequalities are Lean theorems. The limits and examples of intermediate growth follow by substitution. The exact integer optima and the smallest separation thresholds remain open here.

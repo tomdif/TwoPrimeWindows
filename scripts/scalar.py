@@ -99,6 +99,17 @@ def choose(p, q, steps, all_prefixes=True, b=None):
     def share(j):
         return rho / (steps[j] + 1)
 
+    if not all_prefixes:
+        # This tests *every* set of at most quota+1 positions.
+        # If one crosses, a prefix of descending weights crosses.
+        limit = 2 * (b*b - b) // 3 + 4
+        top = sorted(range(n), key=w.__getitem__, reverse=True)
+        total = 0
+        for k, j in enumerate(top[:limit], 1):
+            total += w[j]
+            if total > target:
+                return sorted(top[:k])
+
     # Stop before the first strict crossing. Keep the final index
     # as a boundary even when the potential never crosses.
     marks = []
@@ -123,12 +134,10 @@ def choose(p, q, steps, all_prefixes=True, b=None):
     if all_prefixes:
         chosen.update(predecessors(before, steps, share, w))
     else:
-        if 3 * len(marks) > mass:
-            return marks[:mass // 3 + 1]
         previous = sum(w[j] for j in before)
-        if previous + sum(w[j] for j in marks) > target:
-            return sorted(marks + before)
-        chosen.update(before[:ceiling(Fraction(previous, q))])
+        count = ceiling(Fraction(previous, q * (low - 1)))
+        before.sort(key=lambda j: -w[j+1])
+        chosen.update(before[:count])
 
     # A largest positive following weight occurs at a right endpoint.
     # In the proof at most five further selections are needed.

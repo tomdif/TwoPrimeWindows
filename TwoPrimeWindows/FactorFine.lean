@@ -171,8 +171,8 @@ lemma early_third (hh : 3 ≤ c.h) (i : ℕ) :
   · norm_num [earlyLoss,tall,loss]
   simp [earlyLoss,tall,he.not_ge,he.ne']
 
-lemma short_loss (hh : 3 ≤ c.h) (he : c.smallLoss n P < c.b) :
-    (3*c.D-2)*n - 3*c.b ≤ c.low P := by
+lemma short_cost {B : ℝ} (hh : 3 ≤ c.h) (he : c.smallLoss n P < B) :
+    (3*c.D-2)*n - 3*B ≤ c.low P := by
   let f := fun i => if i = c.L then (1:ℝ) else 0
   let A := range (n*c.N) ∩ P
   have hm := c.blocks f n
@@ -189,6 +189,9 @@ lemma short_loss (hh : 3 ≤ c.h) (he : c.smallLoss n P < c.b) :
   rw [sum_add_distrib,← mul_sum,← mul_sum] at ht
   change 3*(∑ i ∈ A, c.earlyLoss (c.index i)) ≤ c.low A + 2*(∑ i ∈ A, f (c.index i)) at ht
   linarith only [ht,hu,hx,he,c.low_mono (show A ⊆ P from inter_subset_right)]
+
+lemma short_loss (hh : 3 ≤ c.h) (he : c.smallLoss n P < c.b) :
+    (3*c.D-2)*n - 3*c.b ≤ c.low P := c.short_cost hh he
 
 lemma scarce (hl : c.b^2 ≤ c.l^c.L) (hh : 3 ≤ c.h)
     (hc : ∀ k ≤ c.b^2, Endpoints c.x (k*c.N) P)

@@ -80,14 +80,17 @@ For example, on a two-prime grid one may choose any of the four corners of each 
 
 ### How much does the unknown length cost?
 
-**On one circle at radius $1/3$, requiring every prefix increases the worst budget by $b^2/16+O(b)$** when the choices are revealed after the correction positions are fixed. With multipliers from $2$ to $b$ the optimal leading costs are
-$$
-        F(b)=\tfrac23 b^2+O(b) \quad\text{at a specified length},\qquad
-        H(b)=\tfrac{35}{48}b^2+O(1) \quad\text{at every length}.
-$$
-The ratio tends to $35/32$. Choosing only between the two endpoints already forces both lower bounds. Allowing all signed modular factorizations preserves both upper bounds. The [finite inequalities](SCALAR.md#2-uniform-estimates-for-any-multiplier-set) locate the all-prefix cost within a window of width 50 for **every finite set of allowed multipliers**. Restricting the multipliers to $2,5,b$ reduces the worst budget by at most 50. Adding doubling to the single multiplier $b$ raises the cost by $b/3+O(1)$.
+**Every multiplier set pays at least $b-25$ extra positions** on one circle at radius $1/3$ when we must cover all prefixes and each step can reveal either endpoint after we choose the positions. Here $b\ge5$ is the largest multiplier. The [difference is of order $b^2/m$](SCALAR.md#every-scale-from-linear-to-quadratic), where $m$ is the smallest allowed multiplier above two. Even two multipliers can realize every growth exponent between one and two.
 
-[Sharp costs and proof](SCALAR.md) · [Lean comparison for all three rules](TwoPrimeWindows/FactorAccuracy.lean) · [Construct positions in Python](scripts/scalar.py) · [Exact tests](checks/scalar.txt)
+With all multipliers from $2$ to $b$, the optimal costs at a specified length and at all lengths satisfy
+$$
+        F=\frac{2b^2-b}{3}+O(1),\qquad
+        H=\frac{35}{48}b^2+O(1),\qquad
+        H-F=\frac{b^2}{16}+\frac b3+O(1).
+$$
+Thus $H/F\to35/32$. For arbitrary allowed sets the [finite inequalities](SCALAR.md#2-uniform-estimates-for-any-multiplier-set) determine $F$ within 13 positions and $H$ within 11. They also cover all divisor choices and signed modular factors. Keeping only the smallest and largest multipliers reduces $F$ by at most 19. For $H$, three multipliers suffice within 22.
+
+[The problem and proof](SCALAR.md) · [Lean comparison](TwoPrimeWindows/FactorGap.lean) · [Calculate the bounds](scripts/costs.py) · [Construct positions](scripts/scalar.py) · [Exact tests](checks/scalar.txt)
 
 ## How much does one digit of precision buy?
 
