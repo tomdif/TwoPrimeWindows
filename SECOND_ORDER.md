@@ -20,7 +20,7 @@ In particular **no recognizing schedule** satisfies $N(X)\le\log_s X+O(1)$ for a
 
 More strongly, if the reciprocals are summable and the displayed difference is bounded above along any sequence tending to infinity, continuum many profiles with no common rational pass **every** test. Here a rational profile means one rational in every component. Among global profiles that forces an ordinary integer.
 
-The [construction in the original note](OPTIMAL_SAMPLING.md) gives a recognizing schedule with $N(X)=\log_s X+O_s(\sqrt{\log X})$. The [tree construction](TREE.md) gives $O_s((\log X)^{1/3})$ surplus. The [two-chain construction](PAIRED.md) gives $O_s(\log\log X)$. The optimal order remains open. We do not claim the limit assertion for arbitrary schedules with divergent reciprocal sum.
+The [construction in the original note](OPTIMAL_SAMPLING.md) gives a recognizing schedule with $N(X)=\log_s X+O_s(\sqrt{\log X})$. The [tree construction](TREE.md) gives $O_s((\log X)^{1/3})$ surplus. The [two-chain construction](PAIRED.md) gives $O_s(\log\log X)$. The [power interval theorem](POWER_GAPS.md) proves sharp order for schedules with a cut in every sufficiently late interval $(X,X^L]$ for fixed integer $L\ge2$. The unrestricted order remains open. We do not claim the limit assertion for arbitrary schedules with divergent reciprocal sum.
 
 **Further results.** [Cuts and divisibility](CUTS.md) gives an explicit lower bound from the number of common multiples and a matching square-root estimate for a class of schedules. [Ternary words](TERNARY.md) reduces the corresponding question for a larger class to an asymptotic covering problem.
 

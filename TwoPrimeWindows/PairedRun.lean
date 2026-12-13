@@ -16,6 +16,7 @@ variable {s c d n F P T Q : ℕ} {A : Finset ℕ}
 
 structure Run (s c n F P T : ℕ) (A : Finset ℕ) : Prop
     extends Traced s F P T (n*(2*c+9)) ((4*c+2)*2^n) (n*4) A where
+  near : NearCuts P T A
   next : stock s c (c*2^n) F ∣ T
   carry : ∀ (x : Profile) (a : ℤ), clear x s A → x.represents P a →
     s^c*a.natAbs < P → x.represents T a ∧ s^(c*2^n)*a.natAbs < T
@@ -40,7 +41,8 @@ lemma Run.append {R : Finset ℕ} (h : Run s c n F P T A) (hs : 0 < s)
     linarith
   have ht := h.toTraced.append g.toTraced hs
   rw [← Nat.succ_mul,← Nat.succ_mul] at ht
-  refine ⟨ht.weaken hs le_rfl hl,he.symm ▸ g.next,?_⟩
+  refine ⟨ht.weaken hs le_rfl hl,h.near.append g.near h.toSegment g.toSegment,
+    he.symm ▸ g.next,?_⟩
   intro x a hx ha hb
   obtain ⟨ht,hsmall⟩ := h.carry x a hx.left ha hb
   exact ⟨g.carry x a hx.right ht hsmall,by rw [he]; exact g.again hs hsmall⟩
@@ -54,7 +56,7 @@ theorem build_run (hs : 3 ≤ s) (hc : c=depth s) (hn : 0 < n)
   | base =>
     obtain ⟨V,W,u,p⟩ := choose_setup hs (le_refl (depth s))
     obtain ⟨R,g⟩ := p.block hp hf
-    refine ⟨W*(s^depth s*u*(V*P)),R,⟨?_,?_,?_⟩⟩
+    refine ⟨W*(s^depth s*u*(V*P)),R,⟨?_,g.near,?_,?_⟩⟩
     · rw [show Nat.succ 0=1 from rfl,one_mul,one_mul]
       exact g.toTraced.weaken hbase le_rfl (by rw [pow_one]; omega)
     · rw [pow_one,mul_comm (depth s) 2]

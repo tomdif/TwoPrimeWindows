@@ -21,6 +21,7 @@ def fee (s c : ℕ) := 2*Nat.clog 2 s*c+4*c+11
 
 structure Cycle (s c i P T : ℕ) (A : Finset ℕ) : Prop
     extends Traced s i.factorial P T (fee s c*2^i) (fee s c*2^(2^i)) (2^i*4) A where
+  near : 2^(Nat.clog 2 s*c+i)*(2*(i+1)) ≤ P → NearCuts P T A
   next : s^c*(i+1).factorial ∣ T
   growth : s^(2^(2^i)) ≤ T
   enter : ∀ x : Profile, clear x s A → ∃ a : ℤ, x.represents T a ∧ s*a.natAbs < T ∧
@@ -72,7 +73,12 @@ theorem build_cycle (hs : 3 ≤ s) (hc : c=depth s) (hp : 0 < P)
   have hl : i < 2^(2^i) := i.lt_two_pow_self.trans (2^i).lt_two_pow_self
   refine ⟨_,_,⟨he.weaken hs' (cycle_cost i.lt_two_pow_self (by omega))
     (by rw [Nat.mul_comm (4*c+2)]; exact cycle_cost hl (by omega)),
-    dvd_trans hd r.span,r.floor hh hs',?_⟩⟩
+    ?_,dvd_trans hd r.span,r.floor hh hs',?_⟩⟩
+  · intro he'
+    have hq : Q ≤ P^2 := by
+      rw [sq]
+      exact Nat.mul_le_mul_right P he'
+    exact (near_of_end first.toSegment hq).append r.near first.toSegment r.toSegment
   intro x hx
   obtain ⟨a,ha,hshort,heq⟩ := preparation_start hs hp hf hfit ht' hx.left
   have hcap : s^c ≤ 2^h := by

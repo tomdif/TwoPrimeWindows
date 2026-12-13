@@ -29,9 +29,22 @@ In particular no schedule works with $\log_s X+O(1)$ tests, since a logarithmic 
 
 [Lean proof of divergence and impossibility](TwoPrimeWindows/SecondOrder.lean) · [What is formalized](SECOND_ORDER.md#scope-of-verification) · [Axiom audit](checks/lean.txt)
 
+### When is log-log optimal?
+
+A cut is a tested modulus divisible by every earlier one. If there is a cut in $(X,X^L]$ for every sufficiently large $X$ and some fixed integer $L\ge2$, then
+
+$$
+ \liminf_{X\to\infty}\frac{N(X)-\log_s X}{\log\log X}
+      \ \ge\ \frac{\log_s(s/(s-1))}{\log L}.
+$$
+
+**This order is sharp.** The two-chain schedule meets the condition with $L=2$. The lower bound allows arbitrarily many tests between cuts and requires no summability assumption. The optimal leading coefficient of the surplus is open.
+
+[Proof](POWER_GAPS.md) · [Lean lower bound](TwoPrimeWindows/CostPowerGap.lean) · [Lean matching construction](TwoPrimeWindows/PairedSharp.lean)
+
 ### When is the square root sharp?
 
-A cut is a tested modulus divisible by every earlier one. At base three, consider a sequence of cuts $P_j$. In each block let $e_j$ count tests outside the list $P_j,P_j/3,P_j/9,\ldots$. If the averages of $e_j^2\log^4(2+e_j)$ stay bounded, the surplus must be at least of order $\sqrt{\log X}$. A construction attains this rate. [Proof](QUADRATIC.md#8-cost-at-cuts) · [Construction](CUTS.md#4-a-construction-attaining-the-rate) · [Lean cut bound](TwoPrimeWindows/CostCuts.lean) · [Lean valuation bound](TwoPrimeWindows/CostValuation.lean)
+At base three, consider a sequence of cuts $P_j$. In each block let $e_j$ count tests outside the list $P_j,P_j/3,P_j/9,\ldots$. If the averages of $e_j^2\log^4(2+e_j)$ stay bounded, the surplus must be at least of order $\sqrt{\log X}$. A construction attains this rate. [Proof](QUADRATIC.md#8-cost-at-cuts) · [Construction](CUTS.md#4-a-construction-attaining-the-rate) · [Lean cut bound](TwoPrimeWindows/CostCuts.lean) · [Lean valuation bound](TwoPrimeWindows/CostValuation.lean)
 
 With only bounded averages of $e_j$, the [finite ternary criterion](TERNARY.md) asks whether all nonzero words in $0,2$ of length $v$ can be detected with $o(v)$ extra multipliers. **Yes.** A [tree of positive sums](TREE.md#1-a-tree-of-positive-sums) needs $O(\sqrt v)$, giving limiting ratio zero. That construction gives the [cube-root surplus](TREE.md) under the average bound. The two-chain construction uses a growing number of tests outside the descending chain. [Small exact optima](checks/cuts.txt)
 

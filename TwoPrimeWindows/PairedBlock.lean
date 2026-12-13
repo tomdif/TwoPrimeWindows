@@ -1,4 +1,5 @@
 module
+public import TwoPrimeWindows.PairedCuts
 public import TwoPrimeWindows.PairedStock
 public import TwoPrimeWindows.PairedBudget
 
@@ -19,6 +20,7 @@ variable {s c d m V W u F A P T : ℕ}
 /-- A block from A to T increases the length from d to 2d. -/
 structure Block (s c d F A T : ℕ) (R : Finset ℕ) : Prop
     extends Traced s F A T (2*c+9) (4*d+2) 4 R where
+  near : NearCuts A T R
   next : stock s c (2*d) F ∣ T
   growth : s^d*A ≤ T
   carry : Carries s A T (s^d) R
@@ -78,7 +80,26 @@ theorem block (hp : 0 < A) (hf : stock s c d F ∣ A) :
   have h₃ := p.trace_pair h₂.pos (show P ∣ T by rw [he]; exact dvd_mul_left _ _)
     rfl rfl rfl hear later
   have all := (h₁.append h₂ hs).append h₃ hs
-  refine ⟨_,⟨all.weaken hs (by omega) (by omega),?_,?_,?_⟩⟩
+  refine ⟨_,⟨all.weaken hs (by omega) (by omega),?_,?_,?_,?_⟩⟩
+  · have hd : s^d ≤ A := Nat.le_of_dvd hp
+      (dvd_trans (dvd_mul_of_dvd_left (dvd_mul_right _ _) _) hf)
+    have hv := p.first_bounds
+    have hw := p.w_bounds
+    have hwu : u ≤ s^d := by have := p.u_bounds; omega
+    have h₄ : B ≤ A^2 := by
+      rw [sq]
+      exact Nat.mul_le_mul_right A (hv.2.trans hd)
+    have h₅ : P ≤ B^2 := by
+      rw [sq]
+      exact Nat.mul_le_mul_right B (hw.2.trans (Nat.mul_le_mul hv.1 hd))
+    have h₆ : T ≤ P^2 := by
+      rw [he,sq]
+      exact Nat.mul_le_mul_right P (Nat.mul_le_mul hw.1.le
+        ((hwu.trans hd).trans h₁.lt.le))
+    have h₇ := (near_of_end h₁.toSegment h₄).append (near_of_end h₂.toSegment h₅)
+      h₁.toSegment h₂.toSegment
+    exact h₇.append (near_of_end h₃.toSegment h₆) (h₁.toSegment.append h₂.toSegment)
+      h₃.toSegment
   · change stock s c (2*d) F ∣ T
     rw [he]
     unfold stock

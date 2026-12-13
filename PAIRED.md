@@ -17,6 +17,8 @@ $$
 $$
 The set is independent of both the input and the cutoff. The estimates hold throughout the gaps between successive moduli.
 
+**Optimality within a class.** This schedule has a tested multiple of all earlier tests in every sufficiently large interval $(X,X^2]$. The [power interval theorem](POWER_GAPS.md) proves that every recognizing set with this property needs at least order $\log\log X$ surplus. See the [combined upper bound and cut property in Lean](TwoPrimeWindows/PairedSharp.lean).
+
 The [earlier construction](TREE.md) gives a cube-root error. In that construction one chain of powers is prescribed and the task is to add a few multipliers to it. Here we use **two long chains of comparable length**. The residual fractions from the chains must satisfy one integral equation. After excluding a carry, the two surviving words would differ by multiplication by a number with units digit two. This is impossible for nonzero words made of zeros and ones.
 
 For instance, at $s=3$, put $D=3^d$, $W=D+2$ and $u=(D+3)/2$. On a grid of order $Du$, roughly $3^{2d}/2$, two chains

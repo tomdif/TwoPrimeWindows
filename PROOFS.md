@@ -2,6 +2,8 @@
 
 Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for definitions, proofs and references. The [main argument](OPTIMAL_SAMPLING.md) can also be read on GitHub. This is a research note. A written proof, a finite calculation and a Lean theorem provide different kinds of evidence.
 
+**Sharp order with frequent cuts.** [Power intervals](POWER_GAPS.md) proves the matching $\Omega(\log\log X)$ lower bound if every sufficiently large $(X,X^L]$ contains a cut. See [CostTelescope](TwoPrimeWindows/CostTelescope.lean) for selected cuts, [CostPowerGap](TwoPrimeWindows/CostPowerGap.lean) for the lower bound and [PairedSharp](TwoPrimeWindows/PairedSharp.lean) for the upper bound in this class.
+
 **Current upper bound.** [Recognition with log-log overhead](PAIRED.md) gives one schedule that works at every cutoff and for every profile. [PairedSchedule](TwoPrimeWindows/PairedSchedule.lean) proves both surplus bounds for the constructed set. The [module guide](PAIRED.md#6-verification) also links the [counter](scripts/paired.py) and [exact checks](checks/paired.txt).
 
 **A constraint on the tests.** [Recognition with cube-root overhead](TREE.md) improves on the original construction in the paper. The [combined Lean theorem](TwoPrimeWindows/TreeLower.lean) proves recognition on all profiles, an explicit upper bound at every cutoff and a matching lower bound for this schedule. The [module guide](TREE.md#what-lean-proves) lists the intermediate results. It settles the limiting ratio in the [ternary criterion](TERNARY.md). The [independent integer checks](scripts/check_tree.py) cover finite instances.

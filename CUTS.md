@@ -12,6 +12,8 @@ These are exactly the tests in that block outside the descending chain $p,p/s,p/
 
 **Stronger rate results.** The [near-quadratic return theorem](QUADRATIC.md#8-cost-at-cuts) replaces the exponential moment in result 3 below by a bounded average of $e_j^2\log^4(2+e_j)$. Under just a first moment bound, it gives a cube-root lower bound up to logarithmic factors.
 
+**A separate sharp order.** With a cut in every sufficiently late interval $(X,X^L]$ for fixed integer $L\ge2$, the optimal surplus has order $\log\log X$. This [matching bound](POWER_GAPS.md) replaces any restriction on the lists between cuts by a growth condition on selected cuts.
+
 ## Three results
 
 1. **Every cut costs something.** If the schedule recognizes the integers and $\sum_{q\in\mathcal Q}1/q<\infty$, then

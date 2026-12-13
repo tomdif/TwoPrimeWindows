@@ -31,6 +31,8 @@ public import TwoPrimeWindows.FactorListSharp
 public import TwoPrimeWindows.FactorLimitSet
 public import TwoPrimeWindows.PairedSchedule
 public import TwoPrimeWindows.SeriesCost
+public import TwoPrimeWindows.CostPowerGap
+public import TwoPrimeWindows.PairedSharp
 
 /-!
 # Two-prime windows
@@ -391,3 +393,16 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Tree.Series.recognition
 #print axioms Tree.Series.price_at
 #print axioms Tree.Series.lower_at
+
+#print axioms Cost.short_loss
+#print axioms Cost.local_selection
+#print axioms Cost.Base.local_pack
+#print axioms Cost.Base.to_next
+#print axioms Cost.Base.to_inside
+#print axioms Cost.CutSeries.bounded_loss
+#print axioms Cost.CutSeries.moderate
+#print axioms Cost.PowerCuts.lower
+
+#print axioms Paired.NearCuts.append
+#print axioms Paired.Plan.power_cuts
+#print axioms Paired.power_schedule
