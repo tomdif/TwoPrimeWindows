@@ -370,10 +370,15 @@ Inverting the preceding polynomial estimates proves both assertions. For (14) on
 
 ### What has been formalized
 
-The following results are formalized in Lean. In Sections 4–5 the formal statements take the corresponding estimates on a finite spectrum as hypotheses. The geometric construction of the records is checked for arbitrary real starting coordinates, with each successive lift multiplied by the current integer scale. The verification of the Fourier hypotheses for the trigonometric polynomial and the final asymptotic deductions are written proofs.
+Lean checks the finite kernel construction, (3), (4) and the passage from failure of (5) to the two score levels in Section 4. The proofs use only finite sums and real lifts of the torus points. The record and selection arguments in Sections 5 and 6 are also formalized. The sparse operations of Section 3, the final accounting in Section 7 and the asymptotic applications still use written proofs.
 
 | Part of the argument | Lean file |
 |---|---|
+| Characters and the scalar trigonometric estimates | [ReturnWave](TwoPrimeWindows/ReturnWave.lean) |
+| Nonnegative combinations of characters and the shift inequality (3) | [ReturnKernel](TwoPrimeWindows/ReturnKernel.lean), `Kernel.centered` |
+| The mean over the power set, (4) and the score hypotheses | [ReturnMean](TwoPrimeWindows/ReturnMean.lean), `Kernel.start` and `Kernel.regular` |
+| Binomial coefficients, complete grid and short average | [ReturnTrig](TwoPrimeWindows/ReturnTrig.lean) and [ReturnAverage](TwoPrimeWindows/ReturnAverage.lean) |
+| Decay and the product polynomial in (2) | [ReturnTail](TwoPrimeWindows/ReturnTail.lean) and [ReturnTensor](TwoPrimeWindows/ReturnTensor.lean), `Trig.positive_kernel` |
 | Score comparison, threshold exponent and doubling at a trim | [ReturnSpectrum](TwoPrimeWindows/ReturnSpectrum.lean) and [ReturnExponent](TwoPrimeWindows/ReturnExponent.lean) |
 | Total weight in (10) and the condition on the number of nonzero entries | [ReturnRecords](TwoPrimeWindows/ReturnRecords.lean) |
 | Comparison to a minimum-energy member, class bound and the probability estimate from the records | [ReturnClasses](TwoPrimeWindows/ReturnClasses.lean) and [ReturnProbability](TwoPrimeWindows/ReturnProbability.lean) |

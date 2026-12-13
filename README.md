@@ -47,7 +47,7 @@ For a point in $d$ dimensions repeatedly multiplied by integers between $2$ and 
 | Necessary for every schedule with these cuts | $\Omega((\log X)^{1/3}/(\log\log X)^{4/3})$ |
 | Achieved by one fixed schedule | $\Theta((\log X)^{1/3})$ |
 
-The logarithmic gap and the unrestricted optimum remain open. The lower bound in this table uses the written Fourier argument. Lean checks the [score estimates, weighted count and nested selections](QUADRATIC.md#what-has-been-formalized).
+The logarithmic gap and the unrestricted optimum remain open. Lean checks the [Fourier kernel, score estimates, weighted count and nested selections](QUADRATIC.md#what-has-been-formalized). The final accounting and asymptotic bounds have written proofs.
 
 ## How much information survives?
 

@@ -11,6 +11,7 @@ public import TwoPrimeWindows.TreeLower
 public import TwoPrimeWindows.ReturnTorus
 public import TwoPrimeWindows.ReturnRecords
 public import TwoPrimeWindows.ReturnSelection
+public import TwoPrimeWindows.ReturnTensor
 
 /-!
 # Two-prime windows
@@ -121,3 +122,14 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.adequate_code
 #print axioms TwoPrimeWindows.Returns.orbit_hits
 #print axioms TwoPrimeWindows.Returns.advance_orbit
+
+#print axioms TwoPrimeWindows.Returns.sinSq_bounds
+#print axioms TwoPrimeWindows.Returns.Kernel.centered
+#print axioms TwoPrimeWindows.Returns.Kernel.mean_identity
+#print axioms TwoPrimeWindows.Returns.Kernel.start
+#print axioms TwoPrimeWindows.Returns.Kernel.regular
+#print axioms TwoPrimeWindows.Returns.Trig.complete_grid
+#print axioms TwoPrimeWindows.Returns.Trig.expansion
+#print axioms TwoPrimeWindows.Returns.Trig.decay
+#print axioms TwoPrimeWindows.Returns.Trig.tensor_localized
+#print axioms TwoPrimeWindows.Returns.Trig.positive_kernel
