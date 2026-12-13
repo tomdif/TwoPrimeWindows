@@ -51,7 +51,7 @@ W(p,2)=1+\lceil\log_4 p\rceil .
 $$
 An eventually unsuccessful rectangle of widths $a,b\ge1$ stays in one half, since neighboring rectangles overlap and endpoints disappear. Reflect to the lower half. For a fixed high $p$-exponent $j$, the $2$-exponents run from $j-a$ to $j+b$. Consecutive doubles have the same least residue, so there is one $0<v_j<(2p)^j/2^{a+1}$ modulo $2^b(2p)^j$. Passing to the next row adds $k\cdot 2^b(2p)^j$, with precisely $0\le k<p/2^{a+b}$ possible. A unique choice forces stabilization. Two or more choices give uncountably many paths, and only countably many can be rational.
 
-For general $r$, [the calculator](scripts/window_size.py) finds the least side using integer intervals and strongly connected components. Run `python3 -B scripts/window_size.py 7 3⁆ to reproduce $W(7,3)=8$. The [expanded table](checks/general_windows.txt) checks 19 pairs of parameters plus all odd factors through 31 for two halves. Time and memory can grow quickly with the inputs.
+For general $r$, [the calculator](scripts/window_size.py) finds the least side using integer intervals and strongly connected components. Run `python3 -B scripts/window_size.py 7 3` to reproduce $W(7,3)=8$. The [expanded table](checks/general_windows.txt) checks 19 pairs of parameters plus all odd factors through 31 for two halves. Time and memory can grow quickly with the inputs.
 
 ## Checking the mathematics
 

@@ -45,7 +45,7 @@ Dy=(s-1)u+z,\quad 0\le u\le T,\quad u\in\mathbb Z,\quad
 Ry=u+\frac{(s-2)u+Rz}{D}.
 $$
 
-Write $v=(s-2)u+Rz$. Then $u\le v\le D-(T-u)$. Since $Ry\equiv a/A\bmod1$, either $v<1$ or $D-v<1$. The first forces $u=0$ and $Ry=a/A$. The second forces $u=T$ and $Ry=R+a/A$. This proves the lemma, including the endpoints. The [formal proof](TwoPrimeWindows/RadixBlock.lean) ends at `Radix.propagate⁆.
+Write $v=(s-2)u+Rz$. Then $u\le v\le D-(T-u)$. Since $Ry\equiv a/A\bmod1$, either $v<1$ or $D-v<1$. The first forces $u=0$ and $Ry=a/A$. The second forces $u=T$ and $Ry=R+a/A$. This proves the lemma, including the endpoints. The [formal proof](TwoPrimeWindows/RadixBlock.lean) ends at `Radix.propagate`.
 
 ## Explicit schedule
 

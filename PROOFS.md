@@ -20,7 +20,7 @@ Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for de
 
 ## Scope of the statements
 
-- A profile is specified by compatible integer remainders. In Lean, `Profile.value⁆ can be any representative. The predicates use congruences.
+- A profile is specified by compatible integer remainders. In Lean, `Profile.value` can be any representative. The predicates use congruences.
 - A theorem about powers of $B$ constrains only the profinite components supported on $B$. For $B=6$ this is the pair at 2 and 3.
 - Endpoints are excluded from every open cell. The seven-exception result concerns **three fixed thirds**, with endpoints at $0,1/3,2/3$.
 - The sharp square results refer to simultaneous visits inside a square whose upper corner is on the diagonal. The width $w$ in the graph code corresponds to side $w+1$.
@@ -38,7 +38,7 @@ lake env lean TwoPrimeWindows.lean
 python3 -B scripts/check_all.py
 ```
 
-The [root file](TwoPrimeWindows.lean) calls `#print axioms⁆ for the main declarations. The [stored output](checks/lean.txt) uses only `propext⁆, `Classical.choice⁆, and `Quot.sound⁆. Axiom output checks dependencies of the formal statements. Read those statements to see their scope.
+The [root file](TwoPrimeWindows.lean) calls `#print axioms` for the main declarations. The [stored output](checks/lean.txt) uses only `propext`, `Classical.choice`, and `Quot.sound`. Axiom output checks dependencies of the formal statements. Read those statements to see their scope.
 
 The Python runner compares each report with the checked-in text under [checks](checks/). Use Python 3.9 or later with assertions enabled. These scripts have no third-party dependencies. They include both exact certificate calculations and finite sanity checks of infinite theorems. The general calculator accepts any odd second factor of at least three and an integer resolution of at least two. Its interval and graph sizes may be large.
 
