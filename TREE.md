@@ -183,7 +183,18 @@ For the matching lower bound on this schedule, every final block ends at a [cut]
 | Detection survives the perturbation | [TreePerturbation](TwoPrimeWindows/TreePerturbation.lean), `propagate_grid` |
 | All actual moduli of an extension lie in the block with the specified divisibility | [TreeBlocks](TwoPrimeWindows/TreeBlocks.lean) and [TreeExtension](TwoPrimeWindows/TreeExtension.lean), `extension_segment` |
 | Strict avoidance propagates the same integer across the extension | [TreeExtension](TwoPrimeWindows/TreeExtension.lean), `extension_carry` |
+| Counts at every cutoff, including inside an extension | [TreeBudget](TwoPrimeWindows/TreeBudget.lean), `Budget.append` and `extension_budget` |
+| Repetition, preparation and transfer between stages | [TreeRuns](TwoPrimeWindows/TreeRuns.lean), [TreePrepare](TwoPrimeWindows/TreePrepare.lean), [TreeFinish](TwoPrimeWindows/TreeFinish.lean) and [TreeStage](TwoPrimeWindows/TreeStage.lean), `make_stage` |
+| Construction on all scales, endpoint removal and recognition | [TreeSchedule](TwoPrimeWindows/TreeSchedule.lean), `exists_schedule`, `eventually_strict` and `Schedule.recognition` |
+| All-cutoff bound and combined existence theorem | [TreeCost](TwoPrimeWindows/TreeCost.lean), `Schedule.price` and `cube_root_schedule` |
 
 These results are in the namespace `LocalTransfer.Dyadic.Profile.Tree`. See the [root audit](TwoPrimeWindows.lean) and [its recorded output](checks/lean.txt).
 
-The assembly of the stages and asymptotic count are written proofs. [The exact checker](scripts/check_tree.py) compares the detector with every word in the tested finite ranges, checks whole grids at small parameters, tests perturbed lifts with both signs and examines all actual moduli in four stages at seven bases. See [its output](checks/tree.txt). Numerical checks alone do not establish the infinite assertion.
+**Exact formal upper bound.** One fixed set of positive moduli works for all profiles and all cutoffs. For integers $X\ge1$ and $k\ge0$ it satisfies
+$$
+                     X<s^{k^3}\quad\Longrightarrow\quad
+                     s^{N(X)}\le X\,s^{128sk}.
+$$
+Take $k=1+\lfloor(\log_s X)^{1/3}\rfloor$. This gives the stated upper bound. The explicit constant is convenient for verification and is not optimized.
+
+The matching lower bound for this construction in §5 is a written deduction using the [formal cut inequality](TwoPrimeWindows/CostCuts.lean). [The exact checker](scripts/check_tree.py) compares the detector with every word in the tested finite ranges, checks whole grids at small parameters, tests perturbed lifts with both signs and examines all actual moduli in four stages at seven bases. See [its output](checks/tree.txt). Numerical checks alone do not establish the infinite assertion.
