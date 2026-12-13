@@ -1,6 +1,6 @@
 # Simultaneous returns in nearly quadratic length
 
-[Shorter cubic proof](RETURNS.md) · [Matching power in the construction](TREE.md) · [Applications to cost](#8-cost-at-cuts)
+[Lean theorem](TwoPrimeWindows/ReturnTheorem.lean) · [Explicit bound](#an-explicit-version-checked-in-lean) · [Shorter cubic proof](RETURNS.md) · [Matching power in the construction](TREE.md) · [Applications to cost](#8-cost-at-cuts)
 
 ## 1. Statement
 
@@ -338,6 +338,34 @@ The first term on the right after $H+D$ pays for all Case B steps. The second pa
 
 Taking $u=\log(2v)$ gives $T=O_r(d)$, $U=O_{b,r}(u)$, $Q_*=O_{b,r}(du^3)$, $H=O_{b,r}(u)$ and $v\ll_{b,r}d^2u^4$. To remove $v$ from the logarithm, first use $\log^4(2v)\ll v^{1/2}$ to get $v\ll_{b,r}d^4$. Substitution gives (1).
 
+### An explicit version checked in Lean
+
+Here are constants for (1). They are large and have been chosen to make the verification simple. Put
+$$
+   A_0=16 b^2 r^4(h+6),\qquad
+   c_0=\max(12,1+\lceil\log_{16}A_0\rceil),\qquad
+   C(b,r)=10^{14}16^{2c_0}c_0^4 .
+$$
+Then there is a strict return among the first
+$$
+                       C(b,r)d^2(1+\lfloor\log_{16}d\rfloor)^4
+$$
+positions. This is [`near_quadratic`](TwoPrimeWindows/ReturnTheorem.lean). The theorem [`mixed_digits`](TwoPrimeWindows/ReturnTheorem.lean) writes the return as multiplication of the starting vector by
+$$
+                       \sum_{j\in J}\prod_{\ell<j}a_\ell
+$$
+for one nonempty $J$. Ordinary real coordinates suffice since every computation is invariant under integral changes of the starting lifts.
+
+For the verification, take any integer $s\ge12$ with $X=2^s$ and $b^2B\le X^4$. Use the same $D,B$ as before. The following alternative choices satisfy the inequalities in the proof.
+$$
+\begin{aligned}
+    v&=10^{14}X^8s^4, & H&=128s, & \delta&=X^{-64}, & \epsilon&=X^{-32},\\
+    m&=X, & R&=16sd, & T&=16d, & K&=64sd,\\
+    U&=L=256b^2s,& E_*&=256s,& a&=32s .
+\end{aligned}
+$$
+For example, $v<X^{16}$, $2RB+1<X^{16}$ and $2TmB+1<X^{16}$, which give the two strict packing bounds. In (10) one can use $\exp(1)\ge2$. Take $N=2048((16s+2H+1)64sdL+1)$ in (12). It is at most $10^{10}X^4s^3$, and $Q_*\le 11\cdot10^9 X^4s^3$. Substituting into the Section 7 inequality gives a right hand side strictly less than $v$. Thus the no-return assumption is impossible. Now $s=c_0+\lfloor\log_{16}d\rfloor$ satisfies the required conditions and gives the stated upper bound.
+
 ## 8. Cost at cuts
 
 ### The finite exponent
@@ -388,7 +416,7 @@ Inverting the preceding polynomial estimates proves both assertions. For (14) on
 
 ### What has been formalized
 
-Lean checks the complete finite argument through the displayed inequality in Section 7. In `Budget.find_return` the only assumptions beyond the equations of the orbit, dimension and radius are explicit numerical inequalities. The parameter choices giving (1) and the asymptotic applications still use written proofs.
+Lean checks (1) with the [explicit constant](#an-explicit-version-checked-in-lean) and the resulting length bound for any detector using real coordinates. The asymptotic deductions for the three minima and the block estimates in Section 8 have written proofs.
 
 | Part of the argument | Lean file |
 |---|---|
@@ -409,6 +437,8 @@ Lean checks the complete finite argument through the displayed inequality in Sec
 | The forward rule and the invariant at every prefix | [ReturnHistory](TwoPrimeWindows/ReturnHistory.lean) |
 | Separation of the subset sums in the torus and the combined bound | [ReturnTorus](TwoPrimeWindows/ReturnTorus.lean) |
 | Trimming and the count of right endpoints | [ReturnEnds](TwoPrimeWindows/ReturnEnds.lean) |
+| The explicit scale, the numerical hypotheses and the bound on the total cost | [ReturnScale](TwoPrimeWindows/ReturnScale.lean), [ReturnCalibration](TwoPrimeWindows/ReturnCalibration.lean) and [ReturnCost](TwoPrimeWindows/ReturnCost.lean) |
+| Simultaneous returns, mixed radix, restricted digits and the length bound for detectors | [ReturnTheorem](TwoPrimeWindows/ReturnTheorem.lean), `near_quadratic`, `mixed_digits`, `binary_digits` and `detector_bound` |
 | The two regular operations and the complete finite bound | [ReturnCounters](TwoPrimeWindows/ReturnCounters.lean) and [ReturnBudget](TwoPrimeWindows/ReturnBudget.lean), `Budget.finite` and `Budget.find_return` |
 
 In the namespace `TwoPrimeWindows.Returns`, `History.advance` chooses the next deletion assuming a common distribution on the currently available positions. It makes no assumption on the future history. The theorem `torus_history_bound` gives the following precise version of (12). Take $1\le 2^u\delta$ and $v+1\le 2^t$. Then
