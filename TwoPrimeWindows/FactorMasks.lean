@@ -99,7 +99,67 @@ lemma heavy_mono (h : w.heavy m P τ) (hn : m ≤ n) : w.heavy n P τ :=
   lt_of_lt_of_le h (sum_le_sum_of_subset_of_nonneg
     (inter_subset_inter (Subset.refl P) (range_mono hn)) (fun _ _ _ => w.nonneg _))
 
-lemma prefix_choice (r : Rate w.a ρ C) (hτ : 10 ≤ τ) (hb : (b:ℝ) ≤ τ) (hm : w.potential ρ m ≤ τ) :
+
+/-- There are at most as many runs as marks, plus one final run.
+After selecting ends, five more deletions suffice for strictness. -/
+lemma adjust_mask (hτ : 10 ≤ τ) (hd : D ⊆ w.before m)
+    (hc : ((w.marks m).card:ℝ) ≤ τ)
+    (hu : ∑ i ∈ range (m+1) \ w.mask m D, w.nextWeight i ≤ τ + 2) :
+    ∃ Q ⊆ range (m+1), w.mask m D ⊆ Q ∧ Q.card ≤ (w.mask m D).card+5 ∧
+      w.light (m+1) Q τ := by
+  let P := w.mask m D
+  let U := range (m+1) \ P
+  have hy : ∀ i ∈ U, w.clean i := fun i hi =>
+    (w.mem_openSlots.mp (mem_sdiff.mpr
+      ⟨(mem_sdiff.mp hi).1,fun h => (mem_sdiff.mp hi).2 (mem_union_left _ h)⟩)).2
+  have hh : (ends U).card ≤ (w.marks m).card+1 := by
+    have hs : D ∪ w.last m ⊆ ends (w.openSlots m) :=
+      union_subset (hd.trans (w.before_sub _)) sdiff_subset
+    rw [show U = w.openSlots m \ (D ∪ w.last m) by ext; simp [U,P,mask,openSlots]; tauto]
+    apply (ends_truncate hs).trans
+    have he : w.before m ∪ w.last m = ends (w.openSlots m) :=
+      union_sdiff_of_subset (w.before_sub m)
+    rw [← he]
+    exact (card_union_le ..).trans (Nat.add_le_add (w.before_count m) (w.last_count m))
+  have he : ((ends U).card:ℝ)*2*(5/12) ≤ τ := by
+    have h : ((ends U).card:ℝ) ≤ (w.marks m).card+1 := by exact_mod_cast hh
+    linarith only [h,hτ,hc]
+  obtain ⟨A,ha,hac,hlo⟩ := reduce_mass_step (n:=5) (f:=w.nextWeight) (τ:=τ) (s:=5/12)
+    (by norm_num) (by linarith only [hτ]) (fun _ => w.nonneg _) he
+    (fun j _ hj => w.twice (hy (j+1) hj)) (by
+      change ∑ i ∈ U, _ < _
+      change ∑ i ∈ U, _ ≤ _ at hu
+      norm_num
+      linarith only [hu])
+  refine ⟨P ∪ A,union_subset (w.mask_sub hd) (ha.trans sdiff_subset),subset_union_left,
+    (card_union_le ..).trans (Nat.add_le_add_left hac P.card),?_⟩
+  unfold light
+  rw [show range (m+1) \ (P ∪ A) = U \ A by ext; simp [U]; tauto]
+  exact ⟨fun j hj => hy _ (mem_sdiff.mp hj).1,hlo⟩
+
+lemma after_rounding {k : ℕ} (r : Rate w.a ρ C) (hτ : 10 ≤ τ)
+    (hm : w.potential ρ m ≤ τ) (hd : w.Rounded ρ (w.before m) D k) :
+    ∃ Q ⊆ range (m+1), Q.card ≤ (w.mask m D).card + 5 ∧
+      w.light (m+1) Q τ ∧ w.potential ρ (m+1) ≤ ∑ i ∈ Q, w.value i := by
+  let P := w.mask m D
+  have hc : ((w.marks m).card:ℝ) ≤ τ :=
+    (w.marks_mass m).trans ((le_add_of_nonneg_right
+      (sum_nonneg (s:=w.before m) (fun j _ =>
+        mul_nonneg (share_nonneg r.one (w.a j)) (w.nonneg j)))).trans hm)
+  have hu : ∑ i ∈ range (m+1) \ P, w.nextWeight i ≤ τ + 2 := by
+    have he := sum_congr (s₁:=w.before m) rfl fun j hj => w.share_balance ρ hj
+    rw [← mul_sum,sum_add_distrib] at he
+    unfold potential at hm
+    linarith only [w.mask_outside r hd.sub,hd.next,he,w.before_total m,hm]
+  obtain ⟨Q,hq,hpq,hqc,hlo⟩ := w.adjust_mask hτ hd.sub hc hu
+  refine ⟨Q,hq,hqc,hlo,?_⟩
+  refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg hpq (fun i _ _ => w.nonneg i))
+  have he := w.potential_step r m
+  unfold potential at he
+  unfold potential
+  linarith only [w.mask_mass hd.sub,hd.mass,he]
+
+lemma prefix_choice (r : Rate w.a ρ C) (hτ : 10 ≤ τ) (_hb : (b:ℝ) ≤ τ) (hm : w.potential ρ m ≤ τ) :
     ∃ Q ⊆ range (m+1), (Q.card:ℝ) ≤ C*τ + b + 29 ∧
       w.light (m+1) Q τ ∧ w.potential ρ (m+1) ≤ ∑ i ∈ Q, w.value i := by
   obtain ⟨D,hd⟩ := w.round_before r m
@@ -110,21 +170,10 @@ lemma prefix_choice (r : Rate w.a ρ C) (hτ : 10 ≤ τ) (hb : (b:ℝ) ≤ τ) 
     have h' := hd.cost
     push_cast at h'
     linarith only [h,w.price r m,h',mul_le_mul_of_nonneg_left hm (by linarith only [r.low] : 0 ≤ C)]
-  have hu : ∑ i ∈ range (m+1) \ P, w.nextWeight i ≤ τ + 2 := by
-    have he := sum_congr (s₁:=w.before m) rfl fun j hj => w.share_balance ρ hj
-    rw [← mul_sum,sum_add_distrib] at he
-    unfold potential at hm
-    linarith only [w.mask_outside r hd.sub,hd.next,he,w.before_total m,hm]
-  obtain ⟨Q,hq,hpq,hqc,hlo⟩ := w.adjust hτ (P:=P) subset_union_left (w.mask_sub hd.sub)
-    (by linarith only [hc,hτ,hb,mul_le_mul_of_nonneg_right r.high (by linarith : 0 ≤ τ)]) hu
-  refine ⟨Q,hq,?_,hlo,?_⟩
-  · have h : (Q.card:ℝ) ≤ (P.card:ℝ) + 25 := by exact_mod_cast hqc
-    linarith only [h,hc]
-  · refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg hpq (fun i _ _ => w.nonneg i))
-    have he := w.potential_step r m
-    unfold potential at he
-    unfold potential
-    linarith only [w.mask_mass hd.sub,hd.mass,he]
+  obtain ⟨Q,hq,hqc,hlo,he⟩ := w.after_rounding r hτ hm hd
+  refine ⟨Q,hq,?_,hlo,he⟩
+  have h : (Q.card:ℝ) ≤ (P.card:ℝ) + 5 := by exact_mod_cast hqc
+  linarith only [h,hc]
 
 lemma crossing (hτ : 0 ≤ τ) (hn : 0 < n) :
     ∃ m < n, w.potential ρ m ≤ τ ∧ (m+1 = n ∨ τ < w.potential ρ (m+1)) := by
@@ -141,25 +190,32 @@ lemma crossing (hτ : 0 ≤ τ) (hn : 0 < n) :
     obtain ⟨m,hm,hlo,he⟩ := ih hn0
     exact ⟨m,by omega,hlo,Or.inr (he.elim (fun e => e.symm ▸ h) id)⟩
 
-/-- One set works for all earlier lengths. -/
-theorem prefix_mask (r : Rate w.a ρ C) (n : ℕ) (hτ : 10 ≤ τ) (hb : (b:ℝ) ≤ τ) :
-    ∃ P ⊆ range n, (P.card:ℝ) ≤ C*τ + b + 29 ∧
+lemma prefix_mask_by {M : ℝ} (hM : 0 ≤ M) (n : ℕ) (hτ : 10 ≤ τ)
+    (h : ∀ m, w.potential ρ m ≤ τ →
+      ∃ Q ⊆ range (m+1), (Q.card:ℝ) ≤ M ∧
+        w.light (m+1) Q τ ∧ w.potential ρ (m+1) ≤ ∑ i ∈ Q, w.value i) :
+    ∃ P ⊆ range n, (P.card:ℝ) ≤ M ∧
       ∀ v ≤ n, w.light v P τ ∨ w.heavy v P τ := by
   rcases Nat.eq_zero_or_pos n with rfl|hn
-  · refine ⟨∅,empty_subset _,?_,fun v hv => Or.inl ?_⟩
-    · simp only [card_empty,Nat.cast_zero]
-      linarith only [mul_nonneg (by linarith only [r.low] : 0 ≤ C) (by linarith : 0 ≤ τ),
-        Nat.cast_nonneg (α:=ℝ) b]
-    · simp [light,Nat.eq_zero_of_le_zero hv]
-      linarith
+  · refine ⟨∅,empty_subset _,by simpa using hM,fun v hv => Or.inl ?_⟩
+    simp [light,Nat.eq_zero_of_le_zero hv]
+    linarith
   obtain ⟨m,hm,hu,he⟩ := w.crossing (ρ:=ρ) (by linarith only [hτ] : 0 ≤ τ) hn
-  obtain ⟨P,hp,hc,hl,hw⟩ := w.prefix_choice r hτ hb hu
+  obtain ⟨P,hp,hc,hl,hw⟩ := h m hu
   refine ⟨P,hp.trans (range_mono hm),hc,fun v hv => ?_⟩
   rcases le_or_gt v (m+1) with h|h
   · exact Or.inl (w.light_mono hl h)
   refine Or.inr (w.heavy_mono (m:=m+1) ?_ h.le)
   rw [heavy,inter_eq_left.mpr hp]
   exact lt_of_lt_of_le (he.resolve_left (by omega)) hw
+
+/-- One set works for all earlier lengths. -/
+theorem prefix_mask (r : Rate w.a ρ C) (n : ℕ) (hτ : 10 ≤ τ) (hb : (b:ℝ) ≤ τ) :
+    ∃ P ⊆ range n, (P.card:ℝ) ≤ C*τ + b + 29 ∧
+      ∀ v ≤ n, w.light v P τ ∨ w.heavy v P τ := by
+  have : 0 ≤ C := by linarith only [r.low]
+  have : 0 ≤ τ := by linarith only [hτ]
+  exact w.prefix_mask_by (by positivity) n hτ (fun _ => w.prefix_choice r hτ hb)
 
 lemma extra_choice (m : ℕ) :
     ∃ D ⊆ w.before m, (D.card:ℝ) ≤ (∑ i ∈ w.before m, w.value i) + 1 ∧
@@ -177,7 +233,7 @@ lemma extra_choice (m : ℕ) :
     exact le_trans (Nat.le_ceil _) hh
 
 lemma fixed_choice (m : ℕ) (hτ : 10 ≤ τ) :
-    ∃ P ⊆ range (m+1), (P.card:ℝ) ≤ 2*τ + 29 ∧
+    ∃ P ⊆ range (m+1), (P.card:ℝ) ≤ 2*τ + 9 ∧
       (w.light (m+1) P τ ∨ w.heavy (m+1) P τ) := by
   rcases le_or_gt ((w.marks m).card:ℝ) τ with hc|hc
   case inr =>
@@ -214,20 +270,24 @@ lemma fixed_choice (m : ℕ) (hτ : 10 ≤ τ) :
     linarith only [h,hc',w.marks_mass m,hc,hw]
   have hx : ∑ i ∈ range (m+1) \ P, w.nextWeight i ≤ τ + 2 := by
     linarith only [w.mask_outside (universal w.a w.lo) hd,hm,w.before_total m,hw]
-  obtain ⟨Q,hq,_,hqc,hlo⟩ := w.adjust hτ (P:=P) subset_union_left (w.mask_sub hd)
-    (by linarith only [hu,hτ]) hx
+  obtain ⟨Q,hq,_,hqc,hlo⟩ := w.adjust_mask hτ hd hc hx
   refine ⟨Q,hq,?_,Or.inl hlo⟩
-  have h : (Q.card:ℝ) ≤ (P.card:ℝ) + 25 := by exact_mod_cast hqc
+  have h : (Q.card:ℝ) ≤ (P.card:ℝ) + 5 := by exact_mod_cast hqc
   linarith only [h,hu]
 
-theorem fixed_mask (n : ℕ) (hτ : 10 ≤ τ) :
-    ∃ P ⊆ range n, (P.card:ℝ) ≤ 2*τ + 29 ∧ (w.light n P τ ∨ w.heavy n P τ) := by
+theorem fixed_mask_tight (n : ℕ) (hτ : 10 ≤ τ) :
+    ∃ P ⊆ range n, (P.card:ℝ) ≤ 2*τ + 9 ∧ (w.light n P τ ∨ w.heavy n P τ) := by
   cases n with
   | zero =>
     refine ⟨∅,empty_subset _,by simp; linarith,Or.inl ?_⟩
     simp [light]
     linarith
   | succ m => exact w.fixed_choice m hτ
+
+theorem fixed_mask (n : ℕ) (hτ : 10 ≤ τ) :
+    ∃ P ⊆ range n, (P.card:ℝ) ≤ 2*τ + 29 ∧ (w.light n P τ ∨ w.heavy n P τ) := by
+  obtain ⟨P,hp,hc,hu⟩ := w.fixed_mask_tight n hτ
+  exact ⟨P,hp,by linarith only [hc],hu⟩
 
 end Weights
 

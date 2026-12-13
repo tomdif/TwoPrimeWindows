@@ -2,7 +2,7 @@
 
 [Ordinary completion](COMPLETION.md) · [Uniform counting](DENSITY.md) · [Lean statement](TwoPrimeWindows/FactorPrefixes.lean) · [Exact checks](checks/factors.txt)
 
-**Sharp dependence on the multiplier bound.** With $d=1,\ r=3$ the worst simultaneous cost is $35b^2/48+O(b)$. The [one-circle proof](SCALAR.md) gives the finite bounds and a formula for every finite set of multipliers. It also [characterizes the intermediate points](SCALAR.md#3-from-characters-to-modular-factors) of (5) in all dimensions.
+**Sharp dependence on the multiplier bound.** With $d=1,\ r=3$ the worst simultaneous cost is $35b^2/48+O(1)$. The [one-circle proof](SCALAR.md) gives the finite bounds and a formula for every finite set of multipliers. It also [characterizes the intermediate points](SCALAR.md#3-from-characters-to-modular-factors) of (5) in all dimensions.
 
 ## 1. Split every multiplication independently
 

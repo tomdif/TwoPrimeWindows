@@ -4,7 +4,7 @@ from fractions import Fraction
 from functools import lru_cache
 from itertools import product
 
-from scalar import choose, distance, rate
+from scalar import choose, distance, rate, round_pairs
 
 
 def compare_duals():
@@ -47,9 +47,9 @@ def inspect(p, q, steps, b, prefixes):
     assert sorted(keep) == positions and keep <= set(range(len(steps)))
     if prefixes:
         c = max(rate(min(steps), h) for h in set(steps))
-        assert len(keep) <= c*b*(b + 1)/3 + b + 29
+        assert len(keep) <= c*b*b/3 + 11
     else:
-        assert 3*len(keep) <= 2*b*(b + 1) + 87
+        assert 3*len(keep) <= 2*b*(b + 1) + 27
     inside = outside = 0
     x = p % q
     for j, a in enumerate(steps):
@@ -62,6 +62,25 @@ def inspect(p, q, steps, b, prefixes):
             assert 3*inside > q or 3*outside < q, (p, q, steps, j, positions)
         x = x*a % q
     return len(keep)
+
+
+def rounding():
+    """All coefficient patterns on mixed slopes, with repeated slopes as well."""
+    count = 0
+    for slopes in ((2, 2, 2, 2, 2), (3, 2, 3, 5, 2), (7, 3, 5, 2, 4)):
+        w = []
+        for h, size in zip(slopes, (1, 7, 2, 5, 3)):
+            w.extend((size, h*size))
+        for pattern in product(range(5), repeat=len(slopes)):
+            p = {2*i: Fraction(k, 4) for i, k in enumerate(pattern)}
+            keep = round_pairs(p, w)
+            assert keep <= set(p) and len(keep) <= sum(p.values()) + 2
+            for shift in (0, 1):
+                assert sum(w[j + shift] for j in keep) >= sum(
+                    p[j] * w[j + shift] for j in p
+                )
+            count += 1
+    print("Two simultaneous rounding requirements verified:", count)
 
 
 def finite():
@@ -141,19 +160,20 @@ def periodic():
             size = inspect(1, q, steps, b, True)
             c = max(rate(low, i) for i in set(steps))
             assert rate(low, h) == c
-            bound = c*b*(b+1)/3 + b + 29
-            assert c*b*b/3 - 4*b - 8 <= size
+            bound = c*b*b/3 + 11
+            assert c*b*b/3 - 39 <= size
             print(b, low, h, c/3, len(steps), size, bound.numerator // bound.denominator)
     for b in range(5, 260):
         prices = [rate(2, h) for h in range(2, b+1)]
         assert max(prices) == Fraction(35, 16)
         assert prices.index(max(prices)) == 3
-        assert (b*b*3 > 224*b+1776) == (b >= 82)
+        assert (b*b*3 > 32*b+2304) == (b >= 34)
     print("All checks passed.")
 
 
 if __name__ == "__main__":
     compare_duals()
+    rounding()
     finite()
     obstruction()
     periodic()

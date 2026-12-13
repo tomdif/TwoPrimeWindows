@@ -5,7 +5,6 @@ Integers p,q specify the starting point p/q. Supply the anchor multipliers
 for a finite horizon. Selection and all strict comparisons use exact arithmetic.
 """
 from argparse import ArgumentParser
-from collections import defaultdict
 from fractions import Fraction
 
 
@@ -31,8 +30,44 @@ def weights(p, q, steps, b):
     for h in (*steps, b):
         t = distance(x, q)
         x = h * x % q
-        result.append(scale * t if (b + 1) * t < q else (b + 1) * distance(x, q))
+        result.append(max(scale * min(t, q - b*t), (b + 1) * distance(x, q)))
     return result
+
+
+def round_pairs(p, w):
+    """Preserve sums against (w[j], w[j+1]) until at most two fractions remain."""
+    p = dict(p)
+    active = [j for j in p if 0 < p[j] < 1]
+    while len(active) >= 3:
+        i, j, k = (active.pop() for _ in range(3))
+        x, y, z = w[i], w[j], w[k]
+        u, v, t = w[i+1], w[j+1], w[k+1]
+        if x*v == y*u:
+            d = [y, -x, 0]
+        else:
+            d = [y*t - z*v, z*u - x*t, x*v - y*u]
+        if sum(d) > 0:
+            d = [-e for e in d]
+        moves = list(zip((i, j, k), d))
+        step = min(((1 if e > 0 else 0) - p[m]) / e for m, e in moves if e)
+        for m, e in moves:
+            p[m] += step * e
+            if 0 < p[m] < 1:
+                active.append(m)
+    return {j for j, t in p.items() if t > 0}
+
+
+def predecessors(before, steps, share, w):
+    """Use the smaller valid selection. At equal size prefer larger following mass."""
+    by_step = {}
+    for j in before:
+        by_step.setdefault(steps[j], []).append(j)
+    grouped = set()
+    for indices in by_step.values():
+        indices.sort(key=lambda i: (-w[i], i))
+        grouped.update(indices[:ceiling(share(indices[0]) * len(indices))])
+    rounded = round_pairs({j: share(j) for j in before}, w)
+    return min((grouped, rounded), key=lambda s: (len(s), -sum(w[j+1] for j in s)))
 
 
 def choose(p, q, steps, all_prefixes=True, b=None):
@@ -86,13 +121,7 @@ def choose(p, q, steps, all_prefixes=True, b=None):
     if clean(m - 1):
         chosen.add(m - 1)
     if all_prefixes:
-        groups = defaultdict(list)
-        for j in before:
-            groups[steps[j]].append(j)
-        for h, group in groups.items():
-            count = ceiling(rho * len(group) / (h + 1))
-            group.sort(key=lambda j: (-w[j], j))
-            chosen.update(group[:count])
+        chosen.update(predecessors(before, steps, share, w))
     else:
         if 3 * len(marks) > mass:
             return marks[:mass // 3 + 1]
@@ -102,7 +131,7 @@ def choose(p, q, steps, all_prefixes=True, b=None):
         chosen.update(before[:ceiling(Fraction(previous, q))])
 
     # A largest positive following weight occurs at a right endpoint.
-    # In the proof at most 25 further selections are needed.
+    # In the proof at most five further selections are needed.
     outside = set(range(m + 1)) - chosen
     total = sum(w[j + 1] for j in outside)
     while total >= target:

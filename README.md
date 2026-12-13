@@ -83,11 +83,11 @@ For example, on a two-prime grid one may choose any of the four corners of each 
 **On one circle at radius $1/3$, requiring every prefix increases the worst budget by $b^2/16+O(b)$** when the choices are revealed after the correction positions are fixed. With multipliers from $2$ to $b$ the optimal leading costs are
 $$
         F(b)=\tfrac23 b^2+O(b) \quad\text{at a specified length},\qquad
-        H(b)=\tfrac{35}{48}b^2+O(b) \quad\text{at every length}.
+        H(b)=\tfrac{35}{48}b^2+O(1) \quad\text{at every length}.
 $$
-The ratio tends to $35/32$. Choosing only between the two endpoints already forces both lower bounds. Allowing all signed modular factorizations preserves both upper bounds. Just the multipliers $2,5,b$ attain the worst leading cost, and an explicit formula works for **every finite set of allowed multipliers**.
+The ratio tends to $35/32$. Choosing only between the two endpoints already forces both lower bounds. Allowing all signed modular factorizations preserves both upper bounds. The [finite inequalities](SCALAR.md#2-uniform-estimates-for-any-multiplier-set) locate the all-prefix cost within a window of width 50 for **every finite set of allowed multipliers**. Restricting the multipliers to $2,5,b$ reduces the worst budget by at most 50. Adding doubling to the single multiplier $b$ raises the cost by $b/3+O(1)$.
 
-[Sharp costs and proof](SCALAR.md) · [Lean comparison for all three rules](TwoPrimeWindows/FactorCost.lean) · [Construct positions in Python](scripts/scalar.py) · [Exact tests](checks/scalar.txt)
+[Sharp costs and proof](SCALAR.md) · [Lean comparison for all three rules](TwoPrimeWindows/FactorAccuracy.lean) · [Construct positions in Python](scripts/scalar.py) · [Exact tests](checks/scalar.txt)
 
 ## How much does one digit of precision buy?
 

@@ -82,23 +82,26 @@ theorem fixed_upper (hb : 5 ≤ b) (o : Orbit x b) (n : ℕ) :
   obtain ⟨P,hp,hc,hh⟩ := (weights o).fixed_mask n (target_size hb).1
   exact ⟨P,hp,hc,correct o hh⟩
 
-theorem prefix_rate (hb : 5 ≤ b) (o : Orbit x b) (r : Weights.Rate o.scale ρ C) :
-    ∃ P : Finset ℕ, (P.card:ℝ) ≤ C*(unitScale b/3) + b + 29 ∧ ∀ n, Robust x b n P := by
-  let M := C*(unitScale b/3) + b + 29
+lemma from_masks (o : Orbit x b) {M : ℝ} (hm : 0 ≤ M)
+    (h : ∀ n, ∃ P ⊆ range n, (P.card:ℝ) ≤ M ∧ ∀ v ≤ n,
+      (weights o).light v P (unitScale b/3) ∨ (weights o).heavy v P (unitScale b/3)) :
+    ∃ P : Finset ℕ, (P.card:ℝ) ≤ M ∧ ∀ n, Robust x b n P := by
   have hh : ∀ n, ∃ P : Finset ℕ, P.card ≤ ⌊M⌋₊ ∧ ∀ v ≤ n, Robust x b v P := by
     intro n
-    obtain ⟨P,_,hc,hu⟩ := (weights o).prefix_mask r n (target_size hb).1 (target_size hb).2
+    obtain ⟨P,_,hc,hu⟩ := h n
     exact ⟨P,Nat.le_floor hc,fun v hv => correct o (hu v hv)⟩
   choose S hs hw using hh
   obtain ⟨P,hp,ha⟩ := frequent_restrictions hs
-  have hm : 0 ≤ M := by
-    have : 0 ≤ C := by linarith only [r.low]
-    unfold M unitScale
-    positivity
   refine ⟨P,(Nat.le_floor_iff hm).mp hp,fun n y hy => ?_⟩
   obtain ⟨v,hv,he⟩ := ha n
   rw [← he]
   exact hw v n hv y hy
+
+theorem prefix_rate (hb : 5 ≤ b) (o : Orbit x b) (r : Weights.Rate o.scale ρ C) :
+    ∃ P : Finset ℕ, (P.card:ℝ) ≤ C*(unitScale b/3) + b + 29 ∧ ∀ n, Robust x b n P := by
+  have : 0 ≤ C := by linarith only [r.low]
+  exact from_masks o (by unfold unitScale; positivity)
+    (fun n => (weights o).prefix_mask r n (target_size hb).1 (target_size hb).2)
 
 /-- A common set valid for every prefix of the infinite orbit. -/
 theorem prefix_upper (hb : 5 ≤ b) (o : Orbit x b) :

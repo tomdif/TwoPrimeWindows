@@ -66,10 +66,10 @@ lemma ends_erase (h : j ∈ ends U) : (ends (U.erase j)).card ≤ (ends U).card 
 
 /-- A bounded additive error in total weight costs a bounded number
 of further positions, even on arbitrarily long inputs. -/
-lemma reduce_mass {f : ℕ → ℝ} {τ : ℝ} (hτ : 0 < τ)
-    (hf : ∀ j, 0 ≤ f j) (he : ((ends U).card:ℝ) ≤ 6*τ)
+lemma reduce_mass_step {f : ℕ → ℝ} {τ s : ℝ} (hs0 : 0 ≤ s) (hτ : 0 < τ)
+    (hf : ∀ j, 0 ≤ f j) (he : ((ends U).card:ℝ)*2*s ≤ τ)
     (hu : ∀ j ∈ U, j+1 ∈ U → 2*f j ≤ f (j+1))
-    (ht : ∑ j ∈ U, f j < τ + (n:ℝ)/12) :
+    (ht : ∑ j ∈ U, f j < τ + (n:ℝ)*s) :
     ∃ A ⊆ U, A.card ≤ n ∧ ∑ j ∈ U \ A, f j < τ := by
   induction n generalizing U with
   | zero => exact ⟨∅,empty_subset _,by simp,by simpa using ht⟩
@@ -77,7 +77,7 @@ lemma reduce_mass {f : ℕ → ℝ} {τ : ℝ} (hτ : 0 < τ)
     rcases lt_or_ge (∑ j ∈ U, f j) τ with h|h
     · exact ⟨∅,empty_subset _,by simp,by simpa using h⟩
     have hh := sum_ends (ρ:=2) (U:=U) (by norm_num) hf (by norm_num; exact hu)
-    have hj : ∃ j ∈ ends U, 1/12 ≤ f j := by
+    have hj : ∃ j ∈ ends U, s ≤ f j := by
       by_contra! hn
       have hne : (ends U).Nonempty := by
         by_contra! h'
@@ -89,8 +89,9 @@ lemma reduce_mass {f : ℕ → ℝ} {τ : ℝ} (hτ : 0 < τ)
     obtain ⟨j,hj,hlo⟩ := hj
     have hm := (mem_ends.mp hj).1
     have hs := sum_erase_add U f hm
-    have he' : ((ends (U.erase j)).card:ℝ) ≤ 6*τ :=
-      le_trans (by exact_mod_cast ends_erase hj) he
+    have he' : ((ends (U.erase j)).card:ℝ)*2*s ≤ τ := by
+      have hle : ((ends (U.erase j)).card:ℝ) ≤ (ends U).card := by exact_mod_cast ends_erase hj
+      linarith only [he,mul_le_mul_of_nonneg_right hle hs0]
     have hu' : ∀ i ∈ U.erase j, i+1 ∈ U.erase j → 2*f i ≤ f (i+1) :=
       fun i hi hi' => hu i (mem_erase.mp hi).2 (mem_erase.mp hi').2
     push_cast at ht
@@ -98,6 +99,29 @@ lemma reduce_mass {f : ℕ → ℝ} {τ : ℝ} (hτ : 0 < τ)
     refine ⟨insert j A,insert_subset hm (ha.trans (erase_subset ..)),
       (card_insert_le ..).trans (Nat.add_le_add_right hc _),?_⟩
     rwa [show U \ insert j A = U.erase j \ A by ext; simp; tauto]
+
+lemma reduce_mass {f : ℕ → ℝ} {τ : ℝ} (hτ : 0 < τ)
+    (hf : ∀ j, 0 ≤ f j) (he : ((ends U).card:ℝ) ≤ 6*τ)
+    (hu : ∀ j ∈ U, j+1 ∈ U → 2*f j ≤ f (j+1))
+    (ht : ∑ j ∈ U, f j < τ + (n:ℝ)/12) :
+    ∃ A ⊆ U, A.card ≤ n ∧ ∑ j ∈ U \ A, f j < τ := by
+  exact reduce_mass_step (s:=1/12) (by norm_num) hτ hf (by linarith only [he]) hu
+    (by linarith only [ht])
+
+/-- Deleting some right endpoints cannot create more runs. -/
+lemma ends_truncate (hd : D ⊆ ends U) :
+    (ends (U \ D)).card ≤ (ends U).card := by
+  induction D using Finset.induction_on generalizing U with
+  | empty => simp
+  | @insert j D hn ih =>
+    have hj := hd (mem_insert_self ..)
+    have hs : D ⊆ ends (U.erase j) := by
+      intro i hi
+      obtain ⟨h,h'⟩ := mem_ends.mp (hd (mem_insert_of_mem hi))
+      have hne : i ≠ j := fun he => hn (he ▸ hi)
+      exact mem_ends.mpr ⟨mem_erase.mpr ⟨hne,h⟩,fun ht => h' (mem_erase.mp ht).2⟩
+    rw [show U \ insert j D = U.erase j \ D by ext; simp; tauto]
+    exact (ih hs).trans (ends_erase hj)
 
 namespace Weights
 

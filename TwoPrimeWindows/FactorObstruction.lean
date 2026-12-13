@@ -40,16 +40,12 @@ lemma scaled_sum (hy : ∀ j, ∃ m : ℤ, y j 0 = f j*z + m) (V : Finset ℕ) :
   refine ⟨∑ j ∈ V, m j,?_⟩
   simp only [pointSum,hm,sum_add_distrib,Int.cast_sum,sum_mul]
 
-lemma blocked (hz : 0 < z) (hk : K*z = 1/3) (hp : P ⊆ V)
+lemma jumps_forbidden {W : Finset ℕ} (hz : 0 < z) (hk : K*z = 1/3) (hp : P ⊆ V)
     (hy : ∀ j, ∃ m : ℤ, y j 0 = f j*z + m)
     (hpos : ∀ j ∈ P, 0 ≤ f j)
     (hs : (∑ i ∈ P, f i) ≤ K-r)
-    (hu : ∀ i ∈ V \ P, f i ≤ r)
-    (hc : Completes y 3 V P) :
-    ∑ i ∈ V \ P, f i < K := by
-  by_contra! hn
-  have hk' : 0 < K := pos_of_mul_pos_left (by rw [hk]; norm_num) hz.le
-  obtain ⟨W,hw,h₀,h₁⟩ := reach hk' hu hn
+    (hc : Completes y 3 V P) (hw : W ⊆ V \ P)
+    (h₀ : K ≤ ∑ i ∈ W, f i) (h₁ : ∑ i ∈ W, f i ≤ K+r) : False := by
   let C := P ∪ W
   obtain ⟨B,hb,he⟩ := hc C (union_subset hp (hw.trans sdiff_subset)) ∅ (empty_subset _)
   have hd : Disjoint P W := disjoint_left.mpr fun i hi hi' => (mem_sdiff.mp (hw hi')).2 hi
@@ -71,15 +67,48 @@ lemma blocked (hz : 0 < z) (hk : K*z = 1/3) (hp : P ⊆ V)
   norm_num at h
   exact hr.not_gt h
 
+lemma blocked (hz : 0 < z) (hk : K*z = 1/3) (hp : P ⊆ V)
+    (hy : ∀ j, ∃ m : ℤ, y j 0 = f j*z + m)
+    (hpos : ∀ j ∈ P, 0 ≤ f j)
+    (hs : (∑ i ∈ P, f i) ≤ K-r)
+    (hu : ∀ i ∈ V \ P, f i ≤ r)
+    (hc : Completes y 3 V P) :
+    ∑ i ∈ V \ P, f i < K := by
+  by_contra! hn
+  have hk' : 0 < K := pos_of_mul_pos_left (by rw [hk]; norm_num) hz.le
+  obtain ⟨W,hw,h₀,h₁⟩ := reach hk' hu hn
+  exact jumps_forbidden hz hk hp hy hpos hs hc hw h₀ h₁
+
+/-- First approach K using the large positions, then use the
+remaining small ones to make the overshoot at most one. -/
+lemma reach_fine {S : Finset ℕ} {B : ℝ} (hn : 0 ≤ B) (hk : 0 < K-B) (hs : S ⊆ U)
+    (hf : ∀ j ∈ S, f j ≤ 1) (hu : ∀ j ∈ U, f j ≤ B)
+    (hm : B ≤ ∑ j ∈ S, f j) (hh : K ≤ ∑ j ∈ U, f j) :
+    ∃ W ⊆ U, K ≤ ∑ j ∈ W, f j ∧ ∑ j ∈ W, f j ≤ K+1 := by
+  have h : ∃ D ⊆ U \ S, (∑ j ∈ D, f j) ≤ K ∧ K-(∑ j ∈ D, f j) ≤ ∑ j ∈ S, f j := by
+    rcases le_or_gt K (∑ j ∈ U \ S, f j) with ht|ht
+    · obtain ⟨D,hd,h₀,h₁⟩ := reach hk (fun i hi => hu i (mem_sdiff.mp hi).1)
+        (show K-B ≤ ∑ j ∈ U \ S, f j by linarith)
+      exact ⟨D,hd,by linarith only [h₁],by linarith only [h₀,hm]⟩
+    exact ⟨_,subset_rfl,ht.le,by linarith only [hh,sum_sdiff (f:=f) hs]⟩
+  obtain ⟨D,hd,h₀,h₁⟩ := h
+  rcases h₀.eq_or_lt with he|he
+  · exact ⟨D,hd.trans sdiff_subset,he.ge,by linarith only [he]⟩
+  obtain ⟨A,ha,h₂,h₃⟩ := reach (sub_pos.mpr he) hf h₁
+  have hdis : Disjoint D A := disjoint_left.mpr fun _ hi hj => (mem_sdiff.mp (hd hi)).2 (ha hj)
+  refine ⟨D ∪ A,union_subset (hd.trans sdiff_subset) (ha.trans hs),?_⟩
+  rw [sum_union hdis]
+  constructor <;> linarith only [h₂,h₃]
+
 /-- At each position one of the endpoints realizes a given value. -/
 def Admissible (x : ℕ → Fin 1 → ℝ) (z : ℝ) (f : ℕ → ℝ) : Prop :=
   ∀ j, (∃ m : ℤ, x j 0 = f j*z + m) ∨ (∃ m : ℤ, x (j+1) 0 = f j*z + m)
 
-lemma Admissible.test {g : ℕ → ℝ} {n : ℕ} (hf : Admissible x z f)
+lemma Admissible.forbid {g : ℕ → ℝ} {n : ℕ} (hf : Admissible x z f)
     (hg : Admissible x z g) (hz : 0 < z) (hk : K*z = 1/3)
-    (hf' : ∀ i, 0 ≤ f i) (hg' : ∀ i, g i ≤ r)
+    (hf' : ∀ i, 0 ≤ f i)
     (hc : Endpoints x n P) (hs : ∑ i ∈ range n ∩ P, f i ≤ K-r) :
-    ∑ i ∈ range n \ P, g i < K := by
+    ∀ W ⊆ range n \ P, K ≤ ∑ i ∈ W, g i → K+r < ∑ i ∈ W, g i := by
   classical
   let q : ℕ → ℝ := fun i => if i ∈ P then f i else g i
   have hq : Admissible x z q := by intro i; unfold q; split; exact hf _; exact hg _
@@ -91,18 +120,27 @@ lemma Admissible.test {g : ℕ → ℝ} {n : ℕ} (hf : Admissible x z f)
     · assumption
     next he => exact (hq j).resolve_right he
   have he : range n \ (range n ∩ P) = range n \ P := by ext; simp
-  have he' : (∑ i ∈ range n \ P, g i) = ∑ i ∈ range n \ (range n ∩ P), q i := by
-    rw [he]
-    exact sum_congr rfl fun j hj => (ite_eq_right (mem_sdiff.mp hj).2).symm
-  rw [he']
-  refine blocked hz hk inter_subset_left hh (r:=r) ?_ ?_ ?_ (hc e)
+  intro W hw h₀
+  by_contra! h₁
+  have he' : (∑ i ∈ W, g i) = ∑ i ∈ W, q i :=
+    sum_congr rfl fun j hj => (ite_eq_right (mem_sdiff.mp (hw hj)).2).symm
+  rw [he'] at h₀ h₁
+  refine jumps_forbidden hz hk inter_subset_left hh (r:=r) ?_ ?_ (hc e)
+    (by rw [he]; exact hw) h₀ h₁
   · intro i hi
     simpa only [q,ite_eq_left (mem_inter.mp hi).2] using hf' i
   · rw [sum_congr rfl (g:=f) (fun i hi => ite_eq_left (mem_inter.mp hi).2)]
     exact hs
-  · rw [he]
-    intro i hi
-    simpa only [q,ite_eq_right (mem_sdiff.mp hi).2] using hg' i
+
+lemma Admissible.test {g : ℕ → ℝ} {n : ℕ} (hf : Admissible x z f)
+    (hg : Admissible x z g) (hz : 0 < z) (hk : K*z = 1/3)
+    (hf' : ∀ i, 0 ≤ f i) (hg' : ∀ i, g i ≤ r)
+    (hc : Endpoints x n P) (hs : ∑ i ∈ range n ∩ P, f i ≤ K-r) :
+    ∑ i ∈ range n \ P, g i < K := by
+  by_contra! hn
+  have hk' : 0 < K := pos_of_mul_pos_left (by rw [hk]; norm_num) hz.le
+  obtain ⟨W,hw,h₀,h₁⟩ := reach hk' (fun i _ => hg' i) hn
+  exact h₁.not_gt (hf.forbid hg hz hk hf' hc hs W hw h₀)
 
 end Factor.Scalar
 
