@@ -128,7 +128,7 @@ class Recovery:
         raise AssertionError("the CRT decomposition lost a factor")
 
 
-def analyze(base, tests, anchor=0, initial=1, limit=250000):
+def scan(base, tests, anchor=0, initial=1, limit=250000):
     """Read distinct positive tests in increasing order, starting at a mod M."""
     if not all(isinstance(x, int) for x in (base, anchor, initial, limit)):
         raise ValueError("expected integers")
@@ -138,7 +138,7 @@ def analyze(base, tests, anchor=0, initial=1, limit=250000):
     if any(not isinstance(q, int) or q < 1 for q in tests):
         raise ValueError("tests must be positive integers")
     known = initial
-    unforced, parts, rows = [], [], []
+    unforced, parts = [], []
     end, previous = 0, 1
     for q in sorted(tests):
         if base * min(anchor % q, -anchor % q) > q:
@@ -154,10 +154,18 @@ def analyze(base, tests, anchor=0, initial=1, limit=250000):
         pivot = next((p for p in found if p > end), 0)
         if pivot:
             end = q
-        rows.append(Row(q, period, survivors, known, q % previous == 0,
-                        found, pivot, sum(len(t.residues) for t in parts)))
+        row = Row(q, period, survivors, known, q % previous == 0,
+                  found, pivot, sum(len(t.residues) for t in parts))
+        yield row, tuple(parts)
         previous *= q // gcd(previous, q)
-    return Recovery(base, anchor, initial, tuple(rows), tuple(parts))
+
+
+def analyze(base, tests, anchor=0, initial=1, limit=250000):
+    """Keep the history of forced moduli and the final tables for witnesses."""
+    rows, parts = [], ()
+    for row, parts in scan(base, tests, anchor, initial, limit):
+        rows.append(row)
+    return Recovery(base, anchor, initial, tuple(rows), parts)
 
 
 def main():

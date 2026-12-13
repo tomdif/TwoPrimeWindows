@@ -2,6 +2,8 @@
 
 Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for definitions, proofs and references. The [main argument](OPTIMAL_SAMPLING.md) can also be read on GitHub. This is a research note. A written proof, a finite calculation and a Lean theorem provide different kinds of evidence.
 
+**Partial recovery.** [The sharp circle inequality and products of savings](PARTIAL.md) show how little information suffices to improve the count. See [ArcConcentration](TwoPrimeWindows/ArcConcentration.lean), [ArcPolygon](TwoPrimeWindows/ArcPolygon.lean), [CostGainBound](TwoPrimeWindows/CostGainBound.lean) and the [optimizer](scripts/partial.py). [CostCofinal](TwoPrimeWindows/CostCofinal.lean) proves divergence on divisible tails or when zero is isolated.
+
 **Recovery without cuts.** [The price of recovering earlier residues](RECOVERY.md) counts disjoint intervals that settle even one of their tested residues. [CostRecovery](TwoPrimeWindows/CostRecovery.lean) requires no reciprocal-sum hypothesis. [CostNoCuts](TwoPrimeWindows/CostNoCuts.lean) attains log-log order in this class with no sufficiently late cuts.
 
 **Exact finite recovery.** [The calculator](RECOVERY.md#7-computing-the-recovered-moduli) returns the maximum number of disjoint successful intervals and witnesses at unresolved moduli. [CostKnown](TwoPrimeWindows/CostKnown.lean) proves the gcd test and [CostGreedy](TwoPrimeWindows/CostGreedy.lean) proves optimality. [Independent checks](checks/recovery.txt) compare the Python implementation with full enumeration.

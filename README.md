@@ -50,6 +50,14 @@ A schedule with $o(\log\log X)$ surplus would have to leave **every** newly test
 
 [Calculate a prefix and get witnesses](RECOVERY.md#7-computing-the-recovered-moduli) · [Lean recovery inequality](TwoPrimeWindows/CostRecovery.lean) · [Matching example with only finitely many cuts](TwoPrimeWindows/CostNoCuts.lean)
 
+### How much is a partial answer worth?
+
+In the middle-third problem, if the possible displacements from the known integer are all **strictly below $1/5$** of a turn, the counting argument earns the full factor $3/2$ from that test. A regular pentagon explains why the strict inequality matters. At $1/5$ the guaranteed factor drops to $6/5$.
+
+The [partial recovery theorem](PARTIAL.md) gives the full sequence of sharp circle thresholds in every base and shows how the savings multiply across disjoint intervals. It also proves that surplus tends to infinity for every recognizing set on which each positive integer divides every sufficiently late test, even when the reciprocal sum diverges.
+
+[Sharp circle inequality](TwoPrimeWindows/ArcConcentration.lean) · [Calculate the best product](scripts/partial.py) · [Example](PARTIAL.md#1-an-example) · [Checks](checks/partial.txt)
+
 ### When is the square root sharp?
 
 At base three, consider a sequence of cuts $P_j$. In each block let $e_j$ count tests outside the list $P_j,P_j/3,P_j/9,\ldots$. If the averages of $e_j^2\log^4(2+e_j)$ stay bounded, the surplus must be at least of order $\sqrt{\log X}$. A construction attains this rate. [Proof](QUADRATIC.md#8-cost-at-cuts) · [Construction](CUTS.md#4-a-construction-attaining-the-rate) · [Lean cut bound](TwoPrimeWindows/CostCuts.lean) · [Lean valuation bound](TwoPrimeWindows/CostValuation.lean)

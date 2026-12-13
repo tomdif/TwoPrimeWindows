@@ -36,6 +36,9 @@ public import TwoPrimeWindows.PairedSharp
 public import TwoPrimeWindows.CostNoCuts
 public import TwoPrimeWindows.CostKnown
 public import TwoPrimeWindows.CostGreedy
+public import TwoPrimeWindows.CostApproximate
+public import TwoPrimeWindows.ArcPolygon
+public import TwoPrimeWindows.CostCofinal
 
 /-!
 # Two-prime windows
@@ -431,3 +434,30 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Cost.recovers_iff_dvd
 
 #print axioms Cost.greedy_optimal
+
+#print axioms Cost.Arc.make
+#print axioms Cost.Arc.Cycle.strict
+#print axioms Cost.Arc.Cycle.mass
+#print axioms Cost.Arc.Cycle.heavy
+#print axioms Cost.Arc.Cycle.tail_bound
+#print axioms Cost.Arc.Cycle.turn_bound
+#print axioms Cost.Arc.Cycle.list_bound
+#print axioms Cost.Arc.concentration
+#print axioms Cost.Arc.select
+#print axioms Cost.Recovers.narrow
+#print axioms Cost.Narrow.capture
+#print axioms Cost.Captures.select
+#print axioms Cost.Gains.retains
+#print axioms Cost.Isolated.gains_summable
+#print axioms Cost.Isolated.gains
+#print axioms Cost.PowerReads.narrow
+#print axioms Cost.PowerNarrow.capture
+#print axioms Cost.PowerCapture.lower
+
+#print axioms Cost.Arc.polygon
+#print axioms Cost.Arc.endpoint
+
+#print axioms Cost.Isolated.zero_gains
+#print axioms Cost.Isolated.cofinal_gains
+#print axioms Cost.cofinal_divergence
+#print axioms Cost.zero_divergence

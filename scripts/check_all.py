@@ -17,6 +17,7 @@ NAMES = (
     "tree",
     "paired",
     "recovery",
+    "partial",
     "returns",
     "marked",
     "completion",

@@ -4,6 +4,8 @@
 
 How soon do negative observations tell us an exact remainder? This gives a condition on the number of tests that works even when no single modulus contains the preceding ones.
 
+**Extension.** [Partial recovery](PARTIAL.md) also prices intervals that restrict the possible displacements while leaving the residue undetermined. A [small example](PARTIAL.md#1-an-example) shows why the strongest intervals can differ under the two rules.
+
 ## 1. What counts as recovery?
 
 Fix $s\ge3$ and a set $\mathcal Q$ of distinct positive moduli, with counting function $N(X)$. A miss at $q$ means $\|b/q\|\le1/s$, where the norm means distance to an integer. A profile misses if its residue does. We work with one fixed **initial congruence**.

@@ -1,0 +1,5 @@
+Weighted circles: 88542 cases, 192 equalities
+Sharp polygon and endpoint pairs: 800
+Enumeration matched 1091 schedules and 10550 intervals
+At 2, 4, 7, 28 the maximum gain is 27/8
+Selected intervals: [(2, 2), (4, 4), (7, 28)]
