@@ -78,6 +78,17 @@ $$
 
 For example, on a two-prime grid one may choose any of the four corners of each successive diagonal square, independently. [Theorem and proof](FACTORS.md) · [Lean statements](TwoPrimeWindows/FactorPrefixes.lean) · [Exact checks over 7,920 orbits](checks/factors.txt)
 
+### How much does the unknown length cost?
+
+**On one circle at radius $1/3$, requiring every prefix increases the worst budget by $b^2/16+O(b)$** when the choices are revealed after the correction positions are fixed. With multipliers from $2$ to $b$ the optimal leading costs are
+$$
+        F(b)=\tfrac23 b^2+O(b) \quad\text{at a specified length},\qquad
+        H(b)=\tfrac{35}{48}b^2+O(b) \quad\text{at every length}.
+$$
+The ratio tends to $35/32$. Choosing only between the two endpoints already forces both lower bounds. Allowing all signed modular factorizations preserves both upper bounds. Just the multipliers $2,5,b$ attain the worst leading cost, and an explicit formula works for **every finite set of allowed multipliers**.
+
+[Sharp costs and proof](SCALAR.md) · [Lean comparison for all three rules](TwoPrimeWindows/FactorCost.lean) · [Construct positions in Python](scripts/scalar.py) · [Exact tests](checks/scalar.txt)
+
 ## How much does one digit of precision buy?
 
 Write the numbers from $1$ to $s^{2h+1}-1$ in base $s\ge3$. Keep those whose middle digit is below $s-1$. Choose coordinates $y_i$ so every retained number $k$ satisfies $\|k y_i\|\ge1/s$ for at least one $i$.

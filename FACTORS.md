@@ -2,6 +2,8 @@
 
 [Ordinary completion](COMPLETION.md) · [Uniform counting](DENSITY.md) · [Lean statement](TwoPrimeWindows/FactorPrefixes.lean) · [Exact checks](checks/factors.txt)
 
+**Sharp dependence on the multiplier bound.** With $d=1,\ r=3$ the worst simultaneous cost is $35b^2/48+O(b)$. The [one-circle proof](SCALAR.md) gives the finite bounds and a formula for every finite set of multipliers. It also [characterizes the intermediate points](SCALAR.md#3-from-characters-to-modular-factors) of (5) in all dimensions.
+
 ## 1. Split every multiplication independently
 
 Fix integers $d\ge1$, $b,r\ge2$. Take any $x_0\in\mathbb T^d$ and multipliers $2\le a_j\le b$, with $x_{j+1}=a_j x_j$. Write $V_n=\{0,\ldots,n-1\}$, $S_y(A)=\sum_{j\in A}y_j$ and $|z|_{\mathbb T}=\max_i\|z_i\|$.

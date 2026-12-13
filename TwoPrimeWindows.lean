@@ -22,6 +22,7 @@ public import TwoPrimeWindows.ReturnInfinite
 public import TwoPrimeWindows.ReturnPrefixes
 public import TwoPrimeWindows.CirclePrefixes
 public import TwoPrimeWindows.FactorPrefixes
+public import TwoPrimeWindows.FactorCost
 
 /-!
 # Two-prime windows
@@ -258,3 +259,19 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.Factor.prefix_controls
 #print axioms TwoPrimeWindows.Returns.Factor.prefix_completion
 #print axioms TwoPrimeWindows.Returns.Factor.divisor_completion
+
+#print axioms TwoPrimeWindows.Returns.Factor.Dual.classification
+#print axioms TwoPrimeWindows.Returns.Factor.Dual.between_iff
+#print axioms TwoPrimeWindows.Returns.Factor.Dual.exact_split
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Weights.prefix_mask
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Weights.fixed_mask
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.fixed_upper
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.prefix_upper
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.alphabet_upper
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.fixed_lower
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.prefix_lower
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.alphabet_lower
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.fixed_cost
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.prefix_cost
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.difference
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.separation
