@@ -13,7 +13,7 @@ N(X)=\log_3 X+O((\log X)^{1/3}),\qquad
 \liminf_{X\to\infty}\frac{N(X)}{\log_3 X}\ge1\quad\text{for every recognizing set.}
 $$
 
-The same statement holds for the open interval $(1/s,1-1/s)$ with $\log_s X$ for every integer $s\ge3$. The [cube-root construction](TREE.md) groups digits into blocks, combines their phases by a tree of positive sums and supplies every divisor used by the resulting tests. [Earlier construction](OPTIMAL_SAMPLING.md) · [Exact checks](checks/tree.txt)
+The same statement holds for the open interval $(1/s,1-1/s)$ with $\log_s X$ for every integer $s\ge3$. The [cube-root construction](TREE.md) groups digits into blocks, combines their phases by a tree of positive sums and supplies every divisor used by the resulting tests. [Lean proof guide for the new blocks](TREE.md#what-lean-proves) · [Earlier construction](OPTIMAL_SAMPLING.md) · [Exact checks](checks/tree.txt)
 
 ### Can the error be bounded?
 

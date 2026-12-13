@@ -7,6 +7,7 @@ public import TwoPrimeWindows.StripGaps
 public import TwoPrimeWindows.Cubic
 public import TwoPrimeWindows.SecondOrder
 public import TwoPrimeWindows.CostValuation
+public import TwoPrimeWindows.TreeExtension
 
 /-!
 # Two-prime windows
@@ -65,3 +66,15 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Cost.chain_difference
 #print axioms Cost.Base.power_obstruction
 #print axioms Cost.valuation_bound
+
+#print axioms Tree.suffix_dvd
+#print axioms Tree.root_bound
+#print axioms Tree.extra_bound
+#print axioms Tree.detects_all
+#print axioms Tree.propagate
+#print axioms Tree.supply_identity
+#print axioms Tree.extra_divisor
+#print axioms Tree.stock_lt
+#print axioms Tree.propagate_grid
+#print axioms Tree.extension_segment
+#print axioms Tree.extension_carry

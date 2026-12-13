@@ -171,4 +171,19 @@ For the matching lower bound on this schedule, every final block ends at a [cut]
 
 ## Verification
 
-These are written proofs. [The exact checker](scripts/check_tree.py) compares the detector with every word in the tested finite ranges, checks whole grids at small parameters, tests perturbed lifts with both signs and examines all actual moduli in four stages at seven bases. See [its output](checks/tree.txt). Numerical checks alone do not establish the infinite assertion.
+### What Lean proves
+
+| Claim | Formal statement or module |
+|---|---|
+| Undetected suffixes are divisible by $s-1$ | [TreeGrid](TwoPrimeWindows/TreeGrid.lean), `suffix_dvd` |
+| Weighted sums stay small and dominate their leaves | [TreeSums](TwoPrimeWindows/TreeSums.lean), `root_bound` and `double_bound` |
+| The list detects every nonzero index and has the stated size bound | [TreeDetector](TwoPrimeWindows/TreeDetector.lean), `detects_all` and `extra_bound` |
+| The ordinary block propagates a signed representative | [TreeLift](TwoPrimeWindows/TreeLift.lean), `propagate` |
+| All required factors are supplied and the unreduced multipliers fit | [TreeSupply](TwoPrimeWindows/TreeSupply.lean), `supply_identity`, `extra_divisor` and `stock_lt` |
+| Detection survives the perturbation | [TreePerturbation](TwoPrimeWindows/TreePerturbation.lean), `propagate_grid` |
+| All actual moduli of an extension lie in the block with the specified divisibility | [TreeBlocks](TwoPrimeWindows/TreeBlocks.lean) and [TreeExtension](TwoPrimeWindows/TreeExtension.lean), `extension_segment` |
+| Strict avoidance propagates the same integer across the extension | [TreeExtension](TwoPrimeWindows/TreeExtension.lean), `extension_carry` |
+
+These results are in the namespace `LocalTransfer.Dyadic.Profile.Tree`. See the [root audit](TwoPrimeWindows.lean) and [its recorded output](checks/lean.txt).
+
+The assembly of the stages and asymptotic count are written proofs. [The exact checker](scripts/check_tree.py) compares the detector with every word in the tested finite ranges, checks whole grids at small parameters, tests perturbed lifts with both signs and examines all actual moduli in four stages at seven bases. See [its output](checks/tree.txt). Numerical checks alone do not establish the infinite assertion.

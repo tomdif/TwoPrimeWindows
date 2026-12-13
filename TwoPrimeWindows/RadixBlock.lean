@@ -102,45 +102,53 @@ theorem from_readings {x : Profile} (hpQ : 0 < Q) (hb : x.represents Q b)
 
 
 /-- The two end cylinders are the only ones above a sufficiently short arc. -/
-lemma ends {D T m r n u x y : ℤ} (hd : 1 ≤ D) (hm : 0 < m) (hr : r=T+1)
+lemma ends_scaled {f D T m r n u x y : ℤ} (hd : 1 ≤ D) (hm : 0 < m) (hr : r=f*T+1)
     (h0 : 0 ≤ u) (h1 : u ≤ T) (ha : -m < D*x) (hb : D*x < m)
     (hz : y-x=m*n)
-    (hl : u*m ≤ D*(y-u*m)) (hu : D*(y-u*m) ≤ D*m-(T-u)*m) :
+    (hl : u*m ≤ D*(y-f*u*m)) (hu : D*(y-f*u*m) ≤ D*m-(T-u)*m) :
     r*m ∣ y-x := by
-  have hdz : D*(y-u*m) = D*x + (n-u)*(D*m) := by
+  have hdz : D*(y-f*u*m) = D*x + (n-f*u)*(D*m) := by
     rw [show y = m*n+x by omega]
     ring
   have hdm := mul_le_mul_of_nonneg_right hd hm.le
   rw [one_mul] at hdm
   have hm0 := mul_nonneg h0 hm.le
   have hm1 := mul_nonneg (sub_nonneg.mpr h1) hm.le
-  have hn : u ≤ n := by
+  have hn : f*u ≤ n := by
     by_contra! hc
-    have hh := mul_le_mul_of_nonneg_right (show n-u ≤ -1 by omega) (by omega : 0 ≤ D*m)
+    have hh := mul_le_mul_of_nonneg_right (show n-f*u ≤ -1 by omega) (by omega : 0 ≤ D*m)
     rw [neg_one_mul] at hh
     omega
-  have hp : n ≤ u+1 := by
+  have hp : n ≤ f*u+1 := by
     by_contra! hc
-    have hh := mul_le_mul_of_nonneg_right (show 2 ≤ n-u by omega) (by omega : 0 ≤ D*m)
+    have hh := mul_le_mul_of_nonneg_right (show 2 ≤ n-f*u by omega) (by omega : 0 ≤ D*m)
     omega
   rcases eq_or_lt_of_le hn with he|he
   · have hh : u = 0 := by
-      rw [he,sub_self,zero_mul] at hdz
+      rw [← he,sub_self,zero_mul] at hdz
       by_contra h
-      have hx := mul_le_mul_of_nonneg_right (show 1 ≤ n by omega) hm.le
+      have hx := mul_le_mul_of_nonneg_right (show 1 ≤ u by omega) hm.le
       rw [one_mul] at hx
-      rw [he] at hl
       omega
-    rw [hz,← he,hh,mul_zero]
+    rw [hz,← he,hh,mul_zero,mul_zero]
     exact dvd_zero _
-  · have heq : n-u = 1 := by omega
+  · have heq : n-f*u = 1 := by omega
     rw [heq,one_mul] at hdz
     have hh : u = T := by
       by_contra h
       have hx := mul_le_mul_of_nonneg_right (show 1 ≤ T-u by omega) hm.le
       rw [one_mul] at hx
       omega
-    rw [hz,show n = r by omega,mul_comm]
+    rw [hz,show n = r by rw [hr,← hh]; omega,mul_comm]
+
+lemma ends {D T m r n u x y : ℤ} (hd : 1 ≤ D) (hm : 0 < m) (hr : r=T+1)
+    (h0 : 0 ≤ u) (h1 : u ≤ T) (ha : -m < D*x) (hb : D*x < m)
+    (hz : y-x=m*n)
+    (hl : u*m ≤ D*(y-u*m)) (hu : D*(y-u*m) ≤ D*m-(T-u)*m) :
+    r*m ∣ y-x := by
+  apply ends_scaled (f:=1) hd hm (by simpa using hr) h0 h1 ha hb hz
+  · simpa using hl
+  · simpa using hu
 
 lemma unique_residue (hs : 3 ≤ s) (hp : 0<A) (hR : R = sum s d + 1)
     (hQ : Q=R*A) (ht : test s Q d b) (hb : 0 ≤ b) (hu : b ≤ Q)
