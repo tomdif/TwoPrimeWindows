@@ -31,6 +31,16 @@ A cut is a tested modulus divisible by every earlier one. At base three, conside
 
 With only bounded averages of $e_j$, the [finite ternary criterion](TERNARY.md) asks whether all nonzero words in $0,2$ of length $v$ can be detected with $o(v)$ extra multipliers. **Yes.** A [tree of positive sums](TREE.md#1-a-tree-of-positive-sums) needs $O(\sqrt v)$, giving limiting ratio zero. The stronger divisibility information in that construction leads to the cube-root error above. [Small exact optima](checks/cuts.txt)
 
+### How many extra multipliers are necessary?
+
+For $E(v)$, the minimum in the finite ternary problem, we now have
+$$
+           \frac{v^{1/3}}{\log(2v)}\ll E(v)\ll\sqrt v .
+$$
+The [lower bound](RETURNS.md) comes from a more general result. For a point in $d$ dimensions repeatedly multiplied by integers between $2$ and a fixed bound, a nonempty subset of the first $O(d^3\log^3(2d))$ iterates sums close to zero in every coordinate, for any fixed tolerance. The [exact search](checks/returns.txt) shows that real and grid coordinates first give different answers at three ternary digits.
+
+For a bounded average of $e_j$, the [cost consequence](RETURNS.md#consequences-for-cost-at-cuts) narrows the range of possible surplus. The lower bound has order $(\log X)^{1/4}/(\log\log X)^{3/4}$ and the construction achieves order $(\log X)^{1/3}$. A bounded average of $e_j^3\log^3(2+e_j)$ already forces the square-root rate. These deductions use the written Fourier argument.
+
 ## How much information survives?
 
 Test the middle third at $2^h B^j$, for $0\le h\le L$ in every row $j$, with $B\ge2$ even. Eventual avoidance forces a common integer in the base-$B$ system exactly when $3\cdot2^L>B$. When equality holds, **one independent bit per step** survives. In general a nonzero strict interior representative has exactly

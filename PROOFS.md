@@ -4,6 +4,8 @@ Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for de
 
 **Current upper bound.** [Recognition with cube-root overhead](TREE.md) improves on the original construction in the paper. The [combined Lean theorem](TwoPrimeWindows/TreeLower.lean) proves recognition on all profiles, an explicit upper bound at every cutoff and a matching lower bound for this schedule. The [module guide](TREE.md#what-lean-proves) lists the intermediate results. It settles the limiting ratio in the [ternary criterion](TERNARY.md). The [independent integer checks](scripts/check_tree.py) cover finite instances.
 
+**Restricted digits.** The [simultaneous return theorem](RETURNS.md) gives a polynomial lower bound on the number of multipliers, a weaker hypothesis for the square-root law and a fourth-root lower bound up to logarithms for bounded average extras. This is a written proof. The [independent search](scripts/check_returns.py) compares three versions of the finite problem.
+
 ## Results in reading order
 
 | Pages | Question and result | What to inspect |

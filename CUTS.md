@@ -10,6 +10,8 @@ $$
 $$
 These are exactly the tests in that block outside the descending chain $p,p/s,p/s^2,\ldots$. We impose no restriction on where the extra tests lie in the block.
 
+**Stronger rate results.** The [restricted-digit theorem](RETURNS.md#consequences-for-cost-at-cuts) replaces the exponential moment in result 3 below by a cubic moment with a logarithmic factor. It also gives a fourth-root lower bound up to logarithms under a first moment bound.
+
 ## Three results
 
 1. **Every cut costs something.** If the schedule recognizes the integers and $\sum_{q\in\mathcal Q}1/q<\infty$, then

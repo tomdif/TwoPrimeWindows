@@ -18,6 +18,8 @@ The upper bound improves the earlier square-root construction. The matching lowe
 
 The proof has two parts. A list of $O_s(\sqrt v)$ extra multipliers detects every nonzero word of length $v$ made of the two extreme digits. The divisors needed to realize those multipliers as actual moduli can be supplied by earlier tests at small extra cost. This second point matters because a multiplier and a test at a reciprocal integer are different objects.
 
+**How far is the finite theorem from optimal?** The [reverse bound](RETURNS.md) requires at least order $v^{1/3}/\log(2v)$ extra multipliers. A square-root lower bound would force the cube-root surplus for schedules with bounded average extras in prime power bases.
+
 ## 1. A tree of positive sums
 
 In this section take $m=2^j$ for an integer $j\ge0$, $b\ge1$, $B=s^b$, $v=bm$, $n=B^m$. Write
