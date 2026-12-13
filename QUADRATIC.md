@@ -27,57 +27,90 @@ The difficulty is the cost of discarding positions. The [first proof](RETURNS.md
 
 We will use two different operations. When a low-energy frequency has a substantial phase, we make it negligible at every surviving position. In the other case, a weighted Fourier sum either pays for shortening all runs or locates a **single** position to delete. We bound the number of such deletions by choosing small sets of positions that work throughout a nested sequence. They can be constructed after the sequence is known. The deletion rule itself uses only the current and earlier data.
 
-## 2. A positive Fourier kernel
+## 2. A finite positive Fourier kernel
 
 Assume there is no return and $v\ge d$. All logarithms without a base are natural. Set
 $$
- h=\lceil\log_2(2r)\rceil,\quad D=(h+4)d,\quad
- B=4rD,\quad \alpha=(2r)^{-d},\quad
- \mathcal B=[-B,B]^d\cap\mathbb Z^d .
+ \begin{aligned}
+      h&=\lceil\log_2(4r)\rceil,& D&=(h+6)d,& B&=16 r^4D,\\
+      \alpha&=(4r)^{-d},& \mathcal B&=[-B,B]^d\cap\mathbb Z^d.
+ \end{aligned}
 $$
+In particular $2^{-D}\le\alpha/64$.
 
-We need a continuous function $G$ on the torus, between zero and one and zero unless all coordinates have distance strictly below $1/r$. Its Fourier coefficients $\nu(k)$ must satisfy
+We need a trigonometric polynomial $0\le G\le1$ on the torus with $G(y)\le2^{-D}$ whenever some $\|y_i\|\ge1/r$. The coefficients $\nu(k)$ in its exponential expansion will satisfy
 $$
- \nu(k)\ge0,\quad \sum_k\nu(k)\le1,\quad
- \nu(0)=\alpha,\qquad\sum_{k\notin\mathcal B}\nu(k)\le\alpha/100.   \tag{2}
+       \nu(k)\ge0,\quad \sum_{k\in\mathcal B}\nu(k)\le1,
+       \quad \nu(0)=\alpha,\qquad \nu(k)=0\quad(k\notin\mathcal B).   \tag{2}
 $$
-For completeness take the product of $d$ copies of the following function. Convolve the tent $(1-2r\|t\|)_+$ with $2D$ copies of the uniform probability density on $[-1/(8rD),1/(8rD)]$. The tent is a scaled autocorrelation of an interval, with nonnegative absolutely summable coefficients of total mass one and constant term $1/(2r)$. Smoothing multiplies the coefficient at $u$ by
-$$
-            \left(\frac{\sin(\pi u/B)}{\pi u/B}\right)^{2D}
-$$
-with value one at zero. This is at most $2^{-2D}$ for $|u|>B$, so the total tail is at most $d2^{-2D}<\alpha/100$. The support and its endpoint convention follow directly from the two widths.
+All sums in the proof are finite.
 
-For $k\in\mathbb Z^d$ and a set of positions $U$ define
+### Construction
+
+Write $e(t)=\exp(2\pi i t)$ and put
+$$
+      \phi(t)=\left(\frac{2+e(t)+e(-t)}4\right)^B
+                       =\cos^{2B}(\pi t),\qquad M_0=B+1,\quad Q=4r M_0.
+$$
+The coefficients of $\phi$ are nonnegative and its frequencies are in $[-B,B]$. Write $c$ for its constant term. Since $Q>B$, geometric summation gives
+$$
+           \sum_{j=0}^{Q-1}\phi(t+j/Q)=Qc .
+$$
+In particular $Qc\ge1$ by taking $t=0$. Form
+$$
+         g(t)=\frac{1}{4rc M_0^2}
+                  \sum_{i,j=0}^{M_0-1}\phi\big(t+(i-j)/Q\big).
+$$
+For each $j$ the inner sum over $i$ is at most $Qc$, so $0\le g\le1$. Translation averaging multiplies the coefficient at $k$ by
+$$
+              \frac{1}{4rc M_0^2}\left|\sum_{i=0}^{M_0-1} e(ki/Q)\right|^2 .
+$$
+Thus the coefficients remain nonnegative, with constant term $1/(4r)$.
+
+When $\|t\|\ge1/r$, every argument of $\phi$ in this average has distance at least $1/(2r)$ from zero. Since $|\sin\pi y|\ge2\|y\|$, we get
+$$
+       g(t)\le (B+1)(1-1/r^2)^B\le (B+1)2^{-B/r^2}\le2^{-D}.
+$$
+For the middle inequality use $(1-1/r^2)^{r^2}\le1/2$ by Bernoulli's inequality applied to its reciprocal. For the last one put $z=B/(2r^2)=8r^2D$. Then $B+1\le z^2\le 2^z$ and $z\ge D$. Now take $G(y)=\prod_{i=1}^d g(y_i)$. Its coefficient sum is $G(0)\le1$, proving (2).
+
+### A weighted sum and its maximum
+
+For $k\in\mathbb Z^d$, a set $U$ of positions and a positive integer $t$ define
 $$
  \begin{aligned}
    w_j(k)&=\sin^2(\pi k\cdot x_j),&
    E_U(k)&=\sum_{j\in U}w_j(k),\\
-   Z_U(\lambda)&=\sum_k\nu(k)\exp(-\lambda E_U(k)),&
+   \rho_U(k)&=\prod_{j\in U}(1-w_j(k)/2),&
+   Z_U(t)&=\sum_k\nu(k)\rho_U(k)^t,\\
    M(U)&=\sum_{\sum_{j\in U}\|k\cdot x_j\|\le1/8}\nu(k).
  \end{aligned}
 $$
-Both $Z$ for fixed $\lambda\ge0$ and $M$ can only increase on deleting positions. Also $\alpha\le M(U)\le1$.
+Both $Z$ at fixed $t$ and $M$ can only increase on deleting positions. Also $\alpha\le M(U)\le1$. We will use
+$$
+           \exp(-E_U(k))\le\rho_U(k)\le\exp(-E_U(k)/2)
+$$
+from $-2z\le\log(1-z)\le-z$ for $0\le z\le1/2$.
 
 **Shift inequality.** For any $l\in\mathbb Z^d$,
 $$
-           \sum_k\nu(k)e^{-\lambda E_U(k-l)}\le Z_U(\lambda).        \tag{3}
+                  \sum_k\nu(k)\rho_U(k-l)^t\le Z_U(t).               \tag{3}
 $$
-Indeed $e^{-\lambda\sin^2(\pi t)}=e^{-\lambda/2}\exp((\lambda/2)\cos(2\pi t))$ has an absolutely convergent Fourier expansion with nonnegative coefficients, by expanding the exponential. The product over $U$ is a nonnegative combination of characters $k\mapsto\exp(2\pi i\,k\cdot y)$. Summing a character against $\nu$ gives $G(y)\ge0$. Shifting the argument multiplies each of these terms by a complex number of modulus one, proving (3).
+Indeed $1-\sin^2(\pi y)/2=3/4+(e(y)+e(-y))/8$ has nonnegative coefficients. Therefore $\rho_U(k)^t$ is a finite nonnegative combination of characters $k\mapsto e(k\cdot y)$. Summing one character against $\nu$ gives $G(y)\ge0$. Shifting its argument multiplies this term by a complex number of modulus one, proving (3).
 
 **Lower estimate.** If $|I|\ge D$, then
 $$
-                        Z_I(1/2)>5M(I)/4 .                           \tag{4}
+                        Z_I(1)>6M(I)/5 .                             \tag{4}
 $$
-To see this, include each position of $I$ independently with probability $1/2$. Only the empty choice can contribute to the expectation of $G$ at the subset sum. Consequently
+Include each position of $I$ independently with probability $1/2$. Only the empty choice can contribute more than $2^{-D}$ to the value of $G$ at the subset sum. Consequently
 $$
-   \sum_k\nu(k)\operatorname{Re}\psi_I(k)\le 2^{-D},
+   \sum_k\nu(k)\operatorname{Re}\psi_I(k)\le 2^{1-D},
    \qquad
-   \psi_I(k)=\prod_{j\in I}\frac{1+\exp(2\pi i\, k\cdot x_j)}2 .
+   \psi_I(k)=\prod_{j\in I}\frac{1+e(k\cdot x_j)}2 .
 $$
-Every frequency in $M(I)$ has $\operatorname{Re}\psi_I(k)\ge1/\sqrt2$, since each subset sum of the scalar phases stays within $1/8$ of zero. The sum of the absolute values weighted by $\nu$ is at least $\sqrt2 M(I)-2^{-D}$. Use $2^{-D}\le\alpha/16$ and
+Every frequency in $M(I)$ has $\operatorname{Re}\psi_I(k)\ge1/\sqrt2$, since each subset sum of the scalar phases stays within $1/8$ of zero. The sum of the absolute values weighted by $\nu$ is at least $\sqrt2 M(I)-2^{1-D}$. Use $2^{1-D}\le\alpha/32$ and
 $$
-                    |\psi_I(k)|=\prod_{j\in I}\sqrt{1-w_j(k)}
-                                 \le e^{-E_I(k)/2}
+            |\psi_I(k)|=\prod_{j\in I}\sqrt{1-w_j(k)}
+                           \le \rho_I(k)
 $$
 to obtain (4).
 
@@ -135,41 +168,40 @@ Taking logarithms proves the estimate, including $d=1$ by adjusting the constant
 
 ## 4. When no frequency satisfies (5)
 
-At such a step put $M=M(I)$. For $U=I$ and $U=I^\circ$, define $\lambda_U$ by
+At such a step put $M=M(I)$. For $U=I$ and $U=I^\circ$, take the largest positive integer $t_U$ satisfying
 $$
-                          Z_U(\lambda_U)=5M/4 .                      \tag{6}
+                          Z_U(t_U)\ge6M/5 .                         \tag{6}
 $$
-Both definitions use the same $M$. In either case the total mass in $\mathcal B$ of frequencies with $E_U\le E_*$ is at most $M$, by failure of (5). Hence, with $C_r=\log(2r)+8$,
+Both definitions use the same $M$. In either case the total $\nu$-mass of frequencies with $E_U\le E_*$ is at most $M$ by failure of (5). Thus
 $$
-        Z_U(C_r d)\le M+\alpha/100+e^{-C_r d E_*}<5M/4.
+         Z_U(D)\le M+\exp(-D E_*/2)\le M+2^{-D}<6M/5.
 $$
-By (4) and monotonicity the roots exist in $(1/2,C_r d)$. Continuity follows by absolute convergence, and there is strict decrease since some positive mass has positive energy. We have
+Estimate (4) and monotonicity now give
 $$
-               \lambda=\lambda_I\le\lambda'=\lambda_{I^\circ}.
+                1\le t=t_I\le t'=t_{I^\circ}<D .
 $$
-At either root, the weight $\nu(k)e^{-\lambda_U E_U(k)}$ on $k\in\mathcal B$ with $E_U(k)>E_*$ totals **at least $M/5$**, by (2).
+At either chosen exponent the weight $\nu(k)\rho_U(k)^{t_U}$ on frequencies with $E_U(k)>E_*$ totals **at least $M/5$**.
 
-If $\lambda'>2\lambda$, perform just a trim. Otherwise delete one position as specified in Sections 5 and 6.
+If $t'\ge4t$, perform just a trim. Otherwise delete one position as specified in Sections 5 and 6.
 
 ### The number of steps consisting only of a trim
 
-Consider consecutive occurrences of Section 4, ignoring intervening operations of Section 3. Denote their inputs by $I,J$, and their first roots by $\lambda,\lambda_J$. At the first occurrence take $U=I^\circ$ if we just trim, or $U=I$ if we delete one position. Write $\mu=\lambda_U$. Then $J\subseteq U$ and
+Compare successive steps consisting only of a trim, ignoring all other steps in between. Write $I,J$ for their inputs, $t,q$ for their first exponents, and $M=M(I)$. Since $J\subseteq I^\circ$, we claim
 $$
-                       M(J)\lambda_J\ge M(I)\mu .                    \tag{7}
+                         M(J)q\ge 2Mt .                             \tag{7}
 $$
-This is immediate for $\lambda_J\ge\mu$. Otherwise use the probability weights proportional to $\nu(k)e^{-\mu E_U(k)}$ at the root for $U$. Their expected energy is at least $E_*/8$ by the $M/5$ bound. Jensen's inequality gives
+If $q\ge2t$, this is immediate. Otherwise $q+1\le2t$, so $t'-(q+1)\ge2t$. Each frequency with $E_{I^\circ}>E_*$ satisfies $\rho_{I^\circ}<1/16$. Using the $M/5$ mass bound at $t'$ and maximality at $J$ gives
 $$
-   \frac{5M(J)}4=Z_J(\lambda_J)\ge Z_U(\lambda_J)
-       \ge \frac{5M(I)}4\exp\big((\mu-\lambda_J)E_*/8\big)
-       \ge \frac{5M(I)}4\,\frac{\mu}{\lambda_J}.
+          6M(J)/5>Z_J(q+1)\ge Z_{I^\circ}(q+1)
+                       \ge 16^{2t} M/5.
 $$
-The last step uses $\lambda_J\ge1/2$ and $E_*\ge16$.
+Since $16^{2t}\ge12t$ and $q\ge1$, this proves (7).
 
-The quantity on the left of (7) therefore never decreases between these steps and more than doubles across a trim-only step. It lies between $\alpha/2$ and $C_r d$. There are $O_r(d)$ such trims, including a possible final one.
+The quantity $M(I)t$ doubles between successive such steps and lies between $\alpha$ and $D$. There are therefore $O_r(d)$ trims of this kind.
 
 ## 5. Locating a single deletion
 
-Here (5) fails and $\lambda'\le2\lambda$. Put $C=I^\circ$. We will choose a position to delete from $I$. The essential point is that one probability distribution works for many possible sets of positions at once.
+Here (5) fails and $t'<4t$. Put $C=I^\circ$. We will choose a position to delete from $I$. The essential point is that one probability distribution works for many possible sets of positions at once.
 
 For $A\subseteq\{0,\ldots,v-1\}$ write
 $$
@@ -184,7 +216,7 @@ Section 6 will supply such sets. Take a random $k$ from
 $$
                 k\in\mathcal B,\qquad E_I(k)>E_*
 $$
-with weights $\nu(k)e^{-\lambda E_I(k)}$. Then choose $j\in I$ with conditional probabilities $w_j(k)/E_I(k)$.
+with weights $\nu(k)\rho_I(k)^t$. Then choose $j\in I$ with conditional probabilities $w_j(k)/E_I(k)$.
 
 **Claim.** For every adequate $A$,
 $$
@@ -221,17 +253,15 @@ $$
                               \le y/16.                             \tag{11}
 $$
 
-Take one representative $k_0$ per nonempty record class. The shift inequality (3) at $\lambda'$ and (11) bound the $\nu$-mass of that class by
+Take one representative $k_0$ per nonempty record class. By (11) we have $\rho_C(k-k_0)^{4t}\ge e^{-ty/4}$. The shift inequality (3) at $4t$ bounds the $\nu$-mass of that class by
 $$
-                e^{\lambda' y/16} Z_C(\lambda')
-                      \le (5M/4) e^{\lambda y/8}.
+                  e^{ty/4} Z_C(4t)<(6M/5)e^{ty/4},
 $$
-After restoring the weights $e^{-\lambda E_I(k)}$ and summing (10), the total in the shell subject to (9) is at most
+where $t'<4t$ was used. Restore the weights $\rho_I(k)^t\le e^{-ty/2}$ and sum (10). The total in the shell subject to (9) is at most
 $$
-                (5M/4)L e^{y/8-7\lambda y/8}
-                       \le (5M/4)L e^{-5y/16}.
+                (6M/5)L e^{y/8-ty/4}\le(6M/5)L e^{-y/8}.
 $$
-Summing over all shells gives less than $M/10$. Indeed $e^{-5E_*/16}=(100L)^{-10}$ and $2^q\ge q+1$. The original weight was at least $M/5$. Thus with probability at least $1/2$ the conditional chance of choosing a position in $N_H(A)$ exceeds $\gamma$. This proves (8).
+Summing over all shells gives less than $M/10$. Indeed $e^{-E_*/8}=(100L)^{-4}$ and $2^q\ge q+1$. The original weight was at least $M/5$. Thus with probability at least $1/2$ the conditional chance of choosing a position in $N_H(A)$ exceeds $\gamma$. This proves (8).
 
 ## 6. A single set for all the nested inputs
 
@@ -269,7 +299,7 @@ We summarize the rule so the priority of the cases is unambiguous.
 | Condition | Operation |
 |---|---|
 | Some $k$ satisfies (5) | Use Case A or B of Section 3 for that $k$ |
-| Otherwise, $\lambda'>2\lambda$ | Trim once |
+| Otherwise, $t'\ge4t$ | Trim once |
 | Otherwise | Delete the single position specified in Section 6 |
 
 Each step strictly reduces the size of $I$ whenever $|I|\ge D$. For the last count write $u=\log(2v)$. There are $O_{b,r}(du^3)$ individual deletions capable of splitting runs, by (12) and the $O_r(d)$ Case A operations each deleting at most $b^2 E_*$ individual positions. Count a new run only at the start or upon a split into two. An interval shortened at one end remains the same run. Thus the total number of runs ever created, and in particular the number present at any one time, is $O_{b,r}(du^3)$.
