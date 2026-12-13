@@ -1,0 +1,9 @@
+exact child counts 36708
+exact initial strip survivor sets 1670 candidate lifts 246648
+(6, 4) last [4, 2] earlier [2, 4] counts [5, 9, 13, 17, 21]
+(6, 8) last [8, 4] earlier [4] counts [5, 7, 9, 11, 13]
+(6, 16) last [16, 8] earlier [] counts [5, 5, 5, 5, 5]
+(18, 8) last [8, 4] earlier [4, 8, 16] counts [5, 11, 17, 23, 29]
+(24, 16) last [16, 8, 4, 2] earlier [2, 4, 8, 16] counts [9, 17, 25, 33, 41]
+(10, 4) last [] earlier [] counts [1, 1, 1, 1, 1]
+sharp first-visit examples 791 late strict runs 181

@@ -6,8 +6,16 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("middle_sampling", "window_law", "rectangular_windows",
-         "window_shadows", "recurrent_windows")
+NAMES = (
+    "middle_sampling",
+    "window_law",
+    "rectangular_windows",
+    "window_shadows",
+    "recurrent_windows",
+    "optimal_sampling",
+    "row_information",
+    "finite_rectangles",
+)
 
 
 def main():

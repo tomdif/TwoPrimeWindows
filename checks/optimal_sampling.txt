@@ -1,0 +1,13 @@
+block lemma, small starting residues 561 candidate lifts 637197
+ternary boundary, A=9 d=2 a=1 [1, 10]
+s 3 (block, distinct through lists, bit length of Q) [(4, 31, 30), (16, 247, 265), (64, 2569, 3476)]
+s 4 (block, distinct through lists, bit length of Q) [(4, 31, 34), (16, 241, 319), (64, 2563, 4328)]
+s 5 (block, distinct through lists, bit length of Q) [(4, 39, 40), (16, 289, 377), (64, 2753, 5056)]
+s 6 (block, distinct through lists, bit length of Q) [(4, 39, 43), (16, 289, 412), (64, 2753, 5599)]
+s 7 (block, distinct through lists, bit length of Q) [(4, 39, 45), (16, 289, 442), (64, 2753, 6059)]
+s 8 (block, distinct through lists, bit length of Q) [(4, 39, 47), (16, 283, 467), (64, 2747, 6458)]
+s 9 (block, distinct through lists, bit length of Q) [(4, 47, 52), (16, 331, 506), (64, 2937, 6874)]
+s 10 (block, distinct through lists, bit length of Q) [(4, 47, 54), (16, 331, 527), (64, 2937, 7189)]
+s 17 (block, distinct through lists, bit length of Q) [(4, 55, 65), (16, 373, 646), (64, 3121, 8841)]
+s 31 (block, distinct through lists, bit length of Q) [(4, 55, 74), (16, 373, 763), (64, 3121, 10642)]
+finite box packing trials 2880
