@@ -16,6 +16,8 @@ NAMES = (
     "row_information",
     "finite_rectangles",
     "general_windows",
+    "gap_structure",
+    "cubic_windows",
 )
 
 

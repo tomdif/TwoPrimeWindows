@@ -18,6 +18,10 @@ Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for de
 | 32–35 | When can the readings become dense? Theorems N–P classify nondecreasing budgets and give a moving-target obstruction for bounded budgets. | Written proofs. The remaining gap for a single resolution is stated on page 35. |
 | 36–38 | How does this fit the literature? | Verification guide, open questions and references. |
 
+## Results added after the main paper
+
+[The gap law](GAP_LAW.md) proves the sharp relation between the approximation exponent and the largest relative gap, and computes both joint dimensions. [Structure](scripts/check_gap_structure.py) certifies the finite inputs for all 19 sharp squares. [Cubic example](scripts/check_cubic_windows.py) checks a repeating path using actual residues independently of the graph traversal. [StripGaps](TwoPrimeWindows/StripGaps.lean) formally proves the two finite implications and the rational-slope criterion for fixed rigid middle-third strips. The general graph and dimension theorems have written proofs.
+
 ## Scope of the statements
 
 - A profile is specified by compatible integer remainders. In Lean, `Profile.value` can be any representative. The predicates use congruences.

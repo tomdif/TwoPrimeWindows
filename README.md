@@ -53,6 +53,12 @@ An eventually unsuccessful rectangle of widths $a,b\ge1$ stays in one half, sinc
 
 For general $r$, [the calculator](scripts/window_size.py) finds the least side using integer intervals and strongly connected components. Run `python3 -B scripts/window_size.py 7 3` to reproduce $W(7,3)=8$. The [expanded table](checks/general_windows.txt) checks 19 pairs of parameters plus all odd factors through 31 for two halves. Time and memory can grow quickly with the inputs.
 
+## How long can a failure last?
+
+For 12 of the 19 sharp squares the largest limiting ratio of successive hit rows equals the exponent of integer approximation after a fixed multiplier. In the others, one run can pass through several different periodic patterns. At $p=11$ with four cells, an approximation exponent of **2** can give a return ratio of **8**. An explicit base-22 expansion has successive hits at rows 511 and 4089.
+
+The [gap law](GAP_LAW.md) determines every possible pair of exponents from the graph and gives the Hausdorff and packing dimensions of each level set. The [graph calculations](checks/gap_structure.txt), [independent residue example](scripts/check_cubic_windows.py) and [Lean proof for rigid strips](TwoPrimeWindows/StripGaps.lean) explain what has been checked.
+
 ## Checking the mathematics
 
 Use the Lean version in [lean-toolchain](lean-toolchain) and the pinned Mathlib revision in [lake-manifest.json](lake-manifest.json). From the repository root run

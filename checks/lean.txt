@@ -19,3 +19,6 @@
  Classical.choice,
  Quot.sound]
 'LocalTransfer.Dyadic.Profile.Radix.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Gaps.interval_to_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Gaps.integer_to_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Gaps.excess_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

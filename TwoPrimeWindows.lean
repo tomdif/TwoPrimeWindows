@@ -3,6 +3,7 @@ public import TwoPrimeWindows.SevenThirds
 public import TwoPrimeWindows.RowCoding
 public import TwoPrimeWindows.RadixBlock
 public import TwoPrimeWindows.FourReadings
+public import TwoPrimeWindows.StripGaps
 
 /-!
 # Two-prime windows
@@ -33,3 +34,7 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Rows.Layout.coding
 #print axioms Rows.Layout.independent_symbols
 #print axioms Radix.propagate
+
+#print axioms Gaps.interval_to_integer
+#print axioms Gaps.integer_to_interval
+#print axioms Gaps.excess_iff

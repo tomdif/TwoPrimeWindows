@@ -1,0 +1,5 @@
+entry, three loops, both connections, exit and six reset digits verified
+s 7 hits [7, 57] changes [5, 15, 16, 29, 57]
+s 63 hits [63, 505] changes [61, 127, 128, 253, 505]
+s 511 hits [511, 4089] changes [509, 1023, 1024, 2045, 4089]
+next start 4095
