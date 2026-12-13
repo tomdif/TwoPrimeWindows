@@ -66,9 +66,10 @@ def correctionBound (b r d : ℕ) := (32^4+1)*returnLength b r d
 
 variable {b d r : ℕ} {x : ℕ → Fin d → ℝ}
 
-theorem correction_positions (hd : 1 ≤ d) (hr : 1 ≤ r) (o : Orbit x b) (v : ℕ) :
+theorem certified_positions (hd : 1 ≤ d) (hr : 1 ≤ r) (o : Orbit x b)  :
+    ∃ M : Finset (Frequency d), ∀ v : ℕ,
     ∃ P ⊆ range v, P.card ≤ correctionBound b r d ∧
-      ∃ J ⊆ P, Controls x b r (returnDepth r d) J (range v \ P) := by
+      ∃ J ⊆ P, Certificate x M b r (returnDepth r d) J (range v \ P) := by
   let D := returnDepth r d
   let B := Trig.width r D
   let K := Trig.tensor d B r hr
@@ -82,10 +83,18 @@ theorem correction_positions (hd : 1 ≤ d) (hr : 1 ≤ r) (o : Orbit x b) (v : 
   have hl : K.Localized p.D r := Trig.tensor_localized hd hr he
   have hs : K.Supported p.B := Trig.tensor_supported d B hr
   have h : p.Valid d b := fit.wide_valid
+  refine ⟨K.modes,fun v => ?_⟩
   obtain ⟨W,hc⟩ := fit.capacity.cover h o hs v
-  obtain ⟨P,hsP,ht,hj⟩ := Budget.select h hc o hs hl fit.correction_room
+  obtain ⟨P,hsP,ht,hj⟩ := Budget.certify h hc o hs hl fit.correction_room
   exact ⟨P,hsP,ht.trans (fit.correction_bound.trans
     (Nat.mul_le_mul_left _ (Scale.length_le _ _ hd))),hj⟩
+
+theorem correction_positions (hd : 1 ≤ d) (hr : 1 ≤ r) (o : Orbit x b) (v : ℕ) :
+    ∃ P ⊆ range v, P.card ≤ correctionBound b r d ∧
+      ∃ J ⊆ P, Controls x b r (returnDepth r d) J (range v \ P) := by
+  obtain ⟨M,hm⟩ := certified_positions hd hr o
+  obtain ⟨P,hp,ht,J,hj,h⟩ := hm v
+  exact ⟨P,hp,ht,J,hj,h.controls⟩
 
 variable {N D : ℕ}
     {A V U P J B C : Finset ℕ}

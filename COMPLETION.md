@@ -180,6 +180,26 @@ With just position 2 (value 9), every target can be approximated from zero, and 
 
 [Exact search](scripts/check_completion.py) · [Output including the failing pairs](checks/completion.txt)
 
+## 6. The whole infinite orbit
+
+In (1), let the word length grow without bound. There is a **single finite set** $P\subseteq\mathbb N$, with the same cardinality bound, such that for *all* finite $C,A\subseteq\mathbb N$ with $A\cap P=\varnothing$ one can find $B\subseteq P$ satisfying
+$$
+                      |S(A)+S(B)-S(C)|_{\mathbb T}<1/r .
+$$
+The stronger count holds with one choice of $J\subseteq P$ as well. In other words, (1) holds with this same $P$ in every sufficiently long prefix. The first prefix in which $P$ is available may depend on the initial point. A short word can be padded with zeros through that prefix.
+
+**Proof.** Only finitely many frequencies enter the explicit kernel, independently of the length. For any one such $k$, either $t_j(k)=0$ for every sufficiently late $j$, or $2bt_j(k)\ge1$ infinitely often. Indeed, if every sufficiently late phase has $2bt_j(k)<1$, the distances double or more at every step thereafter. They are bounded by $1/2$, so they vanish on this tail.
+
+Let $K_0$ be the bound for $|P|$. Take $n$ so large that the first type of frequency vanishes from $n$ on, while for each of the second type
+$$
+                         T_{[0,n)}(k)>K_0+1 .
+$$
+Construct $P,J$ at length $n$. For $U=[0,n)\setminus P$, every mode with $T_U(k)\le 1/8$ must be of the first type, since deletion of $|P|$ terms can cost at most $|P|/2$.
+
+In (6) it suffices to test the frequencies of the kernel with $T_U(k)\le1/8$. Indeed that condition is only used for $T_I(k)\le1/8$, and $U\subseteq I$. For each frequency tested, enlarging $U$ to $[0,m)\setminus P$ for any $m\ge n$ leaves $T_U(k)$ unchanged. Hence every new shift from the longer word is admitted by exactly the same argument. Taking $m$ large enough to include any given $C,A$ proves the claim.
+
+This reasoning also allows arbitrary integer coefficients at positions $j\ge n$ in a finite shift, since those positions contribute zero modulo one to every tested frequency.
+
 ## Verification guide
 
 | Step | Lean source |
@@ -191,5 +211,6 @@ With just position 2 (value 9), every target can be approximated from zero, and 
 | Cost, quantifier order and sharp obstruction | [ReturnCompletion](TwoPrimeWindows/ReturnCompletion.lean), `many_completions`, `universal_completion`, `approximate_sublist`, `full_projection` and `Avoids.all_ones` |
 | The two one-dimensional upper bounds | [CircleCompletion](TwoPrimeWindows/CircleCompletion.lean), `Circle.length_bound` and `Circle.multiplier_bound` |
 | The alternating witness and the exact law (8) | [CircleSharp](TwoPrimeWindows/CircleSharp.lean), `Circle.obstruction` and `Circle.sharp` |
+| A single finite set for all finite words on the infinite orbit | [ReturnInfinite](TwoPrimeWindows/ReturnInfinite.lean), `lasting_controls`, `infinite_completions` and `infinite_completion` |
 
-The finite theorem (1), the stronger count in (7) and the exact scalar law (8) are machine checked. The probability corollary has a written proof.
+The finite theorem (1), the stronger count in (7) the exact scalar law (8) and the infinite completion theorem are machine checked. The probability corollary has a written proof.

@@ -24,12 +24,24 @@ def Controls (x : ℕ → Fin d → ℝ) (b r D : ℕ) (J U : Finset ℕ) : Prop
   ∀ z : Fin d → ℝ, (∀ k, circleDist (dot k z) ≤ b*variation x U k) →
     ∀ C ⊆ J, 2^J.card < 2^D * (matchesAt x r J (z-pointSum x C)).card
 
+/-- A finite list of frequencies suffices. Only the ones of small
+variation on the exterior impose any conditions on the shift. -/
+def Certificate (x : ℕ → Fin d → ℝ) (M : Finset (Frequency d)) (b r D : ℕ)
+    (J U : Finset ℕ) : Prop :=
+  ∀ z : Fin d → ℝ, (∀ k ∈ M, variation x U k ≤ 1/8 →
+      circleDist (dot k z) ≤ b*variation x U k) →
+    ∀ C ⊆ J, 2^J.card < 2^D * (matchesAt x r J (z-pointSum x C)).card
+
+lemma Certificate.controls {M : Finset (Frequency d)}
+    (h : Certificate x M b r D J U) : Controls x b r D J U :=
+  fun _ hz => h _ (fun k _ _ => hz k)
+
 theorem Kernel.control (hs : K.Supported B) (hl : K.Localized D r)
     (hd : 1 ≤ D) (hb : 1 ≤ b) (hj : J ⊆ I)
     (hscore : (K.spectrum x).score I 1 < 6*K.reserve x I/5)
     (small : ∀ k ∈ K.modes, (K.spectrum x).energy J k < 2*(D:ℝ) →
       (b:ℝ)*variation x (I \ J) k ≤ 1/1000) :
-    Controls x b r D J (I \ J) := by
+    Certificate x K.modes b r D J (I \ J) := by
   have hm := K.models hs x
   have he (k : Frequency d) (hk : k ∈ K.modes)
       (hh : (K.spectrum x).energy J k < 2*(D:ℝ)) :
@@ -48,7 +60,8 @@ theorem Kernel.control (hs : K.Supported B) (hl : K.Localized D r)
     linarith only [hu,hm.variation_energy I k,hv,show (1:ℝ) ≤ D by exact_mod_cast hd]
   rw [show z - pointSum x C + pointSum x A = z + (pointSum x A - pointSum x C) by abel,
     dot_add_right]
-  exact (circleDist_add ..).trans (add_le_add ((hz k).trans (small k hk hh))
+  exact (circleDist_add ..).trans (add_le_add
+    ((hz k hk ((variation_mono sdiff_subset x k).trans hv)).trans (small k hk hh))
     ((phase_difference (ha.trans hj) (hc.trans hj)).trans hv))
 
 /-- One more layer than the number of large carries allowed at
@@ -60,7 +73,7 @@ theorem Adequate.control (ha : Adequate (Approx x δ) H (layerCount b D) A (trim
     (hd : 1 ≤ D) (p : Precision d B H v δ) (hb : b ≤ v) (hsize : A.card ≤ v)
     (ht : 20*b*(ends (I \ retain H I A)).card ≤ v)
     (hscore : (K.spectrum x).score I 1 < 6*K.reserve x I/5) :
-    Controls x b r D (retain H I A) (I \ retain H I A) := by
+    Certificate x K.modes b r D (retain H I A) (I \ retain H I A) := by
   have hb' : 1 ≤ b := le_trans (by decide : 1 ≤ 2) ((o.lo 0).trans (o.hi 0))
   refine Kernel.control hs hl hd hb' (retain_sub ..) hscore ?_
   intro k hk he
@@ -79,11 +92,11 @@ def correctionCost (p : Budget) (d b : ℕ) :=
 
 /-- The deleted positions can be copied from the target. The new
 layers cover all the shifts that the remaining positions can induce. -/
-theorem select (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
+theorem certify (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
     (hs : K.Supported p.B) (hl : K.Localized p.D r)
     (hz : 20*b*(1+p.correctionCost d b) ≤ p.v) :
     ∃ P ⊆ range N, P.card ≤ p.correctionCost d b ∧
-      ∃ J ⊆ P, Controls x b r p.D J (range N \ P) := by
+      ∃ J ⊆ P, Certificate x K.modes b r p.D J (range N \ P) := by
   obtain ⟨I,hi,ht,hscore⟩ := stable h c o hs hl
   let C := trim p.H I
   have hn : Nested {C} := by
@@ -122,6 +135,14 @@ theorem select (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
     omega
   exact (hA C (mem_singleton_self _)).control o hs hl h.degree h.precision hbv hv
     ((Nat.mul_le_mul_left _ he).trans hz) hscore
+
+theorem select (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
+    (hs : K.Supported p.B) (hl : K.Localized p.D r)
+    (hz : 20*b*(1+p.correctionCost d b) ≤ p.v) :
+    ∃ P ⊆ range N, P.card ≤ p.correctionCost d b ∧
+      ∃ J ⊆ P, Controls x b r p.D J (range N \ P) := by
+  obtain ⟨P,hp,ht,J,hj,hh⟩ := certify h c o hs hl hz
+  exact ⟨P,hp,ht,J,hj,hh.controls⟩
 
 end Budget
 
