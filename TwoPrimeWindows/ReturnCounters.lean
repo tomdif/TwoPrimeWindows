@@ -18,33 +18,54 @@ noncomputable section
 variable {d H D r l t q u w n b B v L : ℕ} {I J V : Finset ℕ}
     {E δ a : ℝ} {x : ℕ → Fin d → ℝ} {K : Kernel d}
 
-structure TrimCount (K : Kernel d) (x : ℕ → Fin d → ℝ)
+/-- The score and its reference mass can come from different
+observations. The latter can only increase under restriction. -/
+structure Criterion (d : ℕ) where
+  samples : ℕ → Fin d → ℝ
+  spectrum : Spectrum (Frequency d)
+  reserve : Finset ℕ → ℝ
+  upper : ∀ I, reserve I ≤ 1
+  mono : ∀ {I J}, J ⊆ I → reserve I ≤ reserve J
+  /-- Extra positions per run that a sparse operation may discard. -/
+  loss : ℕ
+
+def Kernel.criterion (K : Kernel d) (x : ℕ → Fin d → ℝ) : Criterion d where
+  samples := x
+  spectrum := K.spectrum x
+  reserve := K.reserve x
+  upper := K.reserve_le x
+  mono := fun h => K.reserve_mono h x
+  loss := 0
+
+variable {F : Criterion d}
+
+structure TrimCount (F : Criterion d)
     (D : ℕ) (E : ℝ) (I : Finset ℕ) (l : ℕ) : Prop where
   limit : l ≤ 2*D+1
-  future : ∀ J ⊆ I, ∀ q, (K.spectrum x).Level J (K.reserve x J) E q →
-    (2:ℝ)^l * (1/2:ℝ)^D ≤ K.reserve x J * q
+  future : ∀ J ⊆ I, ∀ q, F.spectrum.Level J (F.reserve J) E q →
+    (2:ℝ)^l * (1/2:ℝ)^D ≤ F.reserve J * q
 
-lemma TrimCount.start (hl : K.Localized D r) : TrimCount K x D E I 0 := by
+lemma TrimCount.start (hl : ∀ J, 64*(1/2:ℝ)^D ≤ F.reserve J) : TrimCount F D E I 0 := by
   refine ⟨by omega,?_⟩
   intro J _ q hq
-  have h := K.reserve_min hl x J
+  have h := hl J
   have hm : 0 ≤ (1/2:ℝ)^D := by positivity
   rw [pow_zero,one_mul]
-  exact (show (1/2:ℝ)^D ≤ K.reserve x J by linarith only [h,hm]).trans
+  exact (show (1/2:ℝ)^D ≤ F.reserve J by linarith only [h,hm]).trans
     (le_mul_of_one_le_right (by linarith only [h,hm]) (by exact_mod_cast hq.pos))
 
-lemma TrimCount.mono (h : TrimCount K x D E I l) (hs : J ⊆ I) : TrimCount K x D E J l :=
+lemma TrimCount.mono (h : TrimCount F D E I l) (hs : J ⊆ I) : TrimCount F D E J l :=
   ⟨h.limit,fun A ha => h.future A (ha.trans hs)⟩
 
-lemma TrimCount.advance (h : TrimCount K x D E I l)
-    (hr : (K.spectrum x).Regular I (trim H I) D (K.reserve x I) E)
-    (ht : (K.spectrum x).Level I (K.reserve x I) E t) (htD : t < D)
-    (hq : (K.spectrum x).Level (trim H I) (K.reserve x I) E q) (hh : 4*t ≤ q) :
-    TrimCount K x D E (trim H I) (l+1) := by
+lemma TrimCount.advance (h : TrimCount F D E I l)
+    (hr : F.spectrum.Regular I (trim H I) D (F.reserve I) E)
+    (ht : F.spectrum.Level I (F.reserve I) E t) (htD : t < D)
+    (hq : F.spectrum.Level (trim H I) (F.reserve I) E q) (hh : 4*t ≤ q) :
+    TrimCount F D E (trim H I) (l+1) := by
   have hu := h.future I subset_rfl t ht
   constructor
   · have hD : (2:ℝ)^l * (1/2:ℝ)^D ≤ (D:ℝ) := hu.trans
-      ((mul_le_of_le_one_left (Nat.cast_nonneg _) (K.reserve_le x I)).trans
+      ((mul_le_of_le_one_left (Nat.cast_nonneg _) (F.upper I)).trans
         (by exact_mod_cast htD.le))
     rw [div_pow,one_pow,mul_one_div,div_le_iff₀ (by positivity)] at hD
     have h₂ : D ≤ 2^D := (Nat.lt_two_pow_self).le
@@ -58,7 +79,7 @@ lemma TrimCount.advance (h : TrimCount K x D E I l)
   rw [pow_succ',mul_assoc]
   exact (mul_le_mul_of_nonneg_left hu (by norm_num : (0:ℝ) ≤ 2)).trans
     (Spectrum.trim_doubles hr hq hh he ha
-      (K.reserve_mono (ha.trans (trim_sub ..)) x))
+      (F.mono (ha.trans (trim_sub ..))))
 
 def SingleCount (x : ℕ → Fin d → ℝ) (δ : ℝ) (V : Finset ℕ)
     (H u L : ℕ) (I : Finset ℕ) (n : ℕ) : Prop :=

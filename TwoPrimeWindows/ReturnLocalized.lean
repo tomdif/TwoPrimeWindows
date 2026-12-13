@@ -119,40 +119,40 @@ lemma alphabet_bound (hw : W.card + d*(2*B+1) ≤ v) :
 
 /-- A record of d coordinate values is permitted once the energy
 pays for d letters. This branch uses no positions in the orbit. -/
-theorem Captured.code (c : Captured S x b Y V W)
+theorem Captured.labels (c : Captured S x b Y V W)
     (o : Orbit x b) (h : Models S x B) (hw : W.card + d*(2*B+1) ≤ v)
     (hi : I ⊆ V) (hy : 8*a*d+(V \ I).card ≤ (Y:ℝ))
-    (p : Precision d B H v δ) (r : RecordBounds v b L E a) (he : 4 ≤ E)
+    (p : Precision d B H v δ) (hl : 0 < L) (hn : 0 ≤ a)
+    (hlen : 8*a*(b:ℝ)^2 ≤ L) (he : 4 ≤ E)
     (ha : Adequate (Approx x δ) H L A (trim H I ∩ W)) :
-    Nonempty (S.Code I (trim H I) (band H A) E (records L (alphabet W d b B))) := by
+    ∃ F : Frequency d → ℕ × Finset ((ℕ × ℤ) ⊕ (ℕ × ℤ)),
+      (∀ k ∈ S.misses I (band H A) E, F k ∈ records L (alphabet W d b B)) ∧
+      (∀ k ∈ S.misses I (band H A) E, 8*a*(F k).2.card ≤ S.energy I k) ∧
+      (∀ k ∈ S.misses I (band H A) E, ∀ l ∈ S.misses I (band H A) E, F k=F l →
+        S.energy I l ≤ S.energy I k → 16*S.energy (trim H I) (k-l) ≤ S.energy I k) := by
   obtain ⟨f,hf,hd,hcover⟩ := ha
   have hsub (j : ℕ) (hj : j < L) : f j ⊆ trim H I ∩ W := (hf j hj).trans inter_subset_right
   have hft (j : ℕ) (hj : j < L) : f j ⊆ A ∩ trim H I :=
     (hf j hj).trans (inter_subset_inter subset_rfl inter_subset_left)
-  choose i hil hmin using low_layer S r.positive hft hd
+  choose i hil hmin using low_layer S hl hft hd
   have hcap (k : Frequency d) (hk : ¬ 8*a*d ≤ S.energy I k) : S.energy V k ≤ Y :=
     (S.energy_erase k hi).trans ((add_le_add_left (le_of_not_ge hk) _).trans hy)
   let U := fun k => edges H (f (i k))
   let F : Frequency d → ℕ × Finset ((ℕ × ℤ) ⊕ (ℕ × ℤ)) := fun k =>
     if 8*a*d ≤ S.energy I k then (0, (∅ : Finset (ℕ × ℤ)).disjSum (coords k))
     else (i k, (o.entries (U k) k).disjSum ∅)
-  have hcost : ((alphabet W d b B).card:ℝ)*exp (-a) ≤ 1/2 := by
-    apply le_trans _ r.letters
-    apply mul_le_mul_of_nonneg_right _ (exp_nonneg _)
-    exact_mod_cast alphabet_bound hw
-  refine Spectrum.code_of_records r.nonneg hcost r.total F ?_ ?_ ?_
+  refine ⟨F,?_,?_,?_⟩
   · intro k hk
     have hk' := (S.mem_high.mp (S.mem_misses.mp hk).1).1
     unfold F
     split
-    · exact mem_product.mpr ⟨mem_range.mpr r.positive,mem_powerset.mpr
+    · exact mem_product.mpr ⟨mem_range.mpr hl,mem_powerset.mpr
         (disjSum_mono (empty_subset _) (coords_sub h hk'))⟩
-    next hn =>
+    next hn' =>
       have hu : U k ⊆ I := edges_sub ((hsub _ (hil k)).trans inter_subset_left)
       exact mem_product.mpr ⟨mem_range.mpr (hil k),mem_powerset.mpr
-        (disjSum_mono (c.entries o hk' (hcap k hn) (hu.trans hi)) (empty_subset _))⟩
+        (disjSum_mono (c.entries o hk' (hcap k hn') (hu.trans hi)) (empty_subset _))⟩
   · intro k _
-    have hn := r.nonneg
     unfold F
     split
     next hh =>
@@ -164,7 +164,7 @@ theorem Captured.code (c : Captured S x b Y V W)
       _ ≤ 8*a*((b:ℝ)^2 * S.energy (U k) k) :=
         mul_le_mul_of_nonneg_left (o.entries_energy h (U k) k) (by positivity)
       _ = 8*a*(b:ℝ)^2 * S.energy (U k) k := by ring
-      _ ≤ L*S.energy (U k) k := mul_le_mul_of_nonneg_right r.length (S.energy_nonneg ..)
+      _ ≤ L*S.energy (U k) k := mul_le_mul_of_nonneg_right hlen (S.energy_nonneg ..)
       _ ≤ _ := hmin k
   · intro k hk l hl heq hy'
     by_cases ek : 8*a*d ≤ S.energy I k
@@ -188,6 +188,19 @@ theorem Captured.code (c : Captured S x b Y V W)
     exact c.compare p h (Nat.le_of_add_right_le hw) hi (trim_sub ..) (hsub _ (hil k))
       he hk hl (hcap _ ek) (hcap _ el) (fun _ hj => o.common_edges hc hj)
       (fun j hj hn => hcover j hj hn _ (hil k)) hy'
+
+theorem Captured.code (c : Captured S x b Y V W)
+    (o : Orbit x b) (h : Models S x B) (hw : W.card + d*(2*B+1) ≤ v)
+    (hi : I ⊆ V) (hy : 8*a*d+(V \ I).card ≤ (Y:ℝ))
+    (p : Precision d B H v δ) (r : RecordBounds v b L E a) (he : 4 ≤ E)
+    (ha : Adequate (Approx x δ) H L A (trim H I ∩ W)) :
+    Nonempty (S.Code I (trim H I) (band H A) E (records L (alphabet W d b B))) := by
+  obtain ⟨F,hf,hp,hn⟩ := c.labels o h hw hi hy p r.positive r.nonneg r.length he ha
+  have hcost : ((alphabet W d b B).card:ℝ)*exp (-a) ≤ 1/2 := by
+    apply le_trans _ r.letters
+    apply mul_le_mul_of_nonneg_right _ (exp_nonneg _)
+    exact_mod_cast alphabet_bound hw
+  exact Spectrum.code_of_records r.nonneg hcost r.total F hf hp hn
 
 /-- One distribution on I works for every subset of W that covers
 the indicated intersection with the trimmed input. -/

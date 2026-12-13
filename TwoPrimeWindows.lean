@@ -21,6 +21,7 @@ public import TwoPrimeWindows.CircleSharp
 public import TwoPrimeWindows.ReturnInfinite
 public import TwoPrimeWindows.ReturnPrefixes
 public import TwoPrimeWindows.CirclePrefixes
+public import TwoPrimeWindows.FactorPrefixes
 
 /-!
 # Two-prime windows
@@ -247,3 +248,13 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.Circle.prefix_upper
 #print axioms TwoPrimeWindows.Returns.Circle.prefix_sharp
 #print axioms TwoPrimeWindows.Returns.Circle.infinite_sharp
+
+#print axioms TwoPrimeWindows.Returns.Budget.Work.prefixes
+#print axioms TwoPrimeWindows.Returns.Budget.Coverage.work
+#print axioms TwoPrimeWindows.Returns.Factor.Between.score_bound
+#print axioms TwoPrimeWindows.Returns.Factor.work
+#print axioms TwoPrimeWindows.Returns.Factor.control
+#print axioms TwoPrimeWindows.Returns.Factor.choose_prefixes
+#print axioms TwoPrimeWindows.Returns.Factor.prefix_controls
+#print axioms TwoPrimeWindows.Returns.Factor.prefix_completion
+#print axioms TwoPrimeWindows.Returns.Factor.divisor_completion

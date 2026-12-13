@@ -66,15 +66,15 @@ namespace Budget
 
 variable {p : Budget}
 
-theorem Stable.certify (s : p.Stable x K G N)
-    (a : Adequate (Approx x p.δ) p.H (2*layerCount b p.D) A (range N \ G))
+lemma prefix_readout {f : ℕ}
+    (a : Adequate (Approx x p.δ) p.H (2*layerCount f p.D) A (range N \ G))
+    (ht : range (N-p.H) \ G ⊆ trim p.H I)
     (hg : G ⊆ P) (ha : band p.H A ⊆ P)
-    (h : p.Valid d b) (o : Orbit x b) (hs : K.Supported p.B) (hl : K.Localized p.D r)
-    (hz : 20*b*(1+P.card) ≤ p.v) :
-    ∃ J ⊆ range N ∩ P, Certificate x K.modes b r p.D J (range N \ P) := by
-  obtain ⟨I,hi,hc,ht,hscore⟩ := s
+    (h : p.Valid d f) (o : Orbit x b) (hs : K.Supported p.B)
+    (hz : 20*b*(1+P.card) ≤ p.v) {k : Frequency d} (hk : k ∈ K.modes)
+    (hh : (b:ℝ)^2 * (K.spectrum x).energy (I ∩ P) k < layerCount f p.D) :
+    (b:ℝ)*variation x (range N \ P) k ≤ 1/1000 := by
   obtain ⟨f,hf,hd,hcover⟩ := a.crop ht hg ha
-  have heq := prefix_diff hi hc hg
   have hb : 1 ≤ b := le_trans (by decide : 1 ≤ 2) ((o.lo 0).trans (o.hi 0))
   have hbv : b ≤ p.v := (Nat.le_mul_of_pos_left b (by decide : 0 < 20)).trans
     ((Nat.le_mul_of_pos_right _ (by omega)).trans hz)
@@ -82,6 +82,24 @@ theorem Stable.certify (s : p.Stable x K G N)
     have hu := card_le_card (show A ⊆ P from fun _ h' => ha (mem_band_self _ h'))
     have := (Nat.le_mul_of_pos_left (1+P.card) (by positivity : 0 < 20*b)).trans hz
     omega
+  have he' : (ends (range N \ P)).card ≤ 1+P.card := by
+    apply (ends_remove (show range N \ P ⊆ range N from sdiff_subset)).trans
+    apply Nat.add_le_add (ends_range _) (card_le_card _)
+    intro j hj
+    obtain ⟨h₁,h₂⟩ := mem_sdiff.mp hj
+    exact by_contra fun hn => h₂ (mem_sdiff.mpr ⟨h₁,hn⟩)
+  exact o.small_variation h.precision.pos hbv ((Nat.mul_le_mul_left _ he').trans hz)
+    (omitted_phase hf hd hcover o (K.models hs x) h.precision hv (Nat.succ_pos _) hk hh)
+
+theorem Stable.certify (s : p.Stable x K G N)
+    (a : Adequate (Approx x p.δ) p.H (2*layerCount b p.D) A (range N \ G))
+    (hg : G ⊆ P) (ha : band p.H A ⊆ P)
+    (h : p.Valid d b) (o : Orbit x b) (hs : K.Supported p.B) (hl : K.Localized p.D r)
+    (hz : 20*b*(1+P.card) ≤ p.v) :
+    ∃ J ⊆ range N ∩ P, Certificate x K.modes b r p.D J (range N \ P) := by
+  obtain ⟨I,hi,hc,ht,hscore⟩ := s
+  have heq := prefix_diff hi hc hg
+  have hb : 1 ≤ b := le_trans (by decide : 1 ≤ 2) ((o.lo 0).trans (o.hi 0))
   refine ⟨I ∩ P,inter_subset_inter hi subset_rfl,?_⟩
   rw [← heq]
   refine Kernel.control hs hl h.degree hb inter_subset_left hscore ?_
@@ -90,24 +108,12 @@ theorem Stable.certify (s : p.Stable x K G N)
     unfold layerCount
     push_cast
     linarith only [mul_le_mul_of_nonneg_left he.le (sq_nonneg (b:ℝ))]
-  have he' : (ends (range N \ P)).card ≤ 1+P.card := by
-    apply (ends_remove (show range N \ P ⊆ range N from sdiff_subset)).trans
-    apply Nat.add_le_add (ends_range _) (card_le_card _)
-    intro j hj
-    obtain ⟨h₁,h₂⟩ := mem_sdiff.mp hj
-    exact by_contra fun hn => h₂ (mem_sdiff.mpr ⟨h₁,hn⟩)
   rw [heq]
-  exact o.small_variation h.precision.pos hbv ((Nat.mul_le_mul_left _ he').trans hz)
-    (omitted_phase hf hd hcover o (K.models hs x) h.precision hv (Nat.succ_pos _) hk hh)
+  exact prefix_readout a ht hg ha h o hs hz hk hh
 
-/-- Choose the exceptional set and all layers once for every
-prefix of length at most N. The free subset J may depend on m. -/
-theorem certify_prefixes (h : p.Valid d b) (c : ∀ m ≤ N, p.Coverage x K m W)
-    (o : Orbit x b) (hs : K.Supported p.B) (hl : K.Localized p.D r)
-    (hz : 20*b*(1+2*p.correctionCost d b) ≤ p.v) :
-    ∃ P : Finset ℕ, P.card ≤ 2*p.correctionCost d b ∧ ∀ m ≤ N,
-      ∃ J ⊆ range m ∩ P, Certificate x K.modes b r p.D J (range m \ P) := by
-  obtain ⟨G,hg,hst⟩ := stable_prefixes h c o hs hl
+lemma prefix_layers (x : ℕ → Fin d → ℝ) (G : Finset ℕ) (h : p.Valid d b) (N : ℕ) :
+    ∃ A : Finset ℕ, A.card ≤ d*p.u*(2*layerCount b p.D) ∧
+      ∀ m ≤ N, Adequate (Approx x p.δ) p.H (2*layerCount b p.D) A (range m \ G) := by
   let C := fun m => range m \ G
   let S := (range (N+1)).image C
   have hn : Nested S := by
@@ -122,6 +128,17 @@ theorem certify_prefixes (h : p.Valid d b) (c : ∀ m ≤ N, p.Coverage x K m W)
     obtain ⟨i,hi,rfl⟩ := mem_image.mp ht
     exact sdiff_subset.trans (range_mono (Nat.le_of_lt_succ (mem_range.mp hi)))
   obtain ⟨A,_,hh,hA⟩ := (torusRule x (range N) h.boxes).layers hn hv p.H (2*layerCount b p.D)
+  exact ⟨A,hh,fun m hm => hA _ (mem_image.mpr ⟨m,mem_range.mpr (Nat.lt_succ_of_le hm),rfl⟩)⟩
+
+/-- Choose the exceptional set and all layers once for every
+prefix of length at most N. The free subset J may depend on m. -/
+theorem certify_prefixes (h : p.Valid d b) (c : ∀ m ≤ N, p.Coverage x K m W)
+    (o : Orbit x b) (hs : K.Supported p.B) (hl : K.Localized p.D r)
+    (hz : 20*b*(1+2*p.correctionCost d b) ≤ p.v) :
+    ∃ P : Finset ℕ, P.card ≤ 2*p.correctionCost d b ∧ ∀ m ≤ N,
+      ∃ J ⊆ range m ∩ P, Certificate x K.modes b r p.D J (range m \ P) := by
+  obtain ⟨G,hg,hst⟩ := stable_prefixes h c o hs hl
+  obtain ⟨A,hh,hA⟩ := prefix_layers x G h N
   let P := G ∪ band p.H A
   have hp : P.card ≤ 2*p.correctionCost d b := by
     apply (card_union_le ..).trans
@@ -129,8 +146,7 @@ theorem certify_prefixes (h : p.Valid d b) (c : ∀ m ≤ N, p.Coverage x K m W)
     unfold correctionCost
     exact le_of_eq (by ring)
   refine ⟨P,hp,fun m hm => ?_⟩
-  exact (hst m hm).certify (hA _ (mem_image.mpr
-    ⟨m,mem_range.mpr (Nat.lt_succ_of_le hm),rfl⟩)) subset_union_left subset_union_right
+  exact (hst m hm).certify (hA m hm) subset_union_left subset_union_right
     h o hs hl ((Nat.mul_le_mul_left _ (Nat.add_le_add_left hp _)).trans hz)
 
 end Budget

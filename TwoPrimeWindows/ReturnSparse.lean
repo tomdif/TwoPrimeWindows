@@ -137,6 +137,42 @@ lemma Orbit.small_run (o : Orbit x b) (hj : j ∈ trim H I)
 
 /-- A moderate phase allows a many-digit packing. First shorten all
 runs, then erase the high phases and shorten the remaining runs. -/
+theorem Sparse.moderate_on {L f : ℕ} {C : Finset ℕ} {Y : ℝ}
+    (h : Sparse x B H m R T ε I n a)
+    (s : SparseBounds d B f v H m R T U ε E) (o : Orbit x b)
+    (p : Models S x B) (hh : 0 < H)
+    (hk : k ∈ S.modes) (he : S.energy C k ≤ Y) (hy : (b:ℝ)^2*Y ≤ U)
+    (hc : C ⊆ trim H I) (hu' : (ends C).card ≤ (ends I).card)
+    (hl' : (trim H I).card ≤ C.card + L)
+    (hw : ∃ l ∈ I, 2*((R:ℝ)*ε) < circleDist (dot k (x l)))
+    (hj : j ∈ I) (hl : ε ≤ circleDist (dot k (x j)))
+    (hu : (m:ℝ)*circleDist (dot k (x j)) < 1/2) :
+    ∃ J ⊆ I, J.card < I.card ∧ (ends J).card ≤ (ends I).card + U ∧
+      (trim H I).card ≤ (trim H J).card + 2*H*((ends I).card+U) + (H+1)*U + L ∧
+      Sparse x B H m R T ε J (n+1) (a+1) := by
+  let A := C.filter fun l => (b:ℝ)*circleDist (dot k (x l)) < 1/2
+  have hA : A ⊆ C := filter_subset ..
+  have ha : (C \ A).card ≤ U := by
+    have ha' := p.remove (m:=b) (J:=A) he (fun _ hl h₀ => mem_filter.mpr ⟨hl,h₀⟩)
+    exact_mod_cast ha'.trans hy
+  have hend : (ends A).card ≤ (ends I).card + U :=
+    (ends_remove hA).trans (Nat.add_le_add hu' ha)
+  have hs : trim H A ⊆ trim H I := (trim_sub ..).trans (hA.trans hc)
+  refine ⟨trim H A,hs.trans (trim_sub ..),
+    (card_le_card hs).trans_lt (trim_strict hh ⟨j,hj⟩),
+    (ends_trim ..).trans hend,?_,?_⟩
+  · have h₁ := (trim_cost H C).trans
+      (Nat.add_le_add_left (Nat.mul_le_mul_left H hu') _)
+    have h₂ := (trim_remove H hA).trans
+      (Nat.add_le_add_left (Nat.mul_le_mul_left (H+1) ha) _)
+    have h₃ := (trim_twice H A).trans
+      (Nat.add_le_add_left (Nat.mul_le_mul_left H hend) _)
+    rw [two_mul,add_mul]
+    have : H*(ends I).card ≤ H*((ends I).card+U) := Nat.mul_le_mul_left H (by omega)
+    omega
+  · exact h.adjoin_both_peak s (hs.trans (trim_sub ..)) (p.box k hk) hw hj hl hu
+      (fun _ hh' => o.small_run hh' (fun _ hA' => (mem_filter.mp hA').2))
+
 theorem Sparse.moderate_peak (h : Sparse x B H m R T ε I n a)
     (s : SparseBounds d B b v H m R T U ε E) (o : Orbit x b)
     (p : Models S x B) (hh : 0 < H)
@@ -147,30 +183,8 @@ theorem Sparse.moderate_peak (h : Sparse x B H m R T ε I n a)
     ∃ J ⊆ I, J.card < I.card ∧ (ends J).card ≤ (ends I).card + U ∧
       (trim H I).card ≤ (trim H J).card + 2*H*((ends I).card+U) + (H+1)*U ∧
       Sparse x B H m R T ε J (n+1) (a+1) := by
-  let C := trim H I
-  let A := C.filter fun l => (b:ℝ)*circleDist (dot k (x l)) < 1/2
-  have hA : A ⊆ C := filter_subset ..
-  have hc : C ⊆ I := trim_sub ..
-  have ha : (C \ A).card ≤ U := by
-    have ha' := p.remove (m:=b) (J:=A) he (fun _ hl h₀ => mem_filter.mpr ⟨hl,h₀⟩)
-    exact_mod_cast ha'.trans s.split
-  have hend : (ends A).card ≤ (ends I).card + U :=
-    (ends_remove hA).trans (Nat.add_le_add (ends_trim ..) ha)
-  have hs : trim H A ⊆ C := (trim_sub ..).trans hA
-  refine ⟨trim H A,hs.trans hc,
-    (card_le_card hs).trans_lt (trim_strict hh ⟨j,hj⟩),
-    (ends_trim ..).trans hend,?_,?_⟩
-  · have h₁ := trim_twice H I
-    have h₂ := (trim_remove H hA).trans
-      (Nat.add_le_add_left (Nat.mul_le_mul_left (H+1) ha) _)
-    have h₃ := (trim_twice H A).trans
-      (Nat.add_le_add_left (Nat.mul_le_mul_left H hend) _)
-    unfold C at h₂
-    rw [two_mul,add_mul]
-    have : H*(ends I).card ≤ H*((ends I).card+U) := Nat.mul_le_mul_left H (by omega)
-    omega
-  · exact h.adjoin_both_peak s (hs.trans hc) (p.box k hk) hw hj hl hu
-      (fun _ hh' => o.small_run hh' (fun _ hA' => (mem_filter.mp hA').2))
+  simpa only [Nat.add_zero] using h.moderate_on (L:=0) s o p hh hk he s.split
+    subset_rfl (ends_trim ..) (Nat.le_refl _) hw hj hl hu
 
 theorem Sparse.moderate (h : Sparse x B H m R T ε I n a)
     (s : SparseBounds d B b v H m R T U ε E) (o : Orbit x b)
@@ -186,15 +200,17 @@ theorem Sparse.moderate (h : Sparse x B H m R T ε I n a)
 
 /-- If no moderate phase occurs, retain every small phase. There is
 no split and no need to budget for the discarded ends of short runs. -/
-theorem Sparse.persistent_peak (h : Sparse x B H m R T ε I n a)
-    (s : SparseBounds d B b v H m R T U ε E) (o : Orbit x b)
+theorem Sparse.persistent_on {L f : ℕ} {C : Finset ℕ} {Y : ℝ}
+    (h : Sparse x B H m R T ε I n a)
+    (s : SparseBounds d B f v H m R T U ε E) (o : Orbit x b)
     (p : Models S x B)
-    (hk : k ∈ S.modes) (he : S.energy (trim H I) k ≤ E)
+    (hk : k ∈ S.modes) (he : S.energy C k ≤ Y) (hy' : Y ≤ U)
+    (hb : b ≤ f) (hc' : C ⊆ trim H I) (hl' : (trim H I).card ≤ C.card + L)
     (hw : ∃ l ∈ I, 2*((R:ℝ)*ε) < circleDist (dot k (x l)))
     (hn : ∀ j ∈ I, ε ≤ circleDist (dot k (x j)) →
       1/2 ≤ (m:ℝ)*circleDist (dot k (x j))) :
     ∃ J ⊆ I, J.card < I.card ∧ (ends J).card ≤ (ends I).card ∧
-      (trim H I).card ≤ (trim H J).card + m^2*U ∧
+      (trim H I).card ≤ (trim H J).card + m^2*U + L ∧
       Sparse x B H m R T ε J (n+1) a := by
   let P := fun l => circleDist (dot k (x l)) < ε
   let J := I.filter P
@@ -206,7 +222,7 @@ theorem Sparse.persistent_peak (h : Sparse x B H m R T ε I n a)
     have hu := hn _ hh (not_lt.mp hf)
     apply s.small.not_ge
     exact hu.trans (mul_le_mul_of_nonneg_left ((o.upper_step k l).trans
-      (mul_le_mul_of_nonneg_left (le_of_lt hy) (by positivity))) (by positivity))
+      (mul_le_mul (by exact_mod_cast hb) (le_of_lt hy) (circleDist_nonneg _) (by positivity))) (by positivity))
   obtain ⟨h₁,h₂⟩ := TwoPrimeWindows.Returns.persistent H hp
   refine ⟨J,hs,?_,card_le_card h₁,?_,h.adjoin_peak s hs (p.box k hk) hw hc⟩
   · apply card_lt_card
@@ -214,17 +230,36 @@ theorem Sparse.persistent_peak (h : Sparse x B H m R T ε I n a)
     refine ⟨hs,fun hb => hd.not_ge ((hc l (hb hl)).trans ?_)⟩
     have hr : (1:ℝ) ≤ R := by exact_mod_cast s.binary
     linarith only [s.tau,le_mul_of_one_le_left s.tau hr]
-  · have ha : ((trim H I \ trim H J).card:ℝ) ≤ (m:ℝ)^2*E := by
+  · have ha : ((C \ trim H J).card:ℝ) ≤ (m:ℝ)^2*Y := by
       apply p.remove he
       intro l hl hy
       change l ∈ trim H (I.filter P)
       rw [h₂]
-      exact mem_filter.mpr ⟨hl,lt_of_not_ge (fun hn' => hy.not_ge
-        (hn l (trim_sub _ _ hl) hn'))⟩
-    have hb : (trim H I \ trim H J).card ≤ m^2*U := by
-      exact_mod_cast ha.trans (mul_le_mul_of_nonneg_left s.cheap (sq_nonneg _))
-    rw [card_sdiff_of_subset (trim_mono H hs)] at hb
+      exact mem_filter.mpr ⟨hc' hl,lt_of_not_ge (fun hn' => hy.not_ge
+        (hn l (trim_sub _ _ (hc' hl)) hn'))⟩
+    have hb' : (C \ trim H J).card ≤ m^2*U := by
+      exact_mod_cast ha.trans (mul_le_mul_of_nonneg_left hy' (sq_nonneg _))
+    have hm : C.card ≤ (C \ trim H J).card + (trim H J).card := by
+      apply le_trans _ (card_union_le ..)
+      apply card_le_card
+      intro i hi
+      by_cases hh : i ∈ trim H J
+      · exact mem_union_right _ hh
+      exact mem_union_left _ (mem_sdiff.mpr ⟨hi,hh⟩)
     omega
+
+theorem Sparse.persistent_peak (h : Sparse x B H m R T ε I n a)
+    (s : SparseBounds d B b v H m R T U ε E) (o : Orbit x b)
+    (p : Models S x B)
+    (hk : k ∈ S.modes) (he : S.energy (trim H I) k ≤ E)
+    (hw : ∃ l ∈ I, 2*((R:ℝ)*ε) < circleDist (dot k (x l)))
+    (hn : ∀ j ∈ I, ε ≤ circleDist (dot k (x j)) →
+      1/2 ≤ (m:ℝ)*circleDist (dot k (x j))) :
+    ∃ J ⊆ I, J.card < I.card ∧ (ends J).card ≤ (ends I).card ∧
+      (trim H I).card ≤ (trim H J).card + m^2*U ∧
+      Sparse x B H m R T ε J (n+1) a := by
+  simpa only [Nat.add_zero] using h.persistent_on (L:=0) s o p hk he s.cheap
+    le_rfl subset_rfl (Nat.le_refl _) hw hn
 
 theorem Sparse.persistent (h : Sparse x B H m R T ε I n a)
     (s : SparseBounds d B b v H m R T U ε E) (o : Orbit x b)

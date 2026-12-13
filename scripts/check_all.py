@@ -18,6 +18,7 @@ NAMES = (
     "returns",
     "marked",
     "completion",
+    "factors",
     "row_information",
     "finite_rectangles",
     "general_windows",

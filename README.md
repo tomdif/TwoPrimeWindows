@@ -72,6 +72,12 @@ $$
 
 [Universal completion and the exact scalar law](COMPLETION.md) · [Lean proof of the dimension bound](TwoPrimeWindows/ReturnCompletion.lean) · [Lean proof of the exact formula](TwoPrimeWindows/CircleSharp.lean) · [Exact examples](checks/completion.txt)
 
+## Can we change the orbit after fixing the positions?
+
+**Yes, by splitting the multipliers.** Start with $x_{j+1}=a_jx_j$ on the torus. Pick any divisor $u_j\mid a_j$ at each position, after the correction set has been chosen. Replace $x_j$ by $u_jx_j$. The same $O_{b,r}(d^2\log^4(2d))$ positions work for every list of choices and every prefix.
+
+For example, on a two-prime grid one may choose any of the four corners of each successive diagonal square, independently. [Theorem and proof](FACTORS.md) · [Lean statements](TwoPrimeWindows/FactorPrefixes.lean) · [Exact checks over 7,920 orbits](checks/factors.txt)
+
 ## How much does one digit of precision buy?
 
 Write the numbers from $1$ to $s^{2h+1}-1$ in base $s\ge3$. Keep those whose middle digit is below $s-1$. Choose coordinates $y_i$ so every retained number $k$ satisfies $\|k y_i\|\ge1/s$ for at least one $i$.
