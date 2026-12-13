@@ -8,6 +8,7 @@ public import TwoPrimeWindows.Cubic
 public import TwoPrimeWindows.SecondOrder
 public import TwoPrimeWindows.CostValuation
 public import TwoPrimeWindows.TreeLower
+public import TwoPrimeWindows.ReturnTorus
 
 /-!
 # Two-prime windows
@@ -93,3 +94,12 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Tree.usable.route
 #print axioms Tree.Schedule.lower
 #print axioms Tree.cube_root_two_sided
+
+#print axioms TwoPrimeWindows.Returns.choose_position
+#print axioms TwoPrimeWindows.Returns.position_bound
+#print axioms TwoPrimeWindows.Returns.ExtensionRule.simultaneous
+#print axioms TwoPrimeWindows.Returns.ExtensionRule.layers
+#print axioms TwoPrimeWindows.Returns.History.advance
+#print axioms TwoPrimeWindows.Returns.History.bound
+#print axioms TwoPrimeWindows.Returns.Separated.size
+#print axioms TwoPrimeWindows.Returns.torus_history_bound

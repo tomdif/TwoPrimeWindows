@@ -329,6 +329,21 @@ $$
 $$
 Inverting the preceding polynomial estimates proves both assertions. For (14) one may assume $n\le\log X$, since the other case already gives more.
 
-### Scope and verification
+### What has been formalized
 
-This is a written proof. The [two-sided Lean theorem](TwoPrimeWindows/TreeLower.lean) is for the constructed schedule. The [formal cut inequality](TwoPrimeWindows/CostCuts.lean) supplies one input to the application. The near-quadratic Fourier and counting argument on this page is separate. The unrestricted surplus, the logarithmic gap in (1) and the logarithmic gap in (14) remain open here.
+Section 6 is formalized for arbitrary real torus coordinates. It uses the conclusion (8) as a hypothesis. The other sections of the near-quadratic proof are written arguments.
+
+| Part of Section 6 | Lean file |
+|---|---|
+| Averaging, halving and the numerical cap | [ReturnGame](TwoPrimeWindows/ReturnGame.lean) |
+| One selection working throughout a nested family and disjoint layers | [ReturnLayers](TwoPrimeWindows/ReturnLayers.lean) |
+| The forward rule and the invariant at every prefix | [ReturnHistory](TwoPrimeWindows/ReturnHistory.lean) |
+| Separation of the subset sums in the torus and the combined bound | [ReturnTorus](TwoPrimeWindows/ReturnTorus.lean) |
+
+In the namespace `TwoPrimeWindows.Returns`, `History.advance` chooses the next deletion assuming a common distribution on the currently available positions. It makes no assumption on the future history. The theorem `torus_history_bound` gives the following precise version of (12). Take $1\le 2^u\delta$ and $v+1\le 2^t$. Then
+$$
+                   n_1<2048\big((t+2H+1)duL+1\big).
+$$
+The torus approximation in the source is a difference of two subset sums, which is the same as a signed sum after cancelling the intersection.
+
+The [two-sided Lean theorem](TwoPrimeWindows/TreeLower.lean) is for the constructed schedule. The [formal cut inequality](TwoPrimeWindows/CostCuts.lean) supplies one input to the application. The unrestricted surplus and the logarithmic gaps in (1) and (14) remain open here.
