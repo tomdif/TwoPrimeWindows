@@ -48,7 +48,7 @@ The [recovery theorem](RECOVERY.md) proves the same lower bound whenever each in
 
 A schedule with $o(\log\log X)$ surplus would have to leave **every** newly tested residue undecided in a proportion tending to one of the bands $(B^{L^i},B^{L^{i+1}}]$, for any fixed integers $B,L\ge2$. Whether such a schedule exists remains open.
 
-[Lean recovery inequality](TwoPrimeWindows/CostRecovery.lean) · [Matching example with only finitely many cuts](TwoPrimeWindows/CostNoCuts.lean)
+[Calculate a prefix and get witnesses](RECOVERY.md#7-computing-the-recovered-moduli) · [Lean recovery inequality](TwoPrimeWindows/CostRecovery.lean) · [Matching example with only finitely many cuts](TwoPrimeWindows/CostNoCuts.lean)
 
 ### When is the square root sharp?
 

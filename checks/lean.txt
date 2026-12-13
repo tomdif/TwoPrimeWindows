@@ -363,3 +363,5 @@
 'LocalTransfer.Dyadic.Profile.Cost.Insertions.choose_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LocalTransfer.Dyadic.Profile.Cost.Insertions.Added.no_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LocalTransfer.Dyadic.Profile.Cost.Insertions.without_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Cost.recovers_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Cost.greedy_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

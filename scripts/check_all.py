@@ -16,6 +16,7 @@ NAMES = (
     "cuts",
     "tree",
     "paired",
+    "recovery",
     "returns",
     "marked",
     "completion",

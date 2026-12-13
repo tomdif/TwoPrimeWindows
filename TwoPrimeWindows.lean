@@ -34,6 +34,8 @@ public import TwoPrimeWindows.SeriesCost
 public import TwoPrimeWindows.CostPowerGap
 public import TwoPrimeWindows.PairedSharp
 public import TwoPrimeWindows.CostNoCuts
+public import TwoPrimeWindows.CostKnown
+public import TwoPrimeWindows.CostGreedy
 
 /-!
 # Two-prime windows
@@ -425,3 +427,7 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Cost.Insertions.choose_extra
 #print axioms Cost.Insertions.Added.no_cut
 #print axioms Cost.Insertions.without_cuts
+
+#print axioms Cost.recovers_iff_dvd
+
+#print axioms Cost.greedy_optimal

@@ -1,0 +1,5 @@
+Tests 4, 5, 10 with an even anchor at zero: ((4, 4), (5, 10))
+Endpoint and invalid-input checks passed
+Enumeration matched 3194 schedules, 13020 rows, 43466 witnesses
+Independent prime tables: 100 tests, 25700 stored rows
+Exact survivor count has 236 decimal digits

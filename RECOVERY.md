@@ -134,3 +134,47 @@ For (2), Lean takes an integer $L\ge2$ and supplies $B\ge2$ and a suitable $k$ w
 | Removing all late cuts | [CostExtra](TwoPrimeWindows/CostExtra.lean), [CostInsertions](TwoPrimeWindows/CostInsertions.lean), [CostNoCuts](TwoPrimeWindows/CostNoCuts.lean) |
 
 [Proof guide](PROOFS.md) · [Open questions](README.md#how-many-tests-force-an-integer)
+
+## 7. Computing the recovered moduli
+
+The [finite calculator](scripts/recovery.py) accepts any list of positive test moduli. It sorts and deduplicates them. For example, start with the even integers and follow the misses of zero.
+
+```sh
+python3 -B scripts/recovery.py 3 4 5 --initial 2 --witness 5
+python3 -B scripts/recovery.py 3 4 5 10 --initial 2 --witness 5 8
+```
+
+After 4 and 5 the modulus 5 is undecided. Adding 10 forces 5, but 20 is still an alternative to zero modulo 8. An integer printed as an alternative is congruent to the anchor modulo the initial modulus and misses every listed test. If a target is forced, the conclusion holds for all compatible profiles under those hypotheses. The program does not assume or verify isolation on an infinite schedule.
+
+### One divisor for every query
+
+Let $P$ be any positive common multiple of the initial modulus and all tests so far. Form
+$$
+  D=\gcd\left(\{P\}\cup
+    \{0\le v<P : M\mid v,\ a+v\text{ misses the prefix}\}\right).
+$$
+Then **$p$ is recovered if and only if $p\mid D$**, including targets that have never been tested. The anchor $a$ must miss the prefix. Indeed all valid offsets reduce to the listed ones, and the offset $P$ is itself valid. This argument is checked in [CostKnown](TwoPrimeWindows/CostKnown.lean), `recovers_iff_dvd`.
+
+The column `known` is $D$. The period column uses the least possible common multiple including $M$. The column `cut` only refers to the tests, independently of $M$. The `survivors` column counts valid residues modulo this period.
+
+### Keeping the tables small
+
+Write $b=a+Dy$. Keep conditions on $y$ as tables of allowed residues at pairwise coprime periods $n_i$. Each table contains zero, and its entries together with its period have gcd one. Initially $D=M$ and there are no tables.
+
+1. For a new test $q$, put $g=\gcd(D,q)$. For each integer $z$ with $s|z|\le q$ and $z\equiv a\bmod g$, solve
+$$
+             (D/g)y\equiv(z-a)/g\bmod(q/g).
+$$
+The coefficient is invertible. This gives the new table.
+2. Combine it with every old table whose period shares a factor with $q/g$. A pair of residues has a common lift exactly when it agrees modulo the gcd of the two periods. The lift is unique modulo their least common multiple.
+3. Divide the entries and period of the combined table by their joint gcd $d$, multiply $D$ by $d$, and multiply the entries of every untouched table by the inverse of $d$ modulo its own period. This is the substitution $y=dy'$. Discard a period of one.
+
+The remaining conditions are independent by the Chinese remainder theorem. Every surviving local residue can be combined with zero in all the other tables. Thus any further divisor of the joint period that divides all $y'$ would have to force a common factor in a single table, which was removed in step 3. This proves the invariant on $D$ and explains how to construct witnesses.
+
+In the [independent checks](checks/recovery.txt), 100 prime tests need 25,700 stored rows in total. The number of represented survivors has 236 decimal digits. Some schedules can still require very large individual tables. The `--limit` option bounds the number of entries in any one table, including intermediate joins. Exceeding it stops the calculation.
+
+### Counting disjoint intervals
+
+When the last finish is $V$, take the first $U>V$ for which some tested $p\in(V,U]$ divides the current $D$. Record $(p,U)$ and restart at $V=U$. Any competing first interval ends no earlier. Replacing it by the greedy interval leaves every later interval available. Induction gives an optimum. The reported pair $(p,U)$ denotes the inclusive observation range from $p$ to $U$, equivalently $(p-1,U]$. No finish at a nontest time is needed because the constraints only change at tests.
+
+[CostGreedy](TwoPrimeWindows/CostGreedy.lean) proves the maximum count and the earliest possible last finish. The optimized Python implementation is checked independently against full-period enumeration and dynamic programming on 3,194 finite schedules. See [the checker](scripts/check_recovery.py) and its [recorded output](checks/recovery.txt).
