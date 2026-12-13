@@ -11,6 +11,8 @@ A set $\mathcal Q$ of positive integers **recognizes** if the only systems with 
 
 The count refers to distinct moduli, regardless of how they are grouped. This determines the leading constant. A finite transcript alone always agrees with an ordinary integer modulo the least common multiple.
 
+**New lower bound.** The [second-order proof](SECOND_ORDER.md) shows that under summability of the reciprocals the surplus $N(X)-\log_s X$ must tend to infinity. This rules out a bounded additive error for every recognizing set, as a logarithmic count already implies that summability.
+
 ## Lower bound
 
 The systems passing **all** tests form a nonempty compact set $K$. Each individual condition is closed and the space of compatible residues is a closed subset of a countable product of finite sets. Recognition implies that $K$ is countable. By the Baire category theorem, some singleton has interior in $K$. Call its member $a$.

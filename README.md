@@ -15,6 +15,14 @@ $$
 
 The same statement holds for the open interval $(1/s,1-1/s)$ with $\log_s X$ for every integer $s\ge3$. [Proof and explicit schedule](OPTIMAL_SAMPLING.md) · [Lean proof of the block lemma](TwoPrimeWindows/RadixBlock.lean)
 
+### Can the error be bounded?
+
+**No.** The [second-order theorem](SECOND_ORDER.md) answers the first question on page 37 of the original paper. Every recognizing schedule with summable reciprocals satisfies
+$$
+                   N(X)-\log_s X\ \longrightarrow\ +\infty .
+$$
+In particular no schedule works with $\log_s X+O(1)$ tests, since a logarithmic count implies summable reciprocals. If the surplus stays bounded above even on a subsequence and the reciprocals are summable, continuum many nonrational profiles pass **all** tests. The remaining question is how slowly the extra cost can grow.
+
 ## How much information survives?
 
 Test the middle third at $2^h B^j$, for $0\le h\le L$ in every row $j$, with $B\ge2$ even. Eventual avoidance forces a common integer in the base-$B$ system exactly when $3\cdot2^L>B$. When equality holds, **one independent bit per step** survives. In general a nonzero strict interior representative has exactly
