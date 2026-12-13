@@ -370,13 +370,16 @@ Inverting the preceding polynomial estimates proves both assertions. For (14) on
 
 ### What has been formalized
 
-The following results are formalized in Lean. In Sections 4–5 the formal statements take the corresponding estimates on a finite spectrum as hypotheses. The verification of those hypotheses for the trigonometric polynomial, the geometric construction of the records and the final asymptotic deductions are written proofs.
+The following results are formalized in Lean. In Sections 4–5 the formal statements take the corresponding estimates on a finite spectrum as hypotheses. The geometric construction of the records is checked for arbitrary real starting coordinates, with each successive lift multiplied by the current integer scale. The verification of the Fourier hypotheses for the trigonometric polynomial and the final asymptotic deductions are written proofs.
 
 | Part of the argument | Lean file |
 |---|---|
 | Score comparison, threshold exponent and doubling at a trim | [ReturnSpectrum](TwoPrimeWindows/ReturnSpectrum.lean) and [ReturnExponent](TwoPrimeWindows/ReturnExponent.lean) |
 | Total weight in (10) and the condition on the number of nonzero entries | [ReturnRecords](TwoPrimeWindows/ReturnRecords.lean) |
 | Comparison to a minimum-energy member, class bound and the probability estimate from the records | [ReturnClasses](TwoPrimeWindows/ReturnClasses.lean) and [ReturnProbability](TwoPrimeWindows/ReturnProbability.lean) |
+| Scalar projections, expansion and amplification on equal carry sequences | [ReturnPhase](TwoPrimeWindows/ReturnPhase.lean) and [ReturnCarry](TwoPrimeWindows/ReturnCarry.lean) |
+| Recording the nonzero carries and comparing two modes as in (11) | [ReturnEdges](TwoPrimeWindows/ReturnEdges.lean) and [ReturnComparison](TwoPrimeWindows/ReturnComparison.lean) |
+| Choosing a layer, producing the records and applying (8) | [ReturnSelection](TwoPrimeWindows/ReturnSelection.lean), `adequate_code`, `orbit_hits` and `advance_orbit` |
 | Averaging, halving and the numerical cap | [ReturnGame](TwoPrimeWindows/ReturnGame.lean) |
 | One selection working throughout a nested family and disjoint layers | [ReturnLayers](TwoPrimeWindows/ReturnLayers.lean) |
 | The forward rule and the invariant at every prefix | [ReturnHistory](TwoPrimeWindows/ReturnHistory.lean) |

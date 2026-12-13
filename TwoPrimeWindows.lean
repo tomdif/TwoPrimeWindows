@@ -10,6 +10,7 @@ public import TwoPrimeWindows.CostValuation
 public import TwoPrimeWindows.TreeLower
 public import TwoPrimeWindows.ReturnTorus
 public import TwoPrimeWindows.ReturnRecords
+public import TwoPrimeWindows.ReturnSelection
 
 /-!
 # Two-prime windows
@@ -111,3 +112,12 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.Spectrum.hits_of_codes
 #print axioms TwoPrimeWindows.Returns.record_budget
 #print axioms TwoPrimeWindows.Returns.Spectrum.code_of_records
+
+#print axioms TwoPrimeWindows.Returns.Approx.project
+#print axioms TwoPrimeWindows.Returns.Orbit.jump_energy
+#print axioms TwoPrimeWindows.Returns.Orbit.common_carries
+#print axioms TwoPrimeWindows.Returns.Orbit.entries_energy
+#print axioms TwoPrimeWindows.Returns.Precision.compare
+#print axioms TwoPrimeWindows.Returns.adequate_code
+#print axioms TwoPrimeWindows.Returns.orbit_hits
+#print axioms TwoPrimeWindows.Returns.advance_orbit
