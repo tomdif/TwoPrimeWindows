@@ -138,7 +138,7 @@ Take the least positive integer $H$ with
 $$
      v2^{-H}\le 1/(8R),\qquad
      2^{-H}\le\epsilon/(2mR),\qquad
-     v2^{-H}+2Bd\delta\le1/(100v).
+     2v2^{-H}+2Bd\delta\le1/(100v).
 $$
 In particular $H=O_{b,r}(\log(2v))$. Write $t_j(k)=\|k\cdot x_j\|$. We will repeatedly use
 $$
@@ -227,41 +227,50 @@ Fix $A$ and associated sets $A_i$. Put $\gamma=1/512$. We bound the weight of th
 $$
                    E_{I\cap N_H(A)}(k)\le \gamma E_I(k).             \tag{9}
 $$
-Work within a shell $y<E_I(k)\le 2y$, for $y=2^q E_*$, $q\ge0$ an integer. Some $i$ has $E_{W_i}(k)\le2y/L$ by disjointness. For this $i$, record the centered representatives $z_j(k)\in[-1/2,1/2)$ only through their **integer carries**
+Write $Y=E_I(k)>E_*$. By disjointness some $i$ has $E_{W_i}(k)\le Y/L$. Take the first such $i$. Write $z_j(k)\in[-1/2,1/2)$ for the centered representative of $k\cdot x_j$. On the edges
 $$
-              c_j(k)=a_j z_j(k)-z_{j+1}(k),
-       \quad j\in\bigcup_{a\in A_i}\{a,\ldots,a+H-1\}.
+          j\in\bigcup_{a\in A_i}\{a,\ldots,a+H-1\}
 $$
-Use each edge once. A nonzero carry requires $|z_j(k)|\ge1/(2b)$ and hence $w_j(k)\ge1/b^2$. There are at most $2b^2y/L$ nonzero carries. A carry has magnitude at most $b$. Listing the chosen $i$ and then the positions and values of nonzero carries, in order and padded by a blank symbol, uses at most
-$$
-                  L ((2b+3)v)^{2b^2y/L}\le L e^{y/8}               \tag{10}
-$$
-possible records. If several $i$ work, take the first.
+form the **integer carries** $c_j(k)=a_j z_j(k)-z_{j+1}(k)$. Use each edge once. A nonzero carry requires $|z_j(k)|\ge1/(2b)$ and hence $w_j(k)\ge1/b^2$. Each carry has magnitude at most $b$.
 
-Suppose $k,k_0$ in this shell satisfy (9) and give the same record. On each interval starting at $a\in A_i$ the differences of their centered representatives are multiplied by $a_j$ without any additive term. The difference at the end has magnitude at most one. Working back $H$ steps proves
+The record consists of $i$ and the set $F$ of pairs $(j,c_j(k))$ with nonzero carry on these edges. In particular $|F|\le b^2Y/L$. Assign the record a weight
 $$
-                 \|(k-k_0)\cdot x_a\|\le 2^{-H}.
+       p(i,F)=\exp(-E_*/8)\exp(-a|F|),\qquad a=2\log((2b+3)v).
 $$
-For $j\in C\setminus N_H(A)$ use the signed approximation from adequacy and $\|k-k_0\|_1\le2Bd$ in the ordinary vector norm. This gives
+As $L\ge8b^2a$, we have $p(i,F)\ge e^{-Y/4}$. There are at most $v(2b+1)$ possible pairs. Even summing over all subsets of this universe gives
 $$
-                 \|(k-k_0)\cdot x_j\|\le v2^{-H}+2Bd\delta
+        \sum_{i,F} p(i,F)
+           \le L e^{-E_*/8}(1+e^{-a})^{v(2b+1)}
+           \le 2L e^{-E_*/8}\le 1/12 .                              \tag{10}
+$$
+Indeed $v(2b+1)e^{-a}\le1/2$ and $e^{-E_*/8}=(100L)^{-4}$.
+
+Within each nonempty class of frequencies satisfying (9) and having the same record, take $k_0$ minimizing $E_I$. For any $k$ in the class the differences of their centered representatives on each recorded interval are multiplied by $a_j$ without any additive term. Here the record also determines the zero carries since the layer determines all its edges. The difference of the representatives at the end has magnitude at most one. Working back $H$ steps from that end proves
+$$
+            \|(k-k_0)\cdot x_u\|\le 2^{-H}\qquad(u\in A_i).
+$$
+For $j\in C\setminus N_H(A)$ apply the signed approximation from adequacy and $\|k-k_0\|_1\le2Bd$ in the ordinary vector norm. Counting up to $v$ terms in each of two subset sums gives
+$$
+                 \|(k-k_0)\cdot x_j\|\le 2v2^{-H}+2Bd\delta
                        \le 1/(100v).
 $$
-On $C\cap N_H(A)$ use $w_j(k-k_0)\le2w_j(k)+2w_j(k_0)$ from the sine subtraction formula. Therefore
+On $C\cap N_H(A)$ we use $w_j(k-k_0)\le8(w_j(k)+w_j(k_0))$, which follows from the triangle inequality and $4\|y\|^2\le\sin^2(\pi y)\le16\|y\|^2$. Using (9) and $E_I(k_0)\le Y$ gives
 $$
-               E_C(k-k_0)\le\frac{\pi^2}{10^4 v}+8\gamma y
-                              \le y/16.                             \tag{11}
+                 E_C(k-k_0)\le \frac{16}{10^4 v}+16\gamma Y
+                         \le Y/16.                                  \tag{11}
 $$
 
-Take one representative $k_0$ per nonempty record class. By (11) we have $\rho_C(k-k_0)^{4t}\ge e^{-ty/4}$. The shift inequality (3) at $4t$ bounds the $\nu$-mass of that class by
+We can now charge the whole class to its record. In fact
 $$
-                  e^{ty/4} Z_C(4t)<(6M/5)e^{ty/4},
+        \rho_I(k)^t\le e^{-tY/2}
+               \le e^{-Y/4}\rho_C(k-k_0)^{4t}
+               \le p(i,F)\rho_C(k-k_0)^{4t},
 $$
-where $t'<4t$ was used. Restore the weights $\rho_I(k)^t\le e^{-ty/2}$ and sum (10). The total in the shell subject to (9) is at most
+by (11), the lower exponential bound on $\rho_C$ and $t\ge1$. After multiplication by $\nu(k)$ and summation, the shift inequality (3) bounds the weight of this class by
 $$
-                (6M/5)L e^{y/8-ty/4}\le(6M/5)L e^{-y/8}.
+                     p(i,F)Z_C(4t)<p(i,F)\,6M/5,
 $$
-Summing over all shells gives less than $M/10$. Indeed $e^{-E_*/8}=(100L)^{-4}$ and $2^q\ge q+1$. The original weight was at least $M/5$. Thus with probability at least $1/2$ the conditional chance of choosing a position in $N_H(A)$ exceeds $\gamma$. This proves (8).
+where $t'<4t$ was used. By (10) the total exceptional weight is at most $M/10$. The original weight was at least $M/5$. Thus with probability at least $1/2$ the conditional chance of choosing a position in $N_H(A)$ exceeds $\gamma$. This proves (8).
 
 ## 6. A single set for all the nested inputs
 
@@ -361,10 +370,13 @@ Inverting the preceding polynomial estimates proves both assertions. For (14) on
 
 ### What has been formalized
 
-Section 6 is formalized for arbitrary real torus coordinates. It uses the conclusion (8) as a hypothesis. The other sections of the near-quadratic proof are written arguments.
+The following results are formalized in Lean. In Sections 4–5 the formal statements take the corresponding estimates on a finite spectrum as hypotheses. The verification of those hypotheses for the trigonometric polynomial, the geometric construction of the records and the final asymptotic deductions are written proofs.
 
-| Part of Section 6 | Lean file |
+| Part of the argument | Lean file |
 |---|---|
+| Score comparison, threshold exponent and doubling at a trim | [ReturnSpectrum](TwoPrimeWindows/ReturnSpectrum.lean) and [ReturnExponent](TwoPrimeWindows/ReturnExponent.lean) |
+| Total weight in (10) and the condition on the number of nonzero entries | [ReturnRecords](TwoPrimeWindows/ReturnRecords.lean) |
+| Comparison to a minimum-energy member, class bound and the probability estimate from the records | [ReturnClasses](TwoPrimeWindows/ReturnClasses.lean) and [ReturnProbability](TwoPrimeWindows/ReturnProbability.lean) |
 | Averaging, halving and the numerical cap | [ReturnGame](TwoPrimeWindows/ReturnGame.lean) |
 | One selection working throughout a nested family and disjoint layers | [ReturnLayers](TwoPrimeWindows/ReturnLayers.lean) |
 | The forward rule and the invariant at every prefix | [ReturnHistory](TwoPrimeWindows/ReturnHistory.lean) |
