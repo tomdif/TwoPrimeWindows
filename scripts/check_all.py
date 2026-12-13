@@ -20,6 +20,7 @@ NAMES = (
     "completion",
     "factors",
     "scalar",
+    "spectrum",
     "row_information",
     "finite_rectangles",
     "general_windows",

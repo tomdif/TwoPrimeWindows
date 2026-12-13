@@ -92,6 +92,14 @@ Thus $H/F\to35/32$. For arbitrary allowed sets the [finite inequalities](SCALAR.
 
 [The problem and proof](SCALAR.md) · [Lean comparison](TwoPrimeWindows/FactorGap.lean) · [Calculate the bounds](scripts/costs.py) · [Construct positions](scripts/scalar.py) · [Exact tests](checks/scalar.txt)
 
+### Can we recover the multipliers from the costs?
+
+Given $b$ and the prefix budget, there are at most **66** possible pairs of minimum and maximizing step. [The inverse theorem](SPECTRUM.md) classifies every limiting coefficient and gives the exact smallest separation between distinct rates for every cap on the maximizing step. The decoder uses two binary searches, even for a 101-digit maximum.
+
+The number 66 is sharp for the proved observation intervals. For the true integer costs we prove a separate ambiguity result. At every $b\ge2555$, three consecutive intervals of multipliers ending at $b$ have **identical optimal budgets** $F,H$ and different rates.
+
+[Sharp list bound](TwoPrimeWindows/FactorListSharp.lean) · [Equal optima](TwoPrimeWindows/FactorCoincidence.lean) · [Decoder](scripts/spectrum.py) · [Examples](checks/spectrum.txt)
+
 ## How much does one digit of precision buy?
 
 Write the numbers from $1$ to $s^{2h+1}-1$ in base $s\ge3$. Keep those whose middle digit is below $s-1$. Choose coordinates $y_i$ so every retained number $k$ satisfies $\|k y_i\|\ge1/s$ for at least one $i$.
@@ -164,12 +172,11 @@ Use the Lean version in [lean-toolchain](lean-toolchain) and the pinned Mathlib 
 
 ```sh
 lake exe cache get
-lake build
-lake env lean TwoPrimeWindows.lean
+python3 -B scripts/check_lean.py
 python3 -B scripts/check_all.py
 ```
 
-The first command fetches the Mathlib build cache on a fresh checkout. The root file prints the axioms of the principal Lean theorems. The Python checks require Python 3.9 or newer and the standard library. They use exact arithmetic, with a second direct enumeration for the sharp windows. The runner compares the results with the [recorded checks](checks/).
+The first command fetches the Mathlib build cache on a fresh checkout. The [Lean checker](scripts/check_lean.py) runs `lake build` and `lake env lean TwoPrimeWindows.lean`, checks every axiom query against its declaration and compares the report with [checks/lean.txt](checks/lean.txt). The Python checks require Python 3.9 or newer and the standard library. They use exact arithmetic, with a second direct enumeration for the sharp windows. The runner compares the results with the [recorded checks](checks/).
 
 The Lean proofs also cover the [global test](TwoPrimeWindows/MiddleGlobal.lean), [one test per dyadic interval](TwoPrimeWindows/OnePerInterval.lean), and [four simultaneous readings for all thirds](TwoPrimeWindows/FourReadings.lean). These are mathematical theorems about infinite profiles. A finite transcript alone can always be matched by an ordinary integer.
 

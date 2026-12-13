@@ -25,6 +25,10 @@ public import TwoPrimeWindows.FactorPrefixes
 public import TwoPrimeWindows.FactorCost
 public import TwoPrimeWindows.FactorAccuracy
 public import TwoPrimeWindows.FactorGrowth
+public import TwoPrimeWindows.FactorOptional
+public import TwoPrimeWindows.FactorCoincidence
+public import TwoPrimeWindows.FactorListSharp
+public import TwoPrimeWindows.FactorLimitSet
 
 /-!
 # Two-prime windows
@@ -326,3 +330,41 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.Factor.Scalar.sparse_prefix
 #print axioms TwoPrimeWindows.Returns.Factor.Scalar.sparse_center
 #print axioms TwoPrimeWindows.Returns.Factor.Scalar.two_and_sparse
+
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.fixed_mono
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.prefix_mono
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.constant_interval
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.optional_letters
+
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.flat_count
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.many_equal
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.exact_coincidence
+
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.admitted
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.realizes
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.admitted_iff
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.table_ok
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.initial_values
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.exact_near
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.near_bounds
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.compare_entries
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.value_eq_iff
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.distinct
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.closest
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.resolution_iff
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.prefix_inverse
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.spacing_realized
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.joint_formula
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.joint_resolution_iff
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.joint_inverse
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.at_most_66
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.sharp_66
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.common_budget
+
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.size_bounds
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.value_zero_iff
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.eventual_key
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.alternatives
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.gap_alternatives
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.excess_iff_gap
+#print axioms TwoPrimeWindows.Returns.Factor.Scalar.Price.gap_limits

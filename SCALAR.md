@@ -1,6 +1,6 @@
 # The price of choosing correction positions in advance
 
-[The correction problem](COMPLETION.md) · [Several circles](FACTORS.md) · [Lean comparison](TwoPrimeWindows/FactorGap.lean) · [Cost calculator](scripts/costs.py) · [Constructor](scripts/scalar.py) · [Checks](checks/scalar.txt)
+[The correction problem](COMPLETION.md) · [Several circles](FACTORS.md) · [Lean comparison](TwoPrimeWindows/FactorGap.lean) · [Inverse theorem](SPECTRUM.md) · [Cost calculator](scripts/costs.py) · [Constructor](scripts/scalar.py) · [Checks](checks/scalar.txt)
 
 **How much does it cost to use one set of positions at every length?** On one circle with the final list of points known, the worst cost is [exactly the same](COMPLETION.md#8-the-exact-prefix-law-on-one-circle) for one length and for all prefixes. Allow a choice between the endpoints of each step *after* the positions are fixed. Now the cost of covering all lengths grows by at least $b-25$ positions for **every** set of integer multipliers with maximum $b\ge5$ and minimum at least two.
 

@@ -268,3 +268,49 @@
 'TwoPrimeWindows.Returns.Factor.Scalar.sparse_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoPrimeWindows.Returns.Factor.Scalar.sparse_center' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoPrimeWindows.Returns.Factor.Scalar.two_and_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.fixed_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.prefix_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.constant_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.optional_letters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.flat_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.many_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.exact_coincidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.admitted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.table_ok' does not depend on any axioms
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.initial_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.exact_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.near_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.compare_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.value_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.closest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.resolution_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.prefix_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.spacing_realized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.joint_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.joint_resolution_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.joint_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.at_most_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.sharp_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.common_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.value_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.eventual_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.gap_alternatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.excess_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimeWindows.Returns.Factor.Scalar.Price.gap_limits' depends on axioms: [propext, Classical.choice, Quot.sound]

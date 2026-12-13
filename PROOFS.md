@@ -4,6 +4,8 @@ Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for de
 
 **Current upper bound.** [Recognition with cube-root overhead](TREE.md) improves on the original construction in the paper. The [combined Lean theorem](TwoPrimeWindows/TreeLower.lean) proves recognition on all profiles, an explicit upper bound at every cutoff and a matching lower bound for this schedule. The [module guide](TREE.md#what-lean-proves) lists the intermediate results. It settles the limiting ratio in the [ternary criterion](TERNARY.md). The [independent integer checks](scripts/check_tree.py) cover finite instances.
 
+**The inverse question.** [What do two costs determine?](SPECTRUM.md) classifies the limit set, computes sharp separation thresholds for the observation intervals and proves exact coincidences of optimal integer budgets. The [Lean theorem map](SPECTRUM.md#7-verification) separates the two kinds of statements. Try the [decoder](scripts/spectrum.py) or inspect the [recorded checks](checks/spectrum.txt).
+
 **Sharp scalar costs.** [The finite inequalities](SCALAR.md#2-uniform-estimates-for-any-multiplier-set) show how the worst budget changes when the length can be chosen last. The [Lean comparison](TwoPrimeWindows/FactorGap.lean) works for endpoints, divisors and signed modular factors. The [module guide](SCALAR.md#7-reproduce-the-results) leads to the proofs, a [cost calculator](scripts/costs.py), a [working constructor](scripts/scalar.py) and [independent checks](scripts/check_scalar.py).
 
 **All lengths and all divisors.** The [common prefix theorem](COMPLETION.md#7-one-finite-set-for-every-prefix), [exact cost on one circle](COMPLETION.md#8-the-exact-prefix-law-on-one-circle) and [uniform theorem for divisor choices](FACTORS.md) are all formalized. See [ReturnPrefixes](TwoPrimeWindows/ReturnPrefixes.lean), [CirclePrefixes](TwoPrimeWindows/CirclePrefixes.lean), [FactorPrefixes](TwoPrimeWindows/FactorPrefixes.lean) and the [independent finite tests](scripts/check_factors.py).
@@ -59,12 +61,11 @@ Use the [pinned toolchain](lean-toolchain) and the Mathlib revision in [lake-man
 
 ```sh
 lake exe cache get
-lake build
-lake env lean TwoPrimeWindows.lean
+python3 -B scripts/check_lean.py
 python3 -B scripts/check_all.py
 ```
 
-The [root file](TwoPrimeWindows.lean) calls `#print axioms` for the main declarations. The [stored output](checks/lean.txt) uses only `propext`, `Classical.choice`, and `Quot.sound`. Axiom output checks dependencies of the formal statements. Read those statements to see their scope.
+The [root file](TwoPrimeWindows.lean) calls `#print axioms` for the main declarations. The [stored output](checks/lean.txt) uses only `propext`, `Classical.choice`, and `Quot.sound`. The [Lean checker](scripts/check_lean.py) runs `lake build` and `lake env lean TwoPrimeWindows.lean`, checks every axiom query against its declaration and compares the report with [checks/lean.txt](checks/lean.txt). Read those statements to see their scope.
 
 The Python runner compares each report with the checked-in text under [checks](checks/). Use Python 3.9 or later with assertions enabled. These scripts have no third-party dependencies. They include both exact certificate calculations and finite sanity checks of infinite theorems. The general calculator accepts any odd second factor of at least three and an integer resolution of at least two. Its interval and graph sizes may be large.
 
