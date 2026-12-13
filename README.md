@@ -27,19 +27,27 @@ In particular no schedule works with $\log_s X+O(1)$ tests, since a logarithmic 
 
 ### When is the square root sharp?
 
-A cut is a tested modulus divisible by every earlier one. At base three, consider a sequence of cuts $P_j$. In each block let $e_j$ count tests outside the list $P_j,P_j/3,P_j/9,\ldots$. If the averages of $3^{e_j}$ stay bounded, the surplus must be at least of order $\sqrt{\log X}$. A construction attains this rate. [Proof and construction](CUTS.md) · [Lean cut bound](TwoPrimeWindows/CostCuts.lean) · [Lean valuation bound](TwoPrimeWindows/CostValuation.lean)
+A cut is a tested modulus divisible by every earlier one. At base three, consider a sequence of cuts $P_j$. In each block let $e_j$ count tests outside the list $P_j,P_j/3,P_j/9,\ldots$. If the averages of $e_j^2\log^4(2+e_j)$ stay bounded, the surplus must be at least of order $\sqrt{\log X}$. A construction attains this rate. [Proof](QUADRATIC.md#8-cost-at-cuts) · [Construction](CUTS.md#4-a-construction-attaining-the-rate) · [Lean cut bound](TwoPrimeWindows/CostCuts.lean) · [Lean valuation bound](TwoPrimeWindows/CostValuation.lean)
 
 With only bounded averages of $e_j$, the [finite ternary criterion](TERNARY.md) asks whether all nonzero words in $0,2$ of length $v$ can be detected with $o(v)$ extra multipliers. **Yes.** A [tree of positive sums](TREE.md#1-a-tree-of-positive-sums) needs $O(\sqrt v)$, giving limiting ratio zero. The stronger divisibility information in that construction leads to the cube-root error above. [Small exact optima](checks/cuts.txt)
 
 ### How many extra multipliers are necessary?
 
-For $E(v)$, the minimum in the finite ternary problem, we now have
+The [simultaneous return theorem](QUADRATIC.md) determines the exponent of the minimum $E(v)$ in the finite ternary problem.
 $$
-           \frac{v^{1/3}}{\log(2v)}\ll E(v)\ll\sqrt v .
+           \frac{\sqrt v}{\log^2(2v)}\ll E(v)\ll\sqrt v,
+          \qquad \lim_{v\to\infty}\frac{\log E(v)}{\log v}=\frac12 .
 $$
-The [lower bound](RETURNS.md) comes from a more general result. For a point in $d$ dimensions repeatedly multiplied by integers between $2$ and a fixed bound, a nonempty subset of the first $O(d^3\log^3(2d))$ iterates sums close to zero in every coordinate, for any fixed tolerance. The [exact search](checks/returns.txt) shows that real and grid coordinates first give different answers at three ternary digits.
+For a point in $d$ dimensions repeatedly multiplied by integers between $2$ and a fixed bound, a nonempty subset of the first $O(d^2\log^4(2d))$ iterates sums close to zero in every coordinate, for any fixed tolerance. The exponent is sharp already for multiplication by three and strict tolerance $1/3$. [Shorter proof with a cubic bound](RETURNS.md) · [Real versus grid coordinates](RETURNS.md#real-coordinates-and-test-moduli)
 
-For a bounded average of $e_j$, the [cost consequence](RETURNS.md#consequences-for-cost-at-cuts) narrows the range of possible surplus. The lower bound has order $(\log X)^{1/4}/(\log\log X)^{3/4}$ and the construction achieves order $(\log X)^{1/3}$. A bounded average of $e_j^3\log^3(2+e_j)$ already forces the square-root rate. These deductions use the written Fourier argument.
+**When the average of the $e_j$ stays bounded**, the [lower bound for all such schedules](QUADRATIC.md#8-cost-at-cuts) and the [constructed example](TREE.md) now agree in the power of the logarithm.
+
+| Surplus above $\log_s X$ for a prime power $s\ge3$ | Bound |
+|---|---|
+| Necessary for every schedule with these cuts | $\Omega((\log X)^{1/3}/(\log\log X)^{4/3})$ |
+| Achieved by one fixed schedule | $\Theta((\log X)^{1/3})$ |
+
+The logarithmic gap and the unrestricted optimum remain open. The lower bound in this table uses the written Fourier argument.
 
 ## How much information survives?
 

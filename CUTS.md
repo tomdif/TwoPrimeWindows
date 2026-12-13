@@ -10,7 +10,7 @@ $$
 $$
 These are exactly the tests in that block outside the descending chain $p,p/s,p/s^2,\ldots$. We impose no restriction on where the extra tests lie in the block.
 
-**Stronger rate results.** The [restricted-digit theorem](RETURNS.md#consequences-for-cost-at-cuts) replaces the exponential moment in result 3 below by a cubic moment with a logarithmic factor. It also gives a fourth-root lower bound up to logarithms under a first moment bound.
+**Stronger rate results.** The [near-quadratic return theorem](QUADRATIC.md#8-cost-at-cuts) replaces the exponential moment in result 3 below by a bounded average of $e_j^2\log^4(2+e_j)$. Under just a first moment bound, it gives a cube-root lower bound up to logarithmic factors.
 
 ## Three results
 

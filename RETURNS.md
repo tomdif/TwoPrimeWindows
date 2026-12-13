@@ -2,6 +2,8 @@
 
 [Tree construction](TREE.md) · [Finite problem](TERNARY.md) · [Cost at cuts](CUTS.md)
 
+**Stronger estimate.** The [near-quadratic argument](QUADRATIC.md) sharpens the cubic bound below to $O_{b,r}(d^2\log^4(2d))$ and determines the exponent of $E_s(v)$. This page gives a shorter proof of the first polynomial bound, the finite comparison theorem and the transfer from cuts to a covering problem.
+
 ## A polynomial bound
 
 Write $\|y\|$ for distance to the nearest integer, applied coordinate by coordinate on the torus. Let $d\ge1$ and let $b,r\ge2$ be integers. Consider any sequence $x_0,\ldots,x_{v-1}$ in $(\mathbb R/\mathbb Z)^d$ with
@@ -185,6 +187,6 @@ $$
 
 For clarity, in both cases (4) is polynomial in $n$, and $P_n\ge2^n$. The reciprocal sum is therefore finite, by summing over blocks. For $P_n\le X<P_{n+1}$ the [cut rate](CUTS.md#1-what-happens-at-a-cut) gives surplus at least $n\log_s(s/(s-1))-O(1)$, and $\log_s X\le N(P_{n+1})+O(1)$. Inverting the respective upper bounds gives the displayed conclusions. In the second case one may assume $n\le\log X$ when inverting, since larger $n$ already suffices.
 
-## What would settle the remaining exponent?
+## What would remove the logarithmic gap?
 
 A bound $E_s(v)\gg_s\sqrt v$ would give $\operatorname{ord}_p P_n=O(n^2)$ when $\sum e_j=O(n)$ and hence a sharp cube-root surplus in that class. It would suffice to prove a quadratic return theorem for a fixed radius and constant expansion, even just for the rational starting points above. Neither implication would by itself settle the unrestricted optimum.

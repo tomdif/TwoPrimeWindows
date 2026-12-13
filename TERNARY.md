@@ -32,7 +32,7 @@ $$
 
 **Resolved by a direct construction.** The [tree of positive sums](TREE.md#1-a-tree-of-positive-sums) gives $E(v)=O(\sqrt v)$, hence $\eta=0$. The [specific supply of divisors](TREE.md#3-the-schedule) gives an even better rate for the schedule than the general conversion below. We retain the equivalence because it explains the two directions of the relationship, including the constraint on every pair of late cuts.
 
-**New lower bound.** A [simultaneous return argument](RETURNS.md) shows $E(v)\gg v^{1/3}/\log(2v)$. The [exact comparisons](RETURNS.md#real-coordinates-and-test-moduli) separate the real and grid versions of the problem.
+**Exponent determined.** The [near-quadratic return theorem](QUADRATIC.md) shows $E(v)\gg\sqrt v/\log^2(2v)$. Thus $\log E(v)/\log v\to1/2$. The [exact comparisons](RETURNS.md#real-coordinates-and-test-moduli) separate the real and grid versions of the problem.
 
 ## First bounds and subadditivity
 

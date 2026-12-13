@@ -1,0 +1,334 @@
+# Simultaneous returns in nearly quadratic length
+
+[Shorter cubic proof](RETURNS.md) · [Matching power in the construction](TREE.md) · [Applications to cost](#8-cost-at-cuts)
+
+## 1. Statement
+
+Let $b,r\ge2$ be fixed integers, $d\ge1$, and $x_0,\ldots,x_{v-1}\in(\mathbb R/\mathbb Z)^d$ satisfy
+$$
+                 x_{j+1}=a_j x_j,\qquad a_j\in\{2,\ldots,b\}.
+$$
+Write $\|t\|$ for distance to the nearest integer. A return is a nonempty set of positions $J$ with
+$$
+          \max_{1\le i\le d}\left\|\sum_{j\in J}x_{j,i}\right\|<1/r.
+$$
+
+**Theorem.** If there is no return, then
+$$
+                    \boxed{v\ll_{b,r} d^2\log^4(2d).}                 \tag{1}
+$$
+In particular, for $a_j=b$ this finds a positive integer with digits $0,1$ in base $b$ taking an arbitrary point of the torus into the prescribed neighborhood of zero.
+
+**Sharpness of the power.** For every integer $s\ge3$ let $b=r=s$. The [tree construction](TREE.md#1-a-tree-of-positive-sums) gives examples with $v\gg_s d^2$ and no return. Indeed its extra multipliers $u_i$ give the coordinates $(s-1)u_i/s^v$ of $x_0$, and for every nonempty subset one coordinate of the sum has distance at least $1/s$ from zero. One can take $v=4^j$ with at most $C_s2^j$ coordinates and pad by zeros. Thus the exponent two in (1) cannot be decreased. Whether the logarithmic factor is needed remains open.
+
+### Proof strategy
+
+The difficulty is the cost of discarding positions. The [first proof](RETURNS.md#proof) deletes up to order $d$ individual positions on each of order $d\log d$ rounds. This can leave many separated runs of positions. Every later shortening of all the runs is then expensive.
+
+We will use two different operations. When a low-energy frequency has a substantial phase, we make it negligible at every surviving position. In the other case, a weighted Fourier sum either pays for shortening all runs or locates a **single** position to delete. We bound the number of such deletions by choosing small sets of positions that work throughout a nested sequence. They can be constructed after the sequence is known. The deletion rule itself uses only the current and earlier data.
+
+## 2. A positive Fourier kernel
+
+Assume there is no return and $v\ge d$. All logarithms without a base are natural. Set
+$$
+ h=\lceil\log_2(2r)\rceil,\quad D=(h+4)d,\quad
+ B=4rD,\quad \alpha=(2r)^{-d},\quad
+ \mathcal B=[-B,B]^d\cap\mathbb Z^d .
+$$
+
+We need a continuous function $G$ on the torus, between zero and one and zero unless all coordinates have distance strictly below $1/r$. Its Fourier coefficients $\nu(k)$ must satisfy
+$$
+ \nu(k)\ge0,\quad \sum_k\nu(k)\le1,\quad
+ \nu(0)=\alpha,\qquad\sum_{k\notin\mathcal B}\nu(k)\le\alpha/100.   \tag{2}
+$$
+For completeness take the product of $d$ copies of the following function. Convolve the tent $(1-2r\|t\|)_+$ with $2D$ copies of the uniform probability density on $[-1/(8rD),1/(8rD)]$. The tent is a scaled autocorrelation of an interval, with nonnegative absolutely summable coefficients of total mass one and constant term $1/(2r)$. Smoothing multiplies the coefficient at $u$ by
+$$
+            \left(\frac{\sin(\pi u/B)}{\pi u/B}\right)^{2D}
+$$
+with value one at zero. This is at most $2^{-2D}$ for $|u|>B$, so the total tail is at most $d2^{-2D}<\alpha/100$. The support and its endpoint convention follow directly from the two widths.
+
+For $k\in\mathbb Z^d$ and a set of positions $U$ define
+$$
+ \begin{aligned}
+   w_j(k)&=\sin^2(\pi k\cdot x_j),&
+   E_U(k)&=\sum_{j\in U}w_j(k),\\
+   Z_U(\lambda)&=\sum_k\nu(k)\exp(-\lambda E_U(k)),&
+   M(U)&=\sum_{\sum_{j\in U}\|k\cdot x_j\|\le1/8}\nu(k).
+ \end{aligned}
+$$
+Both $Z$ for fixed $\lambda\ge0$ and $M$ can only increase on deleting positions. Also $\alpha\le M(U)\le1$.
+
+**Shift inequality.** For any $l\in\mathbb Z^d$,
+$$
+           \sum_k\nu(k)e^{-\lambda E_U(k-l)}\le Z_U(\lambda).        \tag{3}
+$$
+Indeed $e^{-\lambda\sin^2(\pi t)}=e^{-\lambda/2}\exp((\lambda/2)\cos(2\pi t))$ has an absolutely convergent Fourier expansion with nonnegative coefficients, by expanding the exponential. The product over $U$ is a nonnegative combination of characters $k\mapsto\exp(2\pi i\,k\cdot y)$. Summing a character against $\nu$ gives $G(y)\ge0$. Shifting the argument multiplies each of these terms by a complex number of modulus one, proving (3).
+
+**Lower estimate.** If $|I|\ge D$, then
+$$
+                        Z_I(1/2)>5M(I)/4 .                           \tag{4}
+$$
+To see this, include each position of $I$ independently with probability $1/2$. Only the empty choice can contribute to the expectation of $G$ at the subset sum. Consequently
+$$
+   \sum_k\nu(k)\operatorname{Re}\psi_I(k)\le 2^{-D},
+   \qquad
+   \psi_I(k)=\prod_{j\in I}\frac{1+\exp(2\pi i\, k\cdot x_j)}2 .
+$$
+Every frequency in $M(I)$ has $\operatorname{Re}\psi_I(k)\ge1/\sqrt2$, since each subset sum of the scalar phases stays within $1/8$ of zero. The sum of the absolute values weighted by $\nu$ is at least $\sqrt2 M(I)-2^{-D}$. Use $2^{-D}\le\alpha/16$ and
+$$
+                    |\psi_I(k)|=\prod_{j\in I}\sqrt{1-w_j(k)}
+                                 \le e^{-E_I(k)/2}
+$$
+to obtain (4).
+
+## 3. Parameters and the first operation
+
+We start with $I=\{0,\ldots,v-1\}$ and only delete positions, stopping when $|I|<D$. A run is a maximal interval of consecutive members. A trim of size $H$ replaces $I$ by
+$$
+                 I^\circ=\{j:j,j+1,\ldots,j+H\in I\}.
+$$
+Thus a trim removes at most $H$ positions per run and never splits a run.
+
+Here are the parameters used throughout.
+$$
+ \begin{aligned}
+       R&=4d\lceil\log_2(8Bd)\rceil,&
+       m&=\lceil d^{1/4}\rceil,&
+       \epsilon&=(100b^2 m R v)^{-1},\\
+       \delta&=(400dB v^2)^{-1},&
+       K&=d\lceil\log_2(2/\delta)\rceil,&
+       L&=\lceil16b^2\log((2b+3)v)\rceil,\\
+       E_*&=32\log(100L).
+ \end{aligned}
+$$
+Take the least positive integer $H$ with
+$$
+     v2^{-H}\le 1/(8R),\qquad
+     2^{-H}\le\epsilon/(2mR),\qquad
+     v2^{-H}+2Bd\delta\le1/(100v).
+$$
+In particular $H=O_{b,r}(\log(2v))$. Write $t_j(k)=\|k\cdot x_j\|$. We will repeatedly use
+$$
+         w_j(k)\ge4t_j(k)^2,\qquad t_{j+1}(k)\le b t_j(k).
+$$
+
+**First operation.** Whenever possible, choose a $k\in\mathcal B$ with
+$$
+              E_{I^\circ}(k)\le E_*,
+                 \qquad \sum_{j\in I} t_j(k)>1/8.                    \tag{5}
+$$
+There are two cases.
+
+**Case A.** At some $j\in I$ we have $\epsilon\le t_j(k)\le 1/(2bm)$. Trim once, delete the remaining positions where $t_j(k)\ge1/(2b)$, and trim again. At most $b^2 E_*$ individual deletions are required between trims. On every remaining run before the last trim the centered representatives $z_j$ of $k\cdot x_j$ obey $z_{j+1}=a_jz_j$ over the reals. Hence each position surviving the last trim has $t_j(k)\le 2^{-H}$.
+
+**Case B.** No such $j$ exists. Discard all runs of length at most $H$. In each longer run discard the positions with $t_j(k)>1/(2bm)$. They form an initial segment, because once $t_j(k)<\epsilon$, the next distance is at most $b\epsilon<1/(2bm)$ and must again be below $\epsilon$. So this operation creates no gaps. At most $b^2m^2E_*$ discarded positions in the longer runs belong to $I^\circ$. The first position of each affected long run is one of these. Allowing the last $H$ positions of each such run, the cost in long runs is at most $(H+1)b^2m^2E_*$.
+
+Each case leaves $\sum_{j\text{ surviving}} t_j(k)\le1/(8R)$. This is immediate in Case B from $v\epsilon\le1/(8R)$. Both cases delete at least one position.
+
+**Counting these operations.** There are fewer than $R$ applications of (5), even with arbitrary other deletions in between. Otherwise the first $R$ chosen frequencies have distinct subset sums. In an equality of subset sums, the last vector on which they differ would be a signed sum of earlier ones, violating (5) by the triangle inequality on the then current $I$. This gives $2^R\le(2RB+1)^d$, whereas the reverse strict inequality follows from $R=4du$ with $u=\lceil\log_2(8Bd)\rceil$ and $2RB+1\le u2^u+1<2^{4u}$.
+
+Moreover the number $n_A$ of Case A operations is $O_r(d)$. Among their frequencies no nontrivial relation with integer coefficients of magnitude at most $m$ is possible. At the witness position for the last vector with nonzero coefficient, its multiple has distance at least $\epsilon$ because its distance before multiplication was at most $1/(2bm)$. The earlier terms contribute at most $mR2^{-H}\le\epsilon/2$ there. Thus all sums with coefficients $0,\ldots,m$ are distinct and
+$$
+                       (m+1)^{n_A}\le(2mRB+1)^d.
+$$
+Taking logarithms proves the estimate, including $d=1$ by adjusting the constant.
+
+## 4. When no frequency satisfies (5)
+
+At such a step put $M=M(I)$. For $U=I$ and $U=I^\circ$, define $\lambda_U$ by
+$$
+                          Z_U(\lambda_U)=5M/4 .                      \tag{6}
+$$
+Both definitions use the same $M$. In either case the total mass in $\mathcal B$ of frequencies with $E_U\le E_*$ is at most $M$, by failure of (5). Hence, with $C_r=\log(2r)+8$,
+$$
+        Z_U(C_r d)\le M+\alpha/100+e^{-C_r d E_*}<5M/4.
+$$
+By (4) and monotonicity the roots exist in $(1/2,C_r d)$. Continuity follows by absolute convergence, and there is strict decrease since some positive mass has positive energy. We have
+$$
+               \lambda=\lambda_I\le\lambda'=\lambda_{I^\circ}.
+$$
+At either root, the weight $\nu(k)e^{-\lambda_U E_U(k)}$ on $k\in\mathcal B$ with $E_U(k)>E_*$ totals **at least $M/5$**, by (2).
+
+If $\lambda'>2\lambda$, perform just a trim. Otherwise delete one position as specified in Sections 5 and 6.
+
+### The number of steps consisting only of a trim
+
+Consider consecutive occurrences of Section 4, ignoring intervening operations of Section 3. Denote their inputs by $I,J$, and their first roots by $\lambda,\lambda_J$. At the first occurrence take $U=I^\circ$ if we just trim, or $U=I$ if we delete one position. Write $\mu=\lambda_U$. Then $J\subseteq U$ and
+$$
+                       M(J)\lambda_J\ge M(I)\mu .                    \tag{7}
+$$
+This is immediate for $\lambda_J\ge\mu$. Otherwise use the probability weights proportional to $\nu(k)e^{-\mu E_U(k)}$ at the root for $U$. Their expected energy is at least $E_*/8$ by the $M/5$ bound. Jensen's inequality gives
+$$
+   \frac{5M(J)}4=Z_J(\lambda_J)\ge Z_U(\lambda_J)
+       \ge \frac{5M(I)}4\exp\big((\mu-\lambda_J)E_*/8\big)
+       \ge \frac{5M(I)}4\,\frac{\mu}{\lambda_J}.
+$$
+The last step uses $\lambda_J\ge1/2$ and $E_*\ge16$.
+
+The quantity on the left of (7) therefore never decreases between these steps and more than doubles across a trim-only step. It lies between $\alpha/2$ and $C_r d$. There are $O_r(d)$ such trims, including a possible final one.
+
+## 5. Locating a single deletion
+
+Here (5) fails and $\lambda'\le2\lambda$. Put $C=I^\circ$. We will choose a position to delete from $I$. The essential point is that one probability distribution works for many possible sets of positions at once.
+
+For $A\subseteq\{0,\ldots,v-1\}$ write
+$$
+                   N_H(A)=\{j:|j-a|\le H\text{ for some }a\in A\}
+$$
+within the original set of positions. Call $A$ adequate for $C$ if $|A|\le KL$ and there are $L$ subsets $A_i\subseteq A\cap C$ with the following properties.
+
+- The sets $W_i=\bigcup_{a\in A_i}\{a,\ldots,a+H\}$ are pairwise disjoint between different $i$. They lie in $I$ by definition of $C$.
+- For each $j\in C\setminus N_H(A)$ and each $i$, the point $x_j$ is within $\delta$ in torus sup distance of some sum $\sum_{a\in A_i}\sigma_a x_a$, $\sigma_a\in\{-1,0,1\}$.
+
+Section 6 will supply such sets. Take a random $k$ from
+$$
+                k\in\mathcal B,\qquad E_I(k)>E_*
+$$
+with weights $\nu(k)e^{-\lambda E_I(k)}$. Then choose $j\in I$ with conditional probabilities $w_j(k)/E_I(k)$.
+
+**Claim.** For every adequate $A$,
+$$
+                      \Pr(j\in N_H(A))\ge 1/1024.                   \tag{8}
+$$
+
+Fix $A$ and associated sets $A_i$. Put $\gamma=1/512$. We bound the weight of those $k$ for which
+$$
+                   E_{I\cap N_H(A)}(k)\le \gamma E_I(k).             \tag{9}
+$$
+Work within a shell $y<E_I(k)\le 2y$, for $y=2^q E_*$, $q\ge0$ an integer. Some $i$ has $E_{W_i}(k)\le2y/L$ by disjointness. For this $i$, record the centered representatives $z_j(k)\in[-1/2,1/2)$ only through their **integer carries**
+$$
+              c_j(k)=a_j z_j(k)-z_{j+1}(k),
+       \quad j\in\bigcup_{a\in A_i}\{a,\ldots,a+H-1\}.
+$$
+Use each edge once. A nonzero carry requires $|z_j(k)|\ge1/(2b)$ and hence $w_j(k)\ge1/b^2$. There are at most $2b^2y/L$ nonzero carries. A carry has magnitude at most $b$. Listing the chosen $i$ and then the positions and values of nonzero carries, in order and padded by a blank symbol, uses at most
+$$
+                  L ((2b+3)v)^{2b^2y/L}\le L e^{y/8}               \tag{10}
+$$
+possible records. If several $i$ work, take the first.
+
+Suppose $k,k_0$ in this shell satisfy (9) and give the same record. On each interval starting at $a\in A_i$ the differences of their centered representatives are multiplied by $a_j$ without any additive term. The difference at the end has magnitude at most one. Working back $H$ steps proves
+$$
+                 \|(k-k_0)\cdot x_a\|\le 2^{-H}.
+$$
+For $j\in C\setminus N_H(A)$ use the signed approximation from adequacy and $\|k-k_0\|_1\le2Bd$ in the ordinary vector norm. This gives
+$$
+                 \|(k-k_0)\cdot x_j\|\le v2^{-H}+2Bd\delta
+                       \le 1/(100v).
+$$
+On $C\cap N_H(A)$ use $w_j(k-k_0)\le2w_j(k)+2w_j(k_0)$ from the sine subtraction formula. Therefore
+$$
+               E_C(k-k_0)\le\frac{\pi^2}{10^4 v}+8\gamma y
+                              \le y/16.                             \tag{11}
+$$
+
+Take one representative $k_0$ per nonempty record class. The shift inequality (3) at $\lambda'$ and (11) bound the $\nu$-mass of that class by
+$$
+                e^{\lambda' y/16} Z_C(\lambda')
+                      \le (5M/4) e^{\lambda y/8}.
+$$
+After restoring the weights $e^{-\lambda E_I(k)}$ and summing (10), the total in the shell subject to (9) is at most
+$$
+                (5M/4)L e^{y/8-7\lambda y/8}
+                       \le (5M/4)L e^{-5y/16}.
+$$
+Summing over all shells gives less than $M/10$. Indeed $e^{-5E_*/16}=(100L)^{-10}$ and $2^q\ge q+1$. The original weight was at least $M/5$. Thus with probability at least $1/2$ the conditional chance of choosing a position in $N_H(A)$ exceeds $\gamma$. This proves (8).
+
+## 6. A single set for all the nested inputs
+
+The sets $C=I^\circ$ at the one-position steps are nested, even when other operations intervene. We need two facts. First, for **any** such nested list there exists an $A$ adequate for the entire list. Second, we can use this fact to choose the deletions without any knowledge of the future.
+
+### Construction after a nested list is given
+
+Order positions by last appearance in $C$, latest first. Omit positions never present and break ties arbitrarily. Every $C$ is an initial segment of this order.
+
+Scan the positions and keep a position when adding its point to the kept list leaves all subset sums pairwise at sup distance greater than $\delta$. This selects at most $K$ points, since their distinct subset sums are separated and there are at most $\lceil1/\delta\rceil^d$ boxes of side at most $\delta$ in a partition of the torus. If a point is skipped, two subset sums would be within $\delta$ of each other. Exactly one uses the new point, so it is within $\delta$ of a signed sum of earlier kept points.
+
+Repeat for $L$ layers, each time ignoring all positions at distance at most $H$ from any previously kept position in a **previous layer**. Use the same order throughout. Let $A$ be the union of the kept positions. For any $C$ take $A_i$ to be the positions kept in layer $i$ that belong to $C$. The sets $W_i$ are disjoint across layers. Any $j\in C\setminus N_H(A)$ was considered and skipped in every layer. Its approximations use only earlier positions in that layer, all belonging to $C$. This proves adequacy simultaneously.
+
+### Choosing deletions in forward order
+
+Give every subset $A$ of at most $KL$ positions initial weight one. At each one-position step discard candidates inadequate for the current $C$. Choose $j\in I$ maximizing the total remaining weight of candidates with $j\in N_H(A)$. Delete $j$ from $I$ and halve the weight of every candidate hit in this way. This rule is finite and uses only data already available.
+
+By (8) the maximizing $j$ hits at least a $1/1024$ fraction of the remaining weight, by averaging against the one distribution there. Thus each such step reduces total weight by a factor at most $1-1/2048$, counting also the candidates just discarded. The initial total is at most $(v+1)^{KL}$ by listing positions with padding.
+
+For the nested inputs actually encountered, the construction above supplies at least one candidate never discarded. All deleted positions are distinct. Its weight can therefore be halved at most $|N_H(A)|\le(2H+1)KL$ times. If $n_1$ positions have been removed by these steps, we get
+$$
+          2^{-(2H+1)KL}\le(v+1)^{KL}(1-1/2048)^{n_1}.
+$$
+In particular
+$$
+               n_1\ll KL\big(H+\log(2v)\big)
+                      \ll_{b,r} d\log^3(2v).                        \tag{12}
+$$
+The argument applies to each finite initial part of the process. It also shows that the candidates cannot all have been discarded at any step.
+
+## 7. Counting every deleted position
+
+We summarize the rule so the priority of the cases is unambiguous.
+
+| Condition | Operation |
+|---|---|
+| Some $k$ satisfies (5) | Use Case A or B of Section 3 for that $k$ |
+| Otherwise, $\lambda'>2\lambda$ | Trim once |
+| Otherwise | Delete the single position specified in Section 6 |
+
+Each step strictly reduces the size of $I$ whenever $|I|\ge D$. For the last count write $u=\log(2v)$. There are $O_{b,r}(du^3)$ individual deletions capable of splitting runs, by (12) and the $O_r(d)$ Case A operations each deleting at most $b^2 E_*$ individual positions. Count a new run only at the start or upon a split into two. An interval shortened at one end remains the same run. Thus the total number of runs ever created, and in particular the number present at any one time, is $O_{b,r}(du^3)$.
+
+- There are $O_r(d)$ trims including both trims in Case A. Each costs at most $H=O_{b,r}(u)$ positions per current run. The total is $O_{b,r}(d^2 u^4)$.
+- Short runs discarded in Case B disappear entirely, costing at most $H$ times the total number of runs ever created.
+- The total cost in long runs in Case B is at most $R(H+1)b^2m^2 E_*=O_{b,r}(d^{3/2}u^3)$.
+- Fewer than $D=O_r(d)$ positions remain at termination.
+
+Together with the individual deletions, these estimates give $v\ll_{b,r}d^2\log^4(2v)$. To remove $v$ from the logarithm, first use $\log^4(2v)\ll v^{1/2}$ to get $v\ll_{b,r}d^4$. Substitution gives (1).
+
+## 8. Cost at cuts
+
+### The finite exponent
+
+For the [three versions](RETURNS.md#real-coordinates-and-test-moduli) of the extreme-digit problem, the theorem gives
+$$
+   \boxed{\displaystyle
+     \frac{\sqrt v}{\log^2(2v)}\ll_s D_s(v)\le G_s(v)\le E_s(v)\ll_s\sqrt v.}
+$$
+Indeed apply (1) to any real coordinates detecting the $0,1$ words at radius $1/s$, with $b=r=s$. For grid multipliers one uses $x_{0,i}=(s-1)u_i/s^v$. A strict return misses the entire closed target, hence also the half-open target. The upper bound is the [tree construction](TREE.md#1-a-tree-of-positive-sums). In particular
+$$
+                  \lim_{v\to\infty}\frac{\log E_s(v)}{\log v}=\frac12,
+$$
+and likewise for $D_s,G_s$. The proof identifies the exponent, leaving the logarithmic gap.
+
+### The surplus exponent
+
+Let $s=p^a\ge3$ be a prime power. Take a recognizing set with a sequence of [cuts](CUTS.md) $P_0<P_1<\cdots$, and write $e_j$ for the number of tests in $(P_{j-1},P_j]$ outside the chain $P_j,P_j/s,\ldots$. Then
+$$
+   \operatorname{ord}_p P_n\ll n+\sum_{j=1}^n e_j^2\log^4(2+e_j),
+    \qquad
+    N(P_n)\ll n\left(n+\sum_{j=1}^n e_j^2\log^4(2+e_j)\right).      \tag{13}
+$$
+Constants here may depend on the schedule, the cuts and the base. In fact, if $v$ is the largest integer with $P_{j-1}s^v\mid P_j$, the [cut obstruction](RETURNS.md#consequences-for-cost-at-cuts) gives $E_s(v)\le e_j$ for all sufficiently late blocks with $v>0$. Apply (1) directly to the $e_j$ coordinates. The increase in the valuation is less than $a(v+1)$. This proves the first bound in (13). There are at most $1+\lfloor\operatorname{ord}_p P_n/a\rfloor$ main-chain tests in each block up to $P_n$, proving the second.
+
+Two consequences follow.
+
+**A square-root law under a weaker hypothesis.** If $\sum_{j\le n}e_j^2\log^4(2+e_j)=O(n)$, then $N(P_n)=O(n^2)$ and
+$$
+                   N(X)-\log_s X=\Omega(\sqrt{\log X}).
+$$
+The [square-root schedule](CUTS.md#4-a-construction-attaining-the-rate) attains this order.
+
+**A cube-root exponent under a first moment bound.** If $\sum_{j\le n}e_j=O(n)$, then $N(P_n)=O(n^3\log^4(2n))$ since $\sum e_j^2\le(\sum e_j)^2$. Hence
+$$
+       \boxed{\displaystyle
+              N(X)-\log_s X=\Omega\left(
+                \frac{(\log X)^{1/3}}{(\log\log X)^{4/3}}\right).}      \tag{14}
+$$
+The [tree construction](TREE.md#5-cost-at-every-scale) satisfies this same first moment bound and achieves surplus $\Theta_s((\log X)^{1/3})$. In particular no exponent below $1/3$ works in this class.
+
+For both deductions, $P_n\ge2^n$ and the polynomial bound on $N(P_n)$ imply reciprocal summability by grouping tests in blocks. At $P_n\le X<P_{n+1}$, the [cut inequality](CUTS.md#1-what-happens-at-a-cut) now gives
+$$
+          N(X)-\log_s X\ge n\log_s\!\frac{s}{s-1}-O(1),
+          \qquad \log_s X\le N(P_{n+1})+O(1).
+$$
+Inverting the preceding polynomial estimates proves both assertions. For (14) one may assume $n\le\log X$, since the other case already gives more.
+
+### Scope and verification
+
+This is a written proof. The [two-sided Lean theorem](TwoPrimeWindows/TreeLower.lean) is for the constructed schedule. The [formal cut inequality](TwoPrimeWindows/CostCuts.lean) supplies one input to the application. The near-quadratic Fourier and counting argument on this page is separate. The unrestricted surplus, the logarithmic gap in (1) and the logarithmic gap in (14) remain open here.
