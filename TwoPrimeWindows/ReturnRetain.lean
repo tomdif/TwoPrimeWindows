@@ -63,13 +63,15 @@ lemma Orbit.carry_free {a : ℕ} (o : Orbit x b)
     norm_num
   simpa only [dot_zero_left,hz,sub_zero,circleDist] using hl
 
-theorem Adequate.omitted (a : Adequate (Approx x δ) H L A (trim H I))
+theorem omitted_phase {f : ℕ → Finset ℕ}
+    (hf : ∀ i < L, f i ⊆ A ∩ trim H J)
+    (hd : ∀ i < L, ∀ l < i, ∀ a ∈ f i, ∀ b ∈ f l, a+H < b ∨ b+H < a)
+    (hcover : ∀ j ∈ U, ∀ i < L, Approx x δ (f i) j)
     (o : Orbit x b) (m : Models S x B) (p : Precision d B H v δ)
     (ha : A.card ≤ v) (hl : 0 < L) (hk : k ∈ S.modes)
-    (he : (b:ℝ)^2 * S.energy (retain H I A) k < L) :
-    ∀ j ∈ I \ retain H I A, circleDist (dot k (x j)) ≤ 1/(100*v:ℝ) := by
-  obtain ⟨f,hf,hd,hcover⟩ := a
-  obtain ⟨i,hi,hu⟩ := low_layer S hl (fun l h => (hf l h).trans (trim_retain ..)) hd k
+    (he : (b:ℝ)^2 * S.energy J k < L) :
+    ∀ j ∈ U, circleDist (dot k (x j)) ≤ 1/(100*v:ℝ) := by
+  obtain ⟨i,hi,hu⟩ := low_layer S hl hf hd k
   have h0 (j : ℕ) (hj : j ∈ edges H (f i)) : o.carry k j = 0 := by
     by_contra hn
     have hs := o.jump_energy hn m
@@ -80,12 +82,22 @@ theorem Adequate.omitted (a : Adequate (Approx x δ) H L A (trim H I))
     have h₂ := mul_le_mul_of_nonneg_left hu (sq_nonneg (b:ℝ))
     linarith only [h₁,h₂,he]
   intro j hj
-  obtain ⟨hj,hj'⟩ := outside_retain hj
   have hcard := (card_le_card ((hf i hi).trans inter_subset_left)).trans ha
   have hbox : ∀ l, |(k l:ℝ)| ≤ 2*B :=
     fun l => (m.box k hk l).trans (by linarith only [Nat.cast_nonneg (α:=ℝ) B])
-  exact ((hcover j hj hj' i hi).project hcard hbox (by positivity)
+  exact ((hcover j hj i hi).project hcard hbox (by positivity)
     (fun _ hm => o.carry_free h0 hm)).trans p.close
+
+theorem Adequate.omitted (a : Adequate (Approx x δ) H L A (trim H I))
+    (o : Orbit x b) (m : Models S x B) (p : Precision d B H v δ)
+    (ha : A.card ≤ v) (hl : 0 < L) (hk : k ∈ S.modes)
+    (he : (b:ℝ)^2 * S.energy (retain H I A) k < L) :
+    ∀ j ∈ I \ retain H I A, circleDist (dot k (x j)) ≤ 1/(100*v:ℝ) := by
+  obtain ⟨f,hf,hd,hcover⟩ := a
+  refine omitted_phase (fun l h => (hf l h).trans (trim_retain ..)) hd ?_ o m p ha hl hk he
+  intro j hj
+  obtain ⟨hj,hj'⟩ := outside_retain hj
+  exact hcover j hj hj'
 
 /-- If all phases are small on a few runs, even a bounded integer
 linear combination of them is small. -/

@@ -131,18 +131,22 @@ lemma State.runs (s : p.State x K N W I n a l g) (h : p.Valid d b)
   rw [Budget.runs,Nat.succ_mul]
   omega
 
+lemma State.cost_le (s : p.State x K N W I n a l g) (h : p.Valid d b)
+    (c : p.Coverage x K N W) :
+    p.cost d n a l g ≤ p.cost d p.R p.T (2*p.D+1) (p.singles d) := by
+  have hn := s.sparse.total.le
+  have ha := s.sparse.rare.le
+  have hg := s.singles h c
+  have hl := s.trims.limit
+  unfold cost
+  gcongr
+
 /-- The trimmed-set accounting controls actual deletions at every
 prefix of the process, including the last step. -/
 theorem State.trimmed (s : p.State x K N W I n a l g) (h : p.Valid d b)
     (c : p.Coverage x K N W) :
     (range N \ trim p.H I).card + p.D ≤ p.bound d := by
-  have hm : p.cost d n a l g ≤ p.cost d p.R p.T (2*p.D+1) (p.singles d) := by
-    have hn := s.sparse.total.le
-    have ha := s.sparse.rare.le
-    have hg := s.singles h c
-    have hl := s.trims.limit
-    unfold cost
-    gcongr
+  have hm := s.cost_le h c
   rw [card_sdiff_of_subset ((trim_sub ..).trans s.inside),card_range,bound]
   have := s.paid
   omega
@@ -152,16 +156,28 @@ theorem State.deletions (s : p.State x K N W I n a l g) (h : p.Valid d b)
   exact (Nat.add_le_add_right (card_le_card
     (sdiff_subset_sdiff subset_rfl (trim_sub p.H I))) _).trans (s.trimmed h c)
 
-/-- A strictly smaller input with the accounting invariant. -/
-def Reduces (p : Budget) (x : ℕ → Fin d → ℝ) (K : Kernel d) (N : ℕ) (W I : Finset ℕ) :=
-  ∃ J : Finset ℕ, J.card < I.card ∧ ∃ n a l g, p.State x K N W J n a l g
+/-- A strict reduction pays for all lost trimmed positions, even
+if the input had already accumulated slack. -/
+def Reduces (p : Budget) (x : ℕ → Fin d → ℝ) (K : Kernel d) (N : ℕ)
+    (W I : Finset ℕ) (spent : ℕ) :=
+  ∃ J ⊆ I, J.card < I.card ∧ ∃ n a l g, p.State x K N W J n a l g ∧
+    (trim p.H I).card + spent ≤ (trim p.H J).card + p.cost d n a l g
+
+lemma State.reduce (s : p.State x K N W I n a l g) {J : Finset ℕ} {n' a' l' g' : ℕ}
+    (hj : J ⊆ I) (hc : J.card < I.card)
+    (hs : Sparse x p.B p.H p.m p.R p.T p.ε J n' a')
+    (ht : TrimCount K x p.D p.E J l') (hg : SingleCount x p.δ W p.H p.u p.L J g')
+    (he : (ends J).card ≤ 1+g'+a'*p.U)
+    (hh : (trim p.H I).card + p.cost d n a l g ≤
+      (trim p.H J).card + p.cost d n' a' l' g') :
+    p.Reduces x K N W I (p.cost d n a l g) :=
+  ⟨J,hj,hc,n',a',l',g',⟨hj.trans s.inside,hs,ht,hg,he,by have := s.paid; omega⟩,hh⟩
 
 theorem State.first (s : p.State x K N W I n a l g) (h : p.Valid d b)
     (c : p.Coverage x K N W) (o : Orbit x b) (hs : K.Supported p.B)
     {k : Frequency d} (hk : k ∈ K.modes)
     (he : (K.spectrum x).energy (trim p.H I) k ≤ p.E)
-    (hw : 1/8 < variation x I k) : p.Reduces x K N W I := by
-  have h₀ := s.paid
+    (hw : 1/8 < variation x I k) : p.Reduces x K N W I (p.cost d n a l g) := by
   have he' := s.endpoints
   have hw' := c.peak s.inside (s.deletions h c) hw
   by_cases h₁ : ∃ j ∈ I, p.ε ≤ circleDist (dot k (x j)) ∧
@@ -169,19 +185,18 @@ theorem State.first (s : p.State x K N W I n a l g) (h : p.Valid d b)
   · obtain ⟨j,hj,hl,hu⟩ := h₁
     obtain ⟨J,hJ,hc,hd,ht,h'⟩ := s.sparse.moderate_peak h.sparse o (K.models hs x)
       h.length hk he hw' hj hl hu
-    refine ⟨J,hc,n+1,a+1,l,g,hJ.trans s.inside,h',s.trims.mono hJ,s.single.mono hJ,?_,?_⟩
+    refine s.reduce hJ hc h' (s.trims.mono hJ) (s.single.mono hJ) ?_ ?_
     · rw [Nat.succ_mul]
       omega
     · have := Nat.mul_le_mul_left (2*p.H) (s.runs h c)
-      unfold cost at h₀ ⊢
+      unfold cost
       rw [Nat.succ_mul n,Nat.succ_mul a]
       omega
   push Not at h₁
   obtain ⟨J,hJ,hc,hd,ht,h'⟩ := s.sparse.persistent_peak h.sparse o (K.models hs x)
     hk he hw' h₁
-  refine ⟨J,hc,n+1,a,l,g,hJ.trans s.inside,h',s.trims.mono hJ,s.single.mono hJ,
-    hd.trans he',?_⟩
-  unfold cost at h₀ ⊢
+  refine s.reduce hJ hc h' (s.trims.mono hJ) (s.single.mono hJ) (hd.trans he') ?_
+  unfold cost
   rw [Nat.succ_mul n]
   omega
 
@@ -193,7 +208,7 @@ lemma erase_count {j : ℕ} (hj : j ∈ I) : (I \ I.erase j).card = 1 := by
 theorem State.regular (s : p.State x K N W I n a l g) (h : p.Valid d b)
     (c : p.Coverage x K N W)
     (hr : (K.spectrum x).Regular I (trim p.H I) p.D (K.reserve x I) p.E) :
-    p.Reduces x K N W I := by
+    p.Reduces x K N W I (p.cost d n a l g) := by
   obtain ⟨t,ht,hs₁⟩ := hr.exponent hr.sub subset_rfl
   obtain ⟨q,_,hs₂⟩ := hr.exponent subset_rfl hr.sub
   have hne : I.Nonempty := by
@@ -205,33 +220,30 @@ theorem State.regular (s : p.State x K N W I n a l g) (h : p.Valid d b)
     simp [Spectrum.high,Spectrum.energy,not_lt.mpr he] at hy
     linarith only [hy,hm]
   have he := s.endpoints
-  have h₀ := s.paid
   rcases le_or_gt (4*t) q with hq|hq
-  · refine ⟨trim p.H I,trim_strict h.length hne,
-      n,a,l+1,g,hr.sub.trans s.inside,s.sparse.mono hr.sub,
-      s.trims.advance hr hs₁ ht hs₂ hq,s.single.mono hr.sub,(ends_trim ..).trans he,?_⟩
+  · refine s.reduce hr.sub (trim_strict h.length hne) (s.sparse.mono hr.sub)
+      (s.trims.advance hr hs₁ ht hs₂ hq) (s.single.mono hr.sub) ((ends_trim ..).trans he) ?_
     have hh := (trim_twice p.H I).trans (Nat.add_le_add_left
       (Nat.mul_le_mul_left p.H (Nat.le_of_add_right_le (s.runs h c))) _)
-    unfold cost at h₀ ⊢
+    unfold cost
     rw [Nat.succ_mul l]
     omega
   obtain ⟨j,hj,ha⟩ := s.single.advance_of_hits
     (c.hits s.inside (s.deletions h c) hr hs₁ hs₂ hq)
   have hj' := erase_subset j I
-  refine ⟨I.erase j,card_erase_lt_of_mem hj,n,a,l,g+1,hj'.trans s.inside,
-    s.sparse.mono hj',s.trims.mono hj',ha,?_,?_⟩
+  refine s.reduce hj' (card_erase_lt_of_mem hj) (s.sparse.mono hj') (s.trims.mono hj') ha ?_ ?_
   · have hh := ends_remove hj'
     rw [erase_count hj] at hh
     omega
   · have hh := trim_remove p.H hj'
     rw [erase_count hj,mul_one] at hh
-    unfold cost at h₀ ⊢
+    unfold cost
     rw [Nat.succ_mul g]
     omega
 
 theorem State.step (s : p.State x K N W I n a l g) (h : p.Valid d b)
     (c : p.Coverage x K N W) (o : Orbit x b) (hs : K.Supported p.B) (hl : K.Localized p.D r)
-    (ha : 6*K.reserve x I/5 ≤ (K.spectrum x).score I 1) : p.Reduces x K N W I := by
+    (ha : 6*K.reserve x I/5 ≤ (K.spectrum x).score I 1) : p.Reduces x K N W I (p.cost d n a l g) := by
   by_cases hw : ∀ k ∈ K.modes, (K.spectrum x).energy (trim p.H I) k ≤ p.E →
       variation x I k ≤ 1/8
   · exact s.regular h c (Kernel.regular_of_score hl (trim_sub ..) h.threshold hw ha)
@@ -249,9 +261,9 @@ theorem stable (h : p.Valid d b) (c : p.Coverage x K N W) (o : Orbit x b)
   have h0 : ∃ z, F z := ⟨N,range N,card_range _,0,0,0,0,start h hl⟩
   obtain ⟨I,hi,n,a,l,g,s⟩ := Nat.find_spec h0
   refine ⟨I,s.inside,s.trimmed h c,?_⟩
-  have hn : ¬ p.Reduces x K N W I := by
-    rintro ⟨J,hj,hJ⟩
-    exact Nat.find_min h0 (hj.trans_eq hi) ⟨J,rfl,hJ⟩
+  have hn : ¬ p.Reduces x K N W I (p.cost d n a l g) := by
+    rintro ⟨J,_,hj,n',a',l',g',hJ,_⟩
+    exact Nat.find_min h0 (hj.trans_eq hi) ⟨J,rfl,n',a',l',g',hJ⟩
   exact lt_of_not_ge (fun hh => hn (s.step h c o hs hl hh))
 
 /-- The score forces a large proportion of returning subsets. -/

@@ -19,6 +19,7 @@ public import TwoPrimeWindows.ReturnDensity
 public import TwoPrimeWindows.ReturnCompletion
 public import TwoPrimeWindows.CircleSharp
 public import TwoPrimeWindows.ReturnInfinite
+public import TwoPrimeWindows.ReturnPrefixes
 
 /-!
 # Two-prime windows
@@ -229,3 +230,13 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Returns.lasting_controls
 #print axioms TwoPrimeWindows.Returns.infinite_completions
 #print axioms TwoPrimeWindows.Returns.infinite_completion
+
+#print axioms TwoPrimeWindows.Returns.Orbit.capture_all
+#print axioms TwoPrimeWindows.Returns.Budget.Capacity.cover_all
+#print axioms TwoPrimeWindows.Returns.Budget.stable_prefixes
+#print axioms TwoPrimeWindows.Returns.Budget.certify_prefixes
+#print axioms TwoPrimeWindows.Returns.frequent_restrictions
+#print axioms TwoPrimeWindows.Returns.prefix_certificates
+#print axioms TwoPrimeWindows.Returns.prefix_controls
+#print axioms TwoPrimeWindows.Returns.prefix_completions
+#print axioms TwoPrimeWindows.Returns.prefix_completion

@@ -26,6 +26,8 @@ $$
                          D=(\lceil\log_2(4r)\rceil+6)d.
 $$
 
+**All lengths at once.** The [prefix theorem](#7-one-finite-set-for-every-prefix) moves one more quantifier. A single finite set works for every length, with only its positions inside the word available.
+
 ### Four consequences of choosing the positions first
 
 1. **Approximation by a sublist.** Set $A=\varnothing$. The subset sums of a single bounded sublist approximate every subset sum of the original list, in any dimension and uniformly in its length.
@@ -200,6 +202,65 @@ In (6) it suffices to test the frequencies of the kernel with $T_U(k)\le1/8$. In
 
 This reasoning also allows arbitrary integer coefficients at positions $j\ge n$ in a finite shift, since those positions contribute zero modulo one to every tested frequency.
 
+## 7. One finite set for every prefix
+
+Can one dispense with padding, even if the length is chosen after the positions?
+
+**Prefix theorem.** For every infinite orbit as in Section 1, there is one finite $P\subseteq\mathbb N$ such that, with $V_n=[0,n)\cap\mathbb Z$,
+$$
+ \boxed{\displaystyle
+ \forall n\ge0,\ \forall C\subseteq V_n,\ \forall A\subseteq V_n\setminus P,\
+ \exists B\subseteq P\cap V_n,\quad |S(A)+S(B)-S(C)|_{\mathbb T}<1/r .} \tag{9}
+$$
+The bound is twice the explicit size bound in Section 4, still $O_{b,r}(d^2\log^4(2d))$. For each $n$, there is a free subset $J_n\subseteq P\cap V_n$ with the count (7) at that length. In particular the tree examples again force the power two.
+
+This prescribes the positions in advance. The word $B$ may depend on the target and the entire exterior word at length $n$. It can change when the word is extended. The theorem does not require an irrevocable choice of the bit at time $j$.
+
+### A common universe for all prefixes
+
+First fix a horizon $N$. In [the capture argument](DENSITY.md#2-capturing-low-energy-frequencies), take the set of all positions $j<N$ for which **some** frequency $k$ in the box has
+$$
+                   E_{V_{j+1}}(k)\le Y,\qquad t_j(k)>\tau .
+$$
+The energy restriction is only imposed up to the position being tested. In each packing step take the *last* remaining position $j$ and a witnessing $k$. Every remaining position belongs to $V_{j+1}$, so removing those with $t_i(k)\ge\eta$ has the same cost as before. The packing proof still applies because later witnesses lie outside all earlier removals. Thus the set has the original polynomial size bound. Call it $W$.
+
+For any $n\le N$, if $E_{V_n}(k)\le Y$, all phases outside $W$ in that prefix are at most $\tau$, by monotonicity of energy. Their total energy is small by the same run estimate. The common set $W$ lets the history of the one-position steps use a single alphabet throughout the next argument.
+
+### Work from the longest word down
+
+At length $n$, keep the current set $I\subseteq V_n$, its trim $I^\circ$ and the counters in the [deletion proof](DENSITY.md#3-conditional-probability-and-sparse-operations). Write $c$ for the cost charged by these counters, so $H+D+c\le F_0$. Keep a set $G$ of positions lost in paid steps. It is allowed to contain positions beyond the current prefix. Maintain
+$$
+ \begin{aligned}
+ V_n\setminus G&\subseteq I,&
+ V_{\max(n-H,0)}\setminus G&\subseteq I^\circ,\\
+ |G|+|I|&\le H+|I^\circ|+2c .
+ \end{aligned}                                                        \tag{10}
+$$
+Start with $n=N$, $I=V_N$, $G=\varnothing$, $c=0$.
+
+* **Paid step.** While $Z_I\ge6M_I/5$, the proof of (2) supplies a strict reduction $I'\subsetneq I$. Each step pays $c'-c\ge |I^\circ|-|(I')^\circ|$. Add both $I\setminus I'$ and $I^\circ\setminus (I')^\circ$ to $G$. The left side of the size inequality increases by at most $|I^\circ|-|(I')^\circ|$. The right side increases by at least that much.
+* **Free step.** Once $Z_I<6M_I/5$, record $I_n=I$. If $n>0$, remove the index $n-1$ from $I$ and decrease $n$ by one. The run count cannot increase. At most one trimmed position can disappear, and only if the removed index was present. The counters restrict to the shorter input and (10) holds with $G,c$ unchanged.
+
+Continue down to length zero. Because $G$ only grows, both inclusions in (10) hold for every recorded $I_n$ with the final $G$. Also $|G|\le2F_0$. This is the step that bounds the **union** of the costs across all lengths.
+
+### Readout intervals at the edge
+
+The sets $V_n\setminus G$ are nested. Apply the simultaneous layer lemma to them with $2L'$ layers, where $L'=2b^2D+1$. It gives a common set $A_0$ of at most $2duL'$ positions. Set
+$$
+ P=G\cup N_H(A_0),\qquad J_n=I_n\cap P,\qquad U_n=V_n\setminus P=I_n\setminus J_n.
+$$
+Then $|P|\le2F_0+2(2H+1)duL'$.
+
+For a given $n$, a layer can have a start $a$ with $a+H\ge n$. At most one layer has this defect, since starts in different layers are more than $H$ apart. In each consecutive pair of layers, keep one without the defect. Every retained start is in $I_n^\circ$ by (10) and the whole readout lies in $J_n$. Each $j\in U_n$ still has a signed approximation on every retained layer, even if $j$ is the very last index.
+
+There are $L'$ usable layers. The proofs of (4) through (7) now apply at each $n$, with the doubled cost covered by the same precision parameters. This proves (9) up to the fixed horizon.
+
+### Remove the horizon
+
+For each $N$, take a set $P_N$ as just constructed. Among finite sets contained in $P_N$ for arbitrarily large $N$, choose a set $P$ of largest cardinality. Such a size exists by the uniform bound.
+
+Fix $n$. For each of the finitely many $j\in V_n\setminus P$, maximality implies that $P\cup\{j\}\subseteq P_N$ only for bounded $N$. Beyond these bounds take $N\ge n$ with $P\subseteq P_N$. Then $P\cap V_n=P_N\cap V_n$, so every assertion for that length transfers, including the conditional count. This proves (9).
+
 ## Verification guide
 
 | Step | Lean source |
@@ -212,5 +273,8 @@ This reasoning also allows arbitrary integer coefficients at positions $j\ge n$ 
 | The two one-dimensional upper bounds | [CircleCompletion](TwoPrimeWindows/CircleCompletion.lean), `Circle.length_bound` and `Circle.multiplier_bound` |
 | The alternating witness and the exact law (8) | [CircleSharp](TwoPrimeWindows/CircleSharp.lean), `Circle.obstruction` and `Circle.sharp` |
 | A single finite set for all finite words on the infinite orbit | [ReturnInfinite](TwoPrimeWindows/ReturnInfinite.lean), `lasting_controls`, `infinite_completions` and `infinite_completion` |
+| All prefixes use one candidate universe | [ReturnCapture](TwoPrimeWindows/ReturnCapture.lean), `Orbit.capture_all` and [ReturnCapacity](TwoPrimeWindows/ReturnCapacity.lean), `Budget.Capacity.cover_all` |
+| The shared budget (10) and the final readout | [ReturnTrace](TwoPrimeWindows/ReturnTrace.lean), `Budget.stable_prefixes` and [ReturnPrefixLayers](TwoPrimeWindows/ReturnPrefixLayers.lean), `Budget.certify_prefixes` |
+| Compactness and all prefixes (9) | [ReturnPrefixes](TwoPrimeWindows/ReturnPrefixes.lean), `frequent_restrictions`, `prefix_controls`, `prefix_completions` and `prefix_completion` |
 
-The finite theorem (1), the stronger count in (7) the exact scalar law (8) and the infinite completion theorem are machine checked. The probability corollary has a written proof.
+The finite theorem (1), the stronger count (7), the exact scalar law (8) and both infinite completion theorems including (9) are machine checked. The probability corollary has a written proof.

@@ -41,23 +41,27 @@ theorem Fits.correction_bound (p : Fits s d b D B) :
   rw [Nat.succ_mul]
   exact Nat.add_le_add p.wide_paid p.layer_cost
 
-lemma Fits.correction_room (p : Fits s d b D B) :
-    20*b*(1+(wide s d b D B).correctionCost d b) ≤ (wide s d b D B).v := by
+lemma Fits.prefix_room (p : Fits s d b D B) :
+    20*b*(1+2*(wide s d b D B).correctionCost d b) ≤ (wide s d b D B).v := by
   have hx := X_min p.large
   have hh : (wide s d b D B).correctionCost d b ≤ X s ^ 18 := by
     apply p.correction_bound.trans
     rw [show 18=2+16 by decide,pow_add]
     exact Nat.mul_le_mul (le_trans (by decide : 32^4+1 ≤ (4096:ℕ)^2)
       (Nat.pow_le_pow_left hx _)) (length_lt p.large).le
-  have h₁ : 1+(wide s d b D B).correctionCost d b ≤ X s ^ 19 := by
+  have h₁ : 1+2*(wide s d b D B).correctionCost d b ≤ X s ^ 19 := by
     have hp : 0 < X s ^ 18 := Nat.pow_pos (X_pos _)
     rw [pow_succ']
-    apply le_trans _ (Nat.mul_le_mul_right _ (by omega : 2 ≤ X s))
+    apply le_trans _ (Nat.mul_le_mul_right _ (by omega : 3 ≤ X s))
     omega
   apply le_trans _ p.wide_length
   apply (Nat.mul_le_mul (Nat.mul_le_mul (by omega : 20 ≤ X s) p.base_le) h₁).trans
   rw [← pow_succ',← pow_add]
   exact Nat.pow_le_pow_right (X_pos _) (by decide)
+
+lemma Fits.correction_room (p : Fits s d b D B) :
+    20*b*(1+(wide s d b D B).correctionCost d b) ≤ (wide s d b D B).v :=
+  (Nat.mul_le_mul_left _ (by omega)).trans p.prefix_room
 
 end Scale
 
@@ -66,7 +70,7 @@ def correctionBound (b r d : ℕ) := (32^4+1)*returnLength b r d
 
 variable {b d r : ℕ} {x : ℕ → Fin d → ℝ}
 
-theorem certified_positions (hd : 1 ≤ d) (hr : 1 ≤ r) (o : Orbit x b)  :
+theorem certified_positions (hd : 1 ≤ d) (hr : 1 ≤ r) (o : Orbit x b) :
     ∃ M : Finset (Frequency d), ∀ v : ℕ,
     ∃ P ⊆ range v, P.card ≤ correctionBound b r d ∧
       ∃ J ⊆ P, Certificate x M b r (returnDepth r d) J (range v \ P) := by

@@ -103,25 +103,25 @@ end Orbit
 
 variable {R Z Y : ℕ} {W : Finset ℕ}
 
-/-- Pack frequencies while removing every large phase of a witness.
-The number of witnesses is bounded independently of the length. -/
-theorem capture_phases (m : Models S x B)
+/-- It is enough that every nonempty subset has one witness to a
+large phase at low energy on that subset. This allows different
+witnesses to become expensive at different times. -/
+theorem capture_bound (m : Models S x B)
     (hr : 0 < R) (hz : 0 < Z)
     (hb : (2*(R*1*B)+1)^d < (1+1)^R)
-    (ht : 2*((R:ℝ)*(1/Z)) ≤ τ) (V : Finset ℕ) :
-    ∃ W ⊆ V, W.card ≤ R*(Z^2*Y) ∧
-      ∀ k ∈ S.modes, S.energy V k ≤ Y →
-        ∀ j ∈ V \ W, circleDist (dot k (x j)) ≤ τ := by
+    (ht : 2*((R:ℝ)*(1/Z)) ≤ τ) (V : Finset ℕ)
+    (h : ∀ I ⊆ V, I.Nonempty → ∃ k ∈ S.modes, S.energy I k ≤ Y ∧
+      ∃ j ∈ I, τ < circleDist (dot k (x j))) :
+    V.card ≤ R*(Z^2*Y) := by
   classical
   let F := fun c : ℕ => ∃ I ⊆ V, I.card = c ∧ ∃ n < R,
     Packed x B I 1 (1/Z) n ∧ (V \ I).card ≤ n*(Z^2*Y)
   have h0 : ∃ c, F c := ⟨V.card,V,subset_rfl,rfl,0,hr,.start,by simp⟩
   obtain ⟨I,hi,he,n,hn,hp,hc⟩ := Nat.find_spec h0
-  refine ⟨V \ I,sdiff_subset,hc.trans (Nat.mul_le_mul_right _ hn.le),?_⟩
-  intro k hk hy j hj
-  obtain ⟨hj,hw⟩ := mem_sdiff.mp hj
-  have hji : j ∈ I := by_contra fun he => hw (mem_sdiff.mpr ⟨hj,he⟩)
-  by_contra! hh
+  rcases I.eq_empty_or_nonempty with hI|hI
+  · rw [hI,sdiff_empty] at hc
+    exact hc.trans (Nat.mul_le_mul_right _ hn.le)
+  obtain ⟨k,hk,hy,j,hji,hh⟩ := h I hi hI
   let J := I.filter fun l => (Z:ℝ)*circleDist (dot k (x l)) < 1/2
   have hs : J ⊆ I := filter_subset ..
   have ht' (l : ℕ) (hl : l ∈ J) : circleDist (dot k (x l)) ≤ 1/(Z:ℝ) := by
@@ -143,32 +143,77 @@ theorem capture_phases (m : Models S x B)
     by_contra hf
     rw [show n+1=R by omega] at hu
     exact hb.not_ge hu
+  exfalso
   refine Nat.find_min h0 (hlt.trans_eq he) ⟨J,hs.trans hi,rfl,n+1,hn',h',?_⟩
   have hd : (I \ J).card ≤ Z^2*Y := by
-    exact_mod_cast m.remove (m:=Z) (J:=J) ((S.energy_mono hi k).trans hy)
+    exact_mod_cast m.remove (m:=Z) (J:=J) hy
       (fun _ hl hh => mem_filter.mpr ⟨hl,hh⟩)
   rw [card_sdiff_of_subset hi] at hc
   rw [card_sdiff_of_subset hs] at hd
   rw [card_sdiff_of_subset (hs.trans hi),Nat.succ_mul]
   omega
 
+theorem capture_phases (m : Models S x B)
+    (hr : 0 < R) (hz : 0 < Z)
+    (hb : (2*(R*1*B)+1)^d < (1+1)^R)
+    (ht : 2*((R:ℝ)*(1/Z)) ≤ τ) (V : Finset ℕ) :
+    ∃ W ⊆ V, W.card ≤ R*(Z^2*Y) ∧
+      ∀ k ∈ S.modes, S.energy V k ≤ Y →
+        ∀ j ∈ V \ W, circleDist (dot k (x j)) ≤ τ := by
+  classical
+  let W := V.filter fun j => ∃ k ∈ S.modes, S.energy V k ≤ Y ∧ τ < circleDist (dot k (x j))
+  have hw : W ⊆ V := filter_subset ..
+  refine ⟨W,hw,capture_bound m hr hz hb ht W ?_,?_⟩
+  · rintro I hi ⟨j,hj⟩
+    obtain ⟨_,k,hk,he,hh⟩ := mem_filter.mp (hi hj)
+    exact ⟨k,hk,(S.energy_mono (hi.trans hw) k).trans he,j,hj,hh⟩
+  intro k hk he j hj
+  obtain ⟨hj,hn⟩ := mem_sdiff.mp hj
+  exact le_of_not_gt fun hh => hn (mem_filter.mpr ⟨hj,k,hk,he,hh⟩)
+
+/-- One common alphabet captures all prefixes. Choose the latest
+remaining position. Its witness still has low energy on the whole
+remaining set, even if its energy grows later. -/
+theorem capture_prefixes (m : Models S x B)
+    (hr : 0 < R) (hz : 0 < Z)
+    (hb : (2*(R*1*B)+1)^d < (1+1)^R)
+    (ht : 2*((R:ℝ)*(1/Z)) ≤ τ) (N : ℕ) :
+    ∃ W ⊆ range N, W.card ≤ R*(Z^2*Y) ∧
+      ∀ n ≤ N, ∀ k ∈ S.modes, S.energy (range n) k ≤ Y →
+        ∀ j ∈ range n \ W, circleDist (dot k (x j)) ≤ τ := by
+  classical
+  let W := (range N).filter fun j => ∃ k ∈ S.modes,
+    S.energy (range (j+1)) k ≤ Y ∧ τ < circleDist (dot k (x j))
+  refine ⟨W,filter_subset ..,capture_bound m hr hz hb ht W ?_,?_⟩
+  · intro I hi hI
+    let j := I.max' hI
+    have hj := I.max'_mem hI
+    obtain ⟨_,k,hk,he,hh⟩ := mem_filter.mp (hi hj)
+    have hu : I ⊆ range (j+1) :=
+      fun l hl => mem_range.mpr (Nat.lt_succ_of_le (I.le_max' l hl))
+    exact ⟨k,hk,(S.energy_mono hu k).trans he,j,hj,hh⟩
+  intro n hn k hk he j hj
+  obtain ⟨hj,hw⟩ := mem_sdiff.mp hj
+  have hs : range (j+1) ⊆ range n := range_mono (mem_range.mp hj)
+  exact le_of_not_gt fun hh => hw (mem_filter.mpr ⟨range_mono hn hj,k,hk,
+    (S.energy_mono hs k).trans he,hh⟩)
+
 /-- All carries in a low-energy mode are inside W, and outside W
 the total signal of that mode is at most 1/256. -/
 structure Captured (S : Spectrum (Frequency d)) (x : ℕ → Fin d → ℝ)
     (b Y : ℕ) (V W : Finset ℕ) : Prop where
-  sub : W ⊆ V
   small : ∀ k ∈ S.modes, S.energy V k ≤ Y →
     ∀ j ∈ V \ W, 2*(b:ℝ)*circleDist (dot k (x j)) < 1
   tail : ∀ k ∈ S.modes, S.energy V k ≤ Y → S.energy (V \ W) k ≤ 1/256
 
-theorem Orbit.capture (o : Orbit x b) (m : Models S x B)
+theorem Orbit.capture_all (o : Orbit x b) (m : Models S x B)
     (hr : 0 < R) (hz : 0 < Z)
     (hb : (2*(R*1*B)+1)^d < (1+1)^R)
     (ht : 2*((R:ℝ)*(1/Z)) ≤ τ) (hs : 2*(b:ℝ)*τ < 1)
-    (hy : 16*τ*(1+(b:ℝ)^2*Y) ≤ 1/256) (n : ℕ) :
-    ∃ W, W.card ≤ R*(Z^2*Y) ∧ Captured S x b Y (range n) W := by
-  obtain ⟨W,hw,hc,hh⟩ := capture_phases (Y:=Y) m hr hz hb ht (range n)
-  refine ⟨W,hc,hw,?_,?_⟩
+    (hy : 16*τ*(1+(b:ℝ)^2*Y) ≤ 1/256) (N : ℕ) :
+    ∃ W, W.card ≤ R*(Z^2*Y) ∧ ∀ n ≤ N, Captured S x b Y (range n) W := by
+  obtain ⟨W,_,hc,hfull⟩ := capture_prefixes (Y:=Y) m hr hz hb ht N
+  refine ⟨W,hc,fun n hn => ⟨?_,?_⟩⟩ <;> have hh := hfull n hn
   · intro k hk he j hj
     exact (mul_le_mul_of_nonneg_left (hh k hk he j hj) (by positivity)).trans_lt hs
   · intro k hk he
@@ -176,6 +221,15 @@ theorem Orbit.capture (o : Orbit x b) (m : Models S x B)
     apply (o.small_energy m sdiff_subset ht' (hh k hk he)).trans
     apply le_trans _ hy
     gcongr
+
+theorem Orbit.capture (o : Orbit x b) (m : Models S x B)
+    (hr : 0 < R) (hz : 0 < Z)
+    (hb : (2*(R*1*B)+1)^d < (1+1)^R)
+    (ht : 2*((R:ℝ)*(1/Z)) ≤ τ) (hs : 2*(b:ℝ)*τ < 1)
+    (hy : 16*τ*(1+(b:ℝ)^2*Y) ≤ 1/256) (n : ℕ) :
+    ∃ W, W.card ≤ R*(Z^2*Y) ∧ Captured S x b Y (range n) W := by
+  obtain ⟨W,hc,hh⟩ := o.capture_all m hr hz hb ht hs hy n
+  exact ⟨W,hc,hh n le_rfl⟩
 
 end
 end TwoPrimeWindows.Returns

@@ -61,7 +61,7 @@ This lower bound is independent of $v$ and of the starting point. In base three 
 
 **Yes, even before seeing the target.** On the expanding orbit above, there is one set $P$ of $O_{b,r}(d^2\log^4(2d))$ positions such that any binary word can be changed on $P$ alone to approximate the subset sum of any other word, strictly within $1/r$ in every coordinate. The size bound is independent of word length. The quadratic power of $d$ is necessary.
 
-One finite set even works on [the whole infinite orbit](COMPLETION.md#6-the-whole-infinite-orbit), allowing zero padding at the ends of short words. [Lean proof](TwoPrimeWindows/ReturnInfinite.lean)
+**The same finite set works at every length.** For a word of length $v$, only correction positions below $v$ are needed. The successful settings can change as the word grows. [All prefixes](COMPLETION.md#7-one-finite-set-for-every-prefix) · [Lean proof](TwoPrimeWindows/ReturnPrefixes.lean) · [Smaller constant with padding](COMPLETION.md#6-the-whole-infinite-orbit)
 
 For one circle, strict radius $1/3$ and positive length $v$, the exact worst-case minimum over all starting points and multiplier sequences from $2,\ldots,b$ is
 $$

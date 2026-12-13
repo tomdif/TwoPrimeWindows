@@ -49,19 +49,26 @@ theorem Capacity.peak (a : p.Capacity d b Y Z τ) (h : p.Valid d b)
       omega
     exact (mul_le_mul_of_nonneg_right (by exact_mod_cast hh) hc).trans hu
 
-/-- W can be chosen once and retained through all later deletions. -/
+/-- W can be chosen once and retained through all later deletions
+and truncations to shorter prefixes. -/
+theorem Capacity.cover_all (a : p.Capacity d b Y Z τ) (h : p.Valid d b) (o : Orbit x b)
+    (hs : K.Supported p.B) (N : ℕ) :
+    ∃ W, ∀ n ≤ N, p.Coverage x K n W := by
+  obtain ⟨W,hw,hc⟩ := o.capture_all (K.models hs x) h.sparse.binary a.pos
+    h.sparse.bcap a.phase a.small a.tail N
+  have hu := (Nat.add_le_add_right hw _).trans a.alphabet
+  refine ⟨W,fun n hn => ⟨Nat.le_of_add_right_le hu,a.peak h o,?_⟩⟩
+  intro I t q hi he hr ht hq hh
+  have hy : 8*p.a*d+(range n \ I).card ≤ (Y:ℝ) :=
+    le_trans (by gcongr; exact Nat.le_of_add_right_le he) a.energy
+  exact (hc n hn).hits o (K.models hs x) hu hi hy h.precision h.record
+    (by linarith only [h.threshold]) (K.centered x) hr.pos ht hq hh
+
 theorem Capacity.cover (a : p.Capacity d b Y Z τ) (h : p.Valid d b) (o : Orbit x b)
     (hs : K.Supported p.B) (N : ℕ) :
     ∃ W, p.Coverage x K N W := by
-  obtain ⟨W,hw,hc⟩ := o.capture (K.models hs x) h.sparse.binary a.pos
-    h.sparse.bcap a.phase a.small a.tail N
-  have hu := (Nat.add_le_add_right hw _).trans a.alphabet
-  refine ⟨W,Nat.le_of_add_right_le hu,a.peak h o,?_⟩
-  intro I t q hi he hr ht hq hh
-  have hy : 8*p.a*d+(range N \ I).card ≤ (Y:ℝ) :=
-    le_trans (by gcongr; exact Nat.le_of_add_right_le he) a.energy
-  exact hc.hits o (K.models hs x) hu hi hy h.precision h.record
-    (by linarith only [h.threshold]) (K.centered x) hr.pos ht hq hh
+  obtain ⟨W,hc⟩ := a.cover_all h o hs N
+  exact ⟨W,hc N le_rfl⟩
 
 end Budget
 
