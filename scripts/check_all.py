@@ -15,6 +15,7 @@ NAMES = (
     "optimal_sampling",
     "row_information",
     "finite_rectangles",
+    "general_windows",
 )
 
 

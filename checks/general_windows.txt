@@ -1,0 +1,20 @@
+p,r 3 2 side 2 bad 2 pruned 2 cyclic components 2
+p,r 3 3 side 3 bad 10 pruned 2 cyclic components 2
+p,r 3 4 side 5 bad 74 pruned 2 cyclic components 2
+p,r 3 5 side 9 bad 4352 pruned 64 cyclic components 12
+p,r 3 6 side 9 bad 6812 pruned 62 cyclic components 8
+p,r 3 7 side 11 bad 76314 pruned 272 cyclic components 14
+p,r 3 8 side 11 bad 95332 pruned 266 cyclic components 11
+p,r 5 2 side 3 bad 2 pruned 2 cyclic components 2
+p,r 5 3 side 6 bad 318 pruned 6 cyclic components 6
+p,r 5 4 side 6 bad 528 pruned 4 cyclic components 4
+p,r 5 5 side 6 bad 944 pruned 4 cyclic components 4
+p,r 7 2 side 3 bad 2 pruned 2 cyclic components 2
+p,r 7 3 side 8 bad 6708 pruned 6 cyclic components 4
+p,r 7 4 side 8 bad 20986 pruned 4 cyclic components 3
+p,r 11 2 side 3 bad 8 pruned 2 cyclic components 2
+p,r 11 3 side 5 bad 2106 pruned 34 cyclic components 12
+p,r 11 4 side 5 bad 6072 pruned 68 cyclic components 10
+p,r 13 2 side 3 bad 8 pruned 2 cyclic components 2
+p,r 13 3 side 12 bad 91904 pruned 64 cyclic components 8
+two halves, all odd factors tested [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]
