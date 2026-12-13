@@ -1,0 +1,154 @@
+[
+  [
+    "How many tests force an integer?",
+    "OPTIMAL SAMPLING  /  MAIN RESULTS"
+  ],
+  [
+    "What one reading means",
+    "FOUNDATIONS"
+  ],
+  [
+    "A lower bound for every sampling set",
+    "OPTIMAL SAMPLING  /  THEOREM 1"
+  ],
+  [
+    "A block of tests that preserves a residue",
+    "OPTIMAL SAMPLING  /  THEOREM 1"
+  ],
+  [
+    "How to join the blocks",
+    "OPTIMAL SAMPLING  /  THEOREM 1"
+  ],
+  [
+    "The number of distinct moduli",
+    "OPTIMAL SAMPLING  /  THEOREM 1"
+  ],
+  [
+    "Exactly how many choices remain?",
+    "ROW SAMPLING  /  EXACT INFORMATION"
+  ],
+  [
+    "From counting to information rate",
+    "ROW SAMPLING  /  CONSEQUENCES OF THEOREM 2"
+  ],
+  [
+    "The sharp strip threshold",
+    "INTEGER RECOGNITION  /  STRIPS"
+  ],
+  [
+    "A whole binary sequence below the threshold",
+    "INTEGER RECOGNITION  /  SHARPNESS"
+  ],
+  [
+    "Height and gaps for rational inputs",
+    "ROW SAMPLING  /  EFFECTIVE BOUNDS"
+  ],
+  [
+    "The first visit can take twice as long",
+    "ROW SAMPLING  /  SHARP HEIGHT DEPENDENCE"
+  ],
+  [
+    "Counting every initial miss",
+    "ROW SAMPLING  /  THE ENDPOINT ROW"
+  ],
+  [
+    "Seven exceptions and sharp windows",
+    "ARITHMETIC DYNAMICS"
+  ],
+  [
+    "The upper third forces small residues",
+    "THEOREM C  /  A FINITE COVER"
+  ],
+  [
+    "Why there are seven exceptions",
+    "THEOREM C  /  CLASSIFICATION"
+  ],
+  [
+    "Eighteen exceptional residues",
+    "A FINITE VERSION OF THEOREM C"
+  ],
+  [
+    "From missed windows to a finite graph",
+    "THEOREM D  /  DYNAMICS"
+  ],
+  [
+    "The five sharp upper bounds",
+    "THEOREM D  /  UPPER BOUNDS"
+  ],
+  [
+    "How the smaller windows fail",
+    "THEOREM D  /  LOWER BOUNDS"
+  ],
+  [
+    "Counting the tails that fail",
+    "FINITE COUNTS  /  EXACT DECAY"
+  ],
+  [
+    "Many disjoint successful squares",
+    "RECURRENCE  /  MISSING READINGS"
+  ],
+  [
+    "The uniform multiplier problem",
+    "UNIFORM CERTIFICATES  /  EXISTENCE"
+  ],
+  [
+    "A bounded set of scaled errors",
+    "UNIFORM CERTIFICATES  /  CLASSIFICATION"
+  ],
+  [
+    "All multipliers at every square width",
+    "UNIFORM CERTIFICATES  /  FIVE EXAMPLES"
+  ],
+  [
+    "Certifying impossibility for every multiplier",
+    "UNIFORM CERTIFICATES  /  LOWER BOUNDS"
+  ],
+  [
+    "Rational profiles behind a finite miss",
+    "UNIFORM CERTIFICATES  /  RATIONAL PROFILES"
+  ],
+  [
+    "An exact answer for two halves",
+    "RECURRENCE  /  ALL ODD FACTORS"
+  ],
+  [
+    "An algorithm for arbitrary resolution",
+    "RECURRENCE  /  GENERAL DECISION"
+  ],
+  [
+    "One modulus in every dyadic interval",
+    "GLOBAL SAMPLING  /  ONE READING"
+  ],
+  [
+    "Four readings for all three thirds",
+    "GLOBAL SAMPLING  /  SIMULTANEOUS VISITS"
+  ],
+  [
+    "Several targets at one time",
+    "DENSE READINGS  /  A LINEAR BUDGET"
+  ],
+  [
+    "When does a budget give dense tails?",
+    "DENSE READINGS  /  EXACT BUDGET CRITERION"
+  ],
+  [
+    "Avoiding countably many moving targets",
+    "DENSE READINGS  /  THE CONVERSE"
+  ],
+  [
+    "How much can a bounded sampler miss?",
+    "DENSE READINGS  /  CONSEQUENCES"
+  ],
+  [
+    "Proof guide and reproducibility",
+    "READER GUIDE  /  VERIFICATION"
+  ],
+  [
+    "Relation to prior work and open questions",
+    "DISCUSSION  /  SCOPE"
+  ],
+  [
+    "References and provenance",
+    "SOURCES  /  RESEARCH NOTE"
+  ]
+]

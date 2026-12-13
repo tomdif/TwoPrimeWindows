@@ -1,0 +1,1129 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.91in,right=0.91in,top=0.95in,bottom=0.97in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,array,booktabs,xcolor,fontspec}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\newcommand{\ui}{\sffamily}
+\definecolor{ink}{HTML}{112D42}
+\definecolor{teal}{HTML}{00695C}
+\definecolor{lite}{HTML}{EAF5F1}
+\definecolor{shade}{HTML}{F0F4F7}
+\definecolor{brick}{HTML}{973F27}
+\definecolor{quiet}{HTML}{4A6474}
+\definecolor{dark}{HTML}{172C3B}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6.2pt}
+\setlength{\belowdisplayskip}{6.2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.045}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\logg}{\log_2}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\pow}[2]{#1^{\otimes #2}}
+\newcommand{\head}[2]{{\ui\bfseries\color{teal}\fontsize{9.1}{12}\selectfont #1\par}\vspace{1pt}{\bfseries\color{ink}\fontsize{24.5}{28.5}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3.5pt}{\ui\color{ink}\bfseries\fontsize{13.2}{16}\selectfont #1\par}\nobreak\vspace{-1pt}}
+\newcommand{\lead}[1]{{\fontsize{12.1}{16.4}\selectfont\color{ink} #1\par}}
+\newcommand{\itxt}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\limt}[1]{{\color{brick}\bfseries #1}}
+\newcommand{\mono}[1]{{\small\ttfamily #1}}
+\newcommand{\card}[4]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10.5pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength{\parskip}{3.8pt}{\ui\bfseries\color{#2}\fontsize{10}{12}\selectfont #3\par}#4\end{minipage}}\par\endgroup}
+\newcommand{\see}[1]{\par\vfill{\raggedright\hyphenpenalty=10000\color{quiet}\ui\fontsize{9.3}{12.1}\selectfont #1\par}}
+\newcommand{\nextpagechapter}{\newpage}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ZB}{\mathbb Z_B}
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\thm}[2]{\par\noindent{\ui\bfseries\color{teal}#1\enspace}\textbf{#2.}\enspace}
+\newcommand{\proof}{\par\noindent\textit{Proof.}\enspace}
+\newcommand{\qed}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\grid}[1]{\{0,\ldots,#1\}}
+\newcommand{\arc}{(1/3,2/3)}
+\newcommand{\Al}{\alpha}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\midbar}{\;\middle|\;}
+\begin{document}
+\color{dark}
+
+% Page 1
+\head{OPTIMAL SAMPLING  /  MAIN RESULTS}{How many tests force an integer?}
+{\color{teal}\ui\large Optimal sampling, hidden information and sharp recurrence\par}
+
+\lead{Suppose you know a consistent remainder at every modulus. At a chosen modulus \(q\), you may ask just one question. Does the remainder lie strictly between \(q/3\) and \(2q/3\)? How often must you ask to distinguish ordinary integers from all other compatible systems?}
+
+\card{lite}{teal}{THEOREM 1 \quad THE OPTIMAL LEADING CONSTANT}{
+There is an explicit set of moduli \(\mathcal Q\), fixed in advance, for which a compatible system comes from a signed integer exactly when only finitely many answers are yes. The number of tests up to \(X\) is
+\[
+       \boxed{\quad \log_3 X + O\!\left(\sqrt{\log X}\right).\quad}
+\]
+Every set with this recognition property needs at least
+\((1-o(1))\log_3 X\) tests. This lower bound allows arbitrary positive moduli.}
+
+Replace the middle third by \((1/s,1-1/s)\) for any integer \(s\ge3\). The same theorem holds with \(\log_s X\) and an error constant depending on \(s\). The lower bound comes from packing boxes. The construction uses the two possible extreme digits of a base-\(s\) expansion.
+
+\sub{What happens when the tests are fixed?}
+At row \(j\) test \(B^j,2B^j,\ldots,2^L B^j\), with \(B\) even. The critical inequality for recognizing a single integer on these moduli is \(3\cdot2^L>B\). At equality \emph{every} nonzero interior state has exactly two continuations. A stream of one bit per step survives while all middle-third answers remain no. Theorem 2 counts the choices for varying rows.
+
+\sub{Two other exact questions}
+On the full grid \(2^i3^j\), exactly seven compatible pairs miss at least one of the three fixed open thirds. For recurring squares, the optimal side lengths in five examples are \(3,5,6,6,6\). A finite graph decides the general problem.
+
+\see{The results include written proofs, Lean formalizations and reproducible finite computations. The guide on page 36 distinguishes them. Recognition is an eventual property of an infinite sequence. No finite transcript rules out every ordinary integer.}
+\nextpagechapter
+
+% Page 2
+\head{FOUNDATIONS}{What one reading means}
+An integer can be specified through all its remainders. A consistent choice of remainders need not come from a single ordinary integer. We ask what distinguishes these two cases.
+\sub{Compatible systems}
+A profile \(\alpha\in\Zh\) assigns one residue \(r_N\in\{0,\ldots,N-1\}\) to every positive integer \(N\), with \(r_M\equiv r_N\pmod N\) when \(N\mid M\). Call the profile \emph{ordinary} if \(r_N\equiv z\pmod N\) for some single \(z\in\Z\) at every \(N\). Write
+\[
+  t_N(\alpha)=r_N/N\in\T=\R/\Z,\qquad \dist{x}=\min_{k\in\Z}|x-k|.
+\]
+Throughout, an endpoint of an open cell belongs to neither adjacent cell. The basic identity, for positive \(d,N\), is \(d\,t_{dN}(\alpha)=t_N(\alpha)\) in \(\T\).
+
+For \(B=2p\), the inverse limit \(\ZB=\varprojlim_n\Z/B^n\Z\) describes the restriction to the divisors of powers of \(B\). When \(p\) is an odd prime, this is \(\Z_2\times\Z_p\) by the Chinese remainder theorem. A \emph{common rational} is one number \(u/f\), with \(f>0\) coprime to \(B\), representing the entire restricted profile. A common integer has \(f=1\).
+
+\sub{Reading a grid through its corner}
+Put \(x_{i,j}=t_{2^ip^j}(\alpha)\) and \(y_n=x_{n,n}\). If \(0\le i,j\le n\), then
+\[
+           x_{n-i,n-j}=2^ip^j y_n,\qquad B y_{n+1}=y_n\quad\text{in }\T.
+\]
+Writing \(r_{B^{n+1}}=r_{B^n}+d_n B^n\) gives \(y_{n+1}=(y_n+d_n)/B\) in \([0,1)\). Every choice of digits \(0\le d_n<B\) defines such a profile. The digits are read from the least significant end.
+
+\card{shade}{teal}{EXAMPLE \quad WHY THE TWO QUESTIONS DIFFER}{For \(z=3\), the moduli \(12,6,4\) give \(1/4,1/2,3/4\), so all thirds occur. For every signed integer, however, \(\dist{t_N}\le |z|/N\). At large moduli the middle third disappears. A finite collection of readings can always be matched by an integer at the least common multiple.}
+\sub{How to read this note}
+Pages 3--6 prove the sharp leading constant with no input from dynamics. Pages 7--13 treat rows, including the difference between exact endpoint hits and strict misses. The two-prime results start on page 14. The last part, beginning on page 30, asks for more control on where the tests occur or which parts of the circle they visit.
+
+\see{Sections on the whole grid concern all \(i,j\ge0\). Recurrence concerns infinitely many upper corners. The final sections give an eventual test using a single predetermined sequence.}
+\nextpagechapter
+
+% Page 3
+\head{OPTIMAL SAMPLING  /  THEOREM 1}{A lower bound for every sampling set}
+Fix an integer \(s\ge3\). A set \(\mathcal Q\subseteq\Z_{>0}\) \emph{recognizes} if for every global profile \(\alpha\),
+\[
+       \alpha\in\Z\quad\Longleftrightarrow\quad
+       \dist{t_q(\alpha)}\le 1/s
+       \ \text{for all but finitely many }q\in\mathcal Q .
+\]
+Write \(N(X)=\#(\mathcal Q\cap[1,X])\). We first prove that
+\(\liminf_{X\to\infty} N(X)/\log_s X\ge1\).
+\sub{Isolate one ordinary survivor}
+The set \(K\) of profiles satisfying the weak inequality at \emph{every} selected modulus contains zero. It is compact since each condition depends on a finite residue and \(\Zh\) is a closed subspace of a countable product of finite sets. Recognition makes \(K\) countable. It has an isolated point \(a\), by the Baire category theorem applied to the closed singletons of \(K\).
+
+Fix \(Y>s|a|\). Isolation gives an \(M\ge1\) such that a member of \(K\) congruent to \(a\) modulo \(M\) equals \(a\). We may enlarge \(M\) to a multiple of every \(q\le Y\).
+
+\sub{Pack the possible changes to that survivor}
+For \(X>2s|a|\), take \(h=0,M,\ldots,\lfloor X/(2sM)\rfloor M\). In a torus with coordinates \(q\in\mathcal Q\cap(Y,X]\), place at \((h/q)_q\) the translate of the box
+\[
+                 \prod_q [0,\rho_q),\qquad
+                 \rho_q=1/s-|a|/q>0 .
+\]
+If two translates intersect, their nonzero difference \(b=h-h'\) satisfies \(\dist{b/q}<\rho_q\) in each coordinate. Then \(a+b\) still passes those tests. Below the box range it has exactly the residues of \(a\). Above it, \(|a+b|<X/s\). Thus \(a+b\in K\), contradicting isolation. Comparing volumes gives
+\[
+       \left(1+\left\lfloor \frac{X}{2sM}\right\rfloor\right)
+             \prod_{q\in\mathcal Q\cap(Y,X]}\rho_q\ \le\ 1 .            \tag{L}
+\]
+Using \(\rho_q\ge1/s-|a|/Y\), taking logarithms, then letting \(X\) and finally \(Y\) tend to infinity proves the bound. If \(\sum_{q\in\mathcal Q}1/q<\infty\), the product of \(1-s|a|/q\) over \(q>Y\) is positive, yielding \(N(X)\ge\log_s X-O_{\mathcal Q,s}(1)\).\qed
+\see{If the lower limit is below one, the same proof rules out every isolated ordinary member of \(K\). A countable compact set would have such a point. An uncountable compact metric space contains a Cantor set, so continuum many nonordinary profiles pass every test.}
+\nextpagechapter
+
+% Page 4
+\head{OPTIMAL SAMPLING  /  THEOREM 1}{A block that preserves a residue}
+The construction takes a known small representative and makes it survive at a much larger modulus. The ratio of moduli grows nearly as \(s^d\) for \(d\) tests.
+\[
+      D=s^d,\qquad T=1+s+\cdots+s^{d-1}=\frac{D-1}{s-1},
+      \qquad R=T+1 .
+\]
+\thm{Block lemma}{Propagation}Let \(d\ge1\), \(A\ge1\), \(Q=RA\) and \(s^{d-1}\mid Q\). Suppose \(a\) represents the profile at \(A\) and \(|a|<A/D\). If the \(d\) readings at
+\[
+                    Q,\ Q/s,\ \ldots,\ Q/s^{d-1}
+\]
+all have distance at most \(1/s\) from zero, then \(a\) represents the profile at \(Q\).
+
+\proof Let \(y=r_Q/Q\). The readings are \(y,sy,\ldots,s^{d-1}y\) modulo one. Since the open middle is avoided, the first \(d\) base-\(s\) digits can all be chosen from \(0,s-1\). Indeed at each step write \(x=((s-1)e+x')/s\), \(e\in\{0,1\}\), \(0\le x'\le1\). If a remainder is one, continue with ones as remainders. Thus for an integer \(0\le u\le T\) and \(0\le z\le1\),
+\[
+        Dy=(s-1)u+z,\qquad
+        Ry=u+\frac{(s-2)u+Rz}{D}.
+\]
+The numerator \(v=(s-2)u+Rz\) lies between zero and \(D\), since \((s-2)T+R=D\). Compatibility gives \(Ry\equiv a/A\bmod1\). Thus \(v<1\) or \(D-v<1\). In the first case \(v\ge u\), so \(u=0\) and \(Ry=a/A\). In the second \(D-v\ge T-u\), so \(u=T\) and \(Ry=R+a/A\). Either way \(r_Q\equiv a\bmod Q\).\qed
+
+\card{lite}{teal}{EXAMPLE \quad THREE READINGS EXTEND THE MODULUS BY A FACTOR OF FOURTEEN}{
+Take \(s=d=3\), \(A=54\), \(a=1\). Then \(T=13\), \(R=14\) and \(Q=756\). There are fourteen possible residues \(1+54k\) at \(Q\). Of these, only \(1\) avoids the middle third at all of \(756,252,84\).}
+
+\see{Lean proves the full block lemma in \code{RadixBlock.lean}, including the weak inequalities at the endpoints. Its declaration is \code{Radix.propagate}. The initial condition \(|a|<A/D\) is strict.}
+\nextpagechapter
+
+% Page 5
+\head{OPTIMAL SAMPLING  /  THEOREM 1}{How to join the blocks}
+Choose \(c=\lceil\log_2 s\rceil\), \(Q_0=1\). At step \(k\ge1\) let
+\[
+ (w_k,h_k)=
+ \begin{cases}
+ (j+1,ck)&k=2^j,\quad j\ge0,\\
+ (1,c+1)&\text{otherwise}.
+ \end{cases}
+\]
+Set \(A_k=2^c s w_k Q_{k-1}\), \(R_k=1+(s^k-1)/(s-1)\), \(Q_k=R_k A_k\).
+Use the following two finite lists. Their union over \(k\) is \(\mathcal Q\).
+\[
+   \underbrace{A_k/2^i\quad(0\le i\le h_k)}_{\text{join consecutive blocks}}
+   \qquad\qquad
+   \underbrace{Q_k/s^i\quad(0\le i<k)}_{\text{apply the block lemma}} .     \tag{U}
+\]
+All divisions are exact. Indeed \(h_k\le ck\), and \(A_k\) is a multiple of \((2^c s)^k\prod_{i=1}^k w_i\). Each late reading is divisible by any prescribed integer, since \(\prod_{i\le k}w_i=(1+\lfloor\log_2 k\rfloor)!\). In particular the smallest tested modulus in each block tends to infinity.
+
+\sub{The representatives at a join}
+Suppose only finitely many readings enter the open middle. Eventually both endpoint equalities are impossible as well. If an endpoint occurs at \(q\), it has representative \(\pm q/s\). At any multiple of \(sq\) an endpoint would reduce to zero modulo \(q\), a contradiction. Every late test modulus is a multiple of \(sq\).
+
+At two consecutive doubles \(m,2m\), strict avoidance gives representatives differing by a multiple of \(m\) of size \(<3m/s\le m\). Thus the first list has one representative \(a_k\) with
+\[
+                  |a_k|<\frac{A_k}{s\,2^{h_k}} .
+\]
+At a late power of two \(k\), \(2^{h_k}\ge s^k\). We have the smallness required on page 4. The second list therefore transports \(a_k\) from \(A_k\) to \(Q_k\).
+
+\sub{The induction step}
+At every sufficiently late \(k\), \(A_k/2^{h_k}\le (s/2) Q_{k-1}\). This is equality at regular steps and follows at powers of two from \(2w_k\le2^{c(k-1)}\). Once \(a_{k-1}\) represents the profile at \(Q_{k-1}\) with \(|a_{k-1}|<Q_{k-1}/s\), it follows that
+\[
+              |a_k-a_{k-1}|<(1/2+1/s)Q_{k-1}<Q_{k-1}.
+\]
+Their difference is divisible by \(Q_{k-1}\), so they coincide.
+\see{The occasional longer lists let us start arbitrarily far out. This matters because the recognition test permits any finite number of earlier failures.}
+\nextpagechapter
+
+% Page 6
+\head{OPTIMAL SAMPLING  /  THEOREM 1}{The number of distinct moduli}
+For the induction retain the stronger invariant \(|a_{k-1}|<A_{k-1}/s^{k-1}\). Since \(A_k/A_{k-1}\ge s\), equality of the representatives gives \(|a_k|<A_k/s^k\). The block lemma transports \(a_k\) to \(Q_k\). Induction now gives one fixed integer at all sufficiently late \(Q_k\), hence at every modulus by eventual divisibility. Conversely the readings of every ordinary integer have distance tending to zero.
+
+\sub{Cost of a complete prefix}
+Pass through block \(K\). The main lists have total length \(K(K+1)/2\). The joining lists cost only \(O_s(K)\), since the sum of powers of two up to \(K\) is at most \(2K\). On the other hand,
+\[
+  \log_s Q_K
+    =\sum_{k=1}^K\left(\log_s R_k+\log_s(2^c s w_k)\right)
+    =\tfrac12 K(K+1)+O_s(K).
+\]
+Here \(s^{k-1}<R_k\le s^k\), and \(\sum_{k\le K}\log w_k=O(K)\). Each main list lies strictly above \(A_k\) and ends at \(Q_k\), so the main lists are pairwise disjoint.
+
+\sub{Cost at an arbitrary cutoff}
+For \(Q_{K-1}\le X<Q_K\) the first \(K-1\) main lists already give \(K(K-1)/2\) distinct moduli below or at \(X\). Joining lists can extend back into earlier blocks. Their smallest term is at least \(A_k/2^{ck}\). For large \(k\),
+\[
+          A_k/2^{ck}\ >\ Q_{k-3}.
+\]
+Indeed \(Q_{k-1}/Q_{k-3}>s^{2k-5}\), while \(2^c<2s<s^2\). Thus no block \(k\ge K+3\) contributes, for \(K\) large. Counting all terms through \(K+2\) gives an upper bound even with duplicates. Since \(K=O_s(\sqrt{\log X})\), the two bounds give
+\[
+       \boxed{\ N(X)=\log_s X+O_s(\sqrt{\log X})\ } .
+\]
+Together with (L) this proves Theorem 1.\qed
+
+\card{shade}{teal}{THE MIDDLE THIRD}{At \(s=3\), the limiting count relative to one reading per dyadic interval is \(\log 2/\log 3\approx0.631\). The saving concerns total readings. Several readings may occur in one dyadic interval. Page 30 treats a strict per-interval requirement.}
+\see{The leading constant is sharp. The optimal second-order error remains open here. The recognition property persists on restricting \(\mathcal Q\) to multiples of any fixed positive integer.}
+\nextpagechapter
+
+% Page 7
+\head{ROW SAMPLING  /  EXACT INFORMATION}{Exactly how many choices remain?}
+Let \(s\ge3\) be an integer. In row \(j\) use a finite chain of moduli from \(N_j\) to \(E_j=C_j N_j\), with successive ratios in \(\{2,\ldots,s-1\}\). A single modulus is allowed. Assume \(N_{j+1}=R_jN_j\) with \(R_j\ge1\) integral and \(E_j\mid E_{j+1}\). Successive rows may overlap.
+
+Impose strict avoidance \(\dist{t_m}<1/s\) on the row. Adjacent short representatives coincide, since their difference is divisible by the smaller modulus \(m\) and has magnitude \(<(1+s-1)m/s=m\). Equivalently, the whole row is described by a single representative \(a_j\) at \(E_j\), with \(s|a_j|<N_j\).
+
+\card{lite}{teal}{THEOREM 2 \quad EXACT NUMBER OF CONTINUATIONS}{
+From any nonzero such representative, the number of choices at row \(j+1\) is
+\[
+      \boxed{\,d_j=1+\left\lfloor\frac{R_j}{s C_j}\right\rfloor
+                  +\left\lfloor\frac{R_j-1}{s C_j}\right\rfloor.\,}       \tag{B}
+\]
+Every child is nonzero. Given a starting representative, the set of compatible paths is in bijection with the full product of alphabets of sizes \(d_j\). Every path is realized by a global profile.}
+
+\proof Abbreviate the row parameters by \(N,C,R\) and its representative by \(a\). The next representative must be
+\[
+                    b=a+\operatorname{sgn}(a)\, CNk,\qquad k\in\Z .
+\]
+Since \(0<s|a|/N<1\), the condition \(s|b|<RN\) becomes
+\[
+                  -R\le sC k<R .
+\]
+The two endpoints have different conventions. Counting integers gives (B). Zero cannot be a child because \(0<|a|<CN\). The choice of \(k\) is recovered from the two representatives. Distinct children are distinct residues at \(E_{j+1}\) by their size. Induction constructs the path for any sequence of choices. Any finite prefix is realized by its last integer, because the terminal moduli are nested. Compactness gives one profile realizing the infinite path.\qed
+
+\see{Lean proves the one-step equivalence in \code{Rows.branchEquiv} and the path bijection and realization in \code{Rows.Layout.coding} and \code{Rows.Layout.independent\_symbols}. Only the restriction to the terminal moduli is determined.}
+\nextpagechapter
+
+% Page 8
+\head{ROW SAMPLING  /  CONSEQUENCES OF THEOREM 2}{From counting to information rate}
+After \(n\) transitions starting at a nonzero interior state, there are exactly \(\prod_{j<n}d_j\) distinct terminal residues. Indeed their full histories are recovered by reduction. The logarithm to base two gives the number of bits of choice.
+
+\thm{Corollary}{Arbitrary changes of width}Assume \(N_j\to\infty\). Eventual strict avoidance forces a common signed integer on the terminal moduli if and only if \(R_j<s C_j\) for every sufficiently large \(j\).
+
+\proof In that case the only jump from a nonzero state is \(k=0\). From the zero state the only allowed representative is also zero. Thus the representatives stabilize. Conversely, if infinitely many \(d_j\ge2\), start late with \(a=1\). Theorem 2 gives continuum many distinct restrictions. Only countably many can satisfy any relation \(f\alpha=z\) with \(f\ge1,\ z\in\Z\). For fixed \(f,z\) there are at most \(f\) residues at each modulus, and any \(f+1\) distinct paths would eventually be separated at one modulus.\qed
+
+For weak avoidance, the same result holds if any occurrence of an endpoint forces all sufficiently late endpoints to be impossible, as on page 5. A sufficient condition is that every earlier tested \(m\) divisible by \(s\) has \(sm\mid N_j\) eventually.
+
+\sub{Constant rows and dimension}
+Take \(N_j=B^j\) with \(B\ge2\). Let \(C_j=C\) be fixed, dividing a power of \(B\), and write \(d\) for (B). Each nonzero strict starting state has information rate \(\log_2 d\) bits per row. Its descendants in \(\ZB\) have Hausdorff dimension
+\[
+                         \frac{\log d}{\log B}
+\]
+for the metric in which a congruence modulo \(B^j\) defines a ball of diameter \(B^{-j}\). To see this, start at level \(j_0\). The \(d^n\) paths of length \(n\) cover the set by that many balls at level \(j_0+n\). The corresponding representatives are distinct already modulo \(B^{j_0+n}\) by the strict size bound. Under independent uniform choices each such ball has mass \(d^{-n}\). Summing this bound over any ball cover proves the reverse dimension bound. In an ultrametric any set of positive diameter lies in a ball of that diameter.
+
+\sub{The full rate with nonrational output}
+If \(d\ge2\), reserve \(n\) stays followed by one jump \(k=-1\), starting at transition \(n^3\) for each \(n\ge1\). The reserved positions have density zero. Use any of the \(d\) symbols at every remaining transition. This gives arbitrary data at the full asymptotic rate and forces nonrationality for \emph{every} input.
+
+Indeed, for a rational \(u/f\) the integer \((fa_j-u)/(CB^j)\) stays bounded. At the ends of the long stays, \(|a_j|/B^j\to0\) because its numerator was unchanged while the level rose by \(n\). The integer must therefore be zero. So \(a_j=u/f\) is an integer representing the whole profile. At the next row it remains short and is the unique short representative. This contradicts the prescribed jump.
+
+\see{For example, at \(B=6,s=3\) take \(C_j=2\) at square indices and \(4\) elsewhere. The ends are nested. There are infinitely many binary choices but zero limiting bits per row. In this sense zero information rate alone does not imply rigidity.}
+\nextpagechapter
+
+% Page 9
+\head{INTEGER RECOGNITION  /  STRIPS}{The sharp strip threshold}
+The middle-third test on rows of consecutive doubles is the simplest case of Theorem 2. Here is the precise equivalence, including the original open endpoints. The threshold appears in [1].
+
+\thm{Theorem A}{Sharp strip}Let \(B\ge2\) be even, \(L\ge0\), and \(C=2^L\). Consider the readings at \(2^h B^j\) for \(0\le h\le L\). The following test is valid for every profile precisely when \(3C>B\).
+\[
+   \text{All sufficiently late rows miss }\arc
+       \quad\Longleftrightarrow\quad
+   \alpha\text{ is a single integer in }\ZB.
+\]
+At each smaller width, including equality \(3C=B\), continuum many profiles with no common rational pass the avoidance test.
+
+\proof An ordinary integer clearly misses the middle third at late levels. For the converse, either endpoint at modulus \(m\) requires \(3\mid m\) and \(v_3(\alpha_3)=v_3(m)-1\). If \(3\nmid B\) the endpoints never occur. Otherwise they can affect at most one row. On all sufficiently late tested moduli the centered representatives have magnitude strictly less than one third of their moduli.
+
+At consecutive doubles \(m,2m\), the difference is divisible by \(m\) and has magnitude \(<m\), so the representatives agree throughout a row. Their common value \(a_j\) satisfies
+\[
+    |a_j|<B^j/3,\qquad a_{j+1}\equiv a_j\pmod{CB^j}.
+\]
+If \(3C>B\) then \(B+1\le3C\). Hence
+\[
+                   |a_{j+1}-a_j|<(B+1)B^j/3\le CB^j.
+\]
+The rows stabilize, giving a single common integer. The next page proves the sharpness assertion.
+
+\sub{Two consequences}
+For \(B=6\), exactly three consecutive offsets are needed. The moduli are \(6^j,2\cdot6^j,4\cdot6^j\). More generally for each odd prime \(p\), take \(B=2p\) and the least \(L\) with \(3\cdot2^L>2p\). If a global profile passes every such test then all resulting integers agree in \(\Z_2\), hence in \(\Z\). They represent the profile at every prime power, hence every modulus. This gives a test for a unique signed integer.\qed
+
+\see{Lean declarations \code{strip\_iff}, \code{exact\_strip\_threshold}, \code{three\_readings} and \code{all\_strips}. The construction below strengthens the single counterexample from [1, p. 2].}
+\nextpagechapter
+
+% Page 10
+\head{INTEGER RECOGNITION  /  SHARPNESS}{Hiding an entire binary sequence}
+Suppose \(3C\le B\) and fix arbitrary bits \(s_0,s_1,\ldots\). Set
+\[
+     g_j=(j+1)(j+2),\quad k_j=g_j+s_j,\quad q_j=CB^{k_j},\qquad
+     a_0=1,\quad a_{j+1}=a_j-\operatorname{sgn}(a_j)\,q_j .
+\]
+\thm{Theorem B}{Readable counterexamples}A compatible profile with residues \(a_j\bmod q_j\) misses the middle third on every tested row \(k\ge2\). It has no common rational. Each bit can be recovered from a particular modulus, even at \(3C=B\).
+
+\proof The moduli divide one another and the prescriptions agree. Each finite prefix has an integer solution, so compactness gives a global profile. Equivalently, choose a subsequence of the integers \(a_j\) eventually constant modulo each fixed positive integer by successive extractions.
+
+Inductively \(0<3|a_j|<B^{g_j}\). This is clear at \(j=0\). Each jump changes sign, with \(0<|a_{j+1}|<q_j\) and \(3q_j\le B^{k_j+1}\le B^{g_{j+1}}\). For a row \(k\ge2\) use the first \(j\) with \(k\le k_j\). Its readings are represented by \(a_j\). When \(j>0\),
+\[
+                        3|a_j|<3q_{j-1}\le B^{k_{j-1}+1}\le B^k .
+\]
+The initial case is immediate. Thus the entire row misses the open middle.
+
+If \(d\alpha=z\) in \(\ZB\) with integers \(d>0,z\), then \(B^{g_{j+1}}\mid da_{j+1}-z\). The ratio of the absolute value to the modulus tends to zero because \(|a_{j+1}|<CB^{k_j}\) and \(g_{j+1}-k_j\to\infty\). This would force eventual equality \(da_{j+1}=z\), contradicting the nonzero jumps.
+
+\card{lite}{teal}{THE DECODING RULE}{The bit \(s_j=1\) exactly when the residue at \(CB^{g_j+1}\) admits a representative \(z\) with \(3|z|<B^{g_j}\).}
+
+For bit one use \(a_j\). For bit zero such a \(z\) must equal \(a_j\) by reduction modulo \(q_j=CB^{g_j}\) and the size bounds. But at modulus \(Bq_j\) the next representative differs from \(a_j\) by exactly \(\pm q_j\), which is impossible. Distinct bit sequences therefore give distinct restrictions to \(\ZB\).\qed
+
+\sub{Two ways to read a message}
+This construction locates bit \(j\) by querying a single preassigned modulus. The density-one construction on page 8 instead recovers a symbol by comparing two successive exact centered representatives. In either case a record containing only the yes-or-no answers does not reveal the data.
+
+\see{Lean declaration \code{hidden\_bits}. Existence uses \code{residue\_limit}. The bits are visible in the exact remainders even though every binary middle-third test on the indicated rows gives the same answer.}
+\nextpagechapter
+
+% Page 11
+\head{ROW SAMPLING  /  EFFECTIVE BOUNDS}{Height and gaps for rational inputs}
+Return to the fixed strip on page 9, in the rigid range \(B<3C\). A reduced rational \(u/f\), \(f>1\), \(\gcd(f,B)=1\), represents a well-defined nonintegral element of \(\ZB\). How long can its readings stay outside the middle third?
+
+\thm{Theorem 3}{A sharp denominator threshold}If the \(t+1\) rows \(k,k+1,\ldots,k+t\) all stay strictly outside the closed middle third, then
+\[
+                   C B^{k+t}< |u|+f B^k/3.                             \tag{H}
+\]
+In particular, arbitrarily late runs require \(f\ge3 C B^t\). For every such \(f>1\) coprime to \(B\), the single choice \(u=-C\) gives infinitely many strict runs of that length.
+
+\proof Consecutive representatives agree throughout a run, by the proof on page 9. At both ends we have the same integer \(a\), with \(3|a|<B^k\) and \(C B^{k+t}\mid fa-u\). The difference is nonzero since \(u/f\) is nonintegral. Thus \(C B^{k+t}\le|fa-u|< fB^k/3+|u|\). Dividing by \(B^k\) gives the necessary condition in the limit. For the converse take \(k+t\) a positive multiple of the order of \(B\) modulo \(f\). The integer
+\[
+                           a=\frac{C(B^{k+t}-1)}{f}
+\]
+represents \(-C/f\) at \(C B^{k+t}\) and satisfies \(0\le a<B^k/3\). It represents this rational throughout the entire run. The numerator is coprime to \(f\) since \(C\) is a power of two.\qed
+
+\card{shade}{teal}{EXAMPLE \quad HOW LONG CAN A RATIONAL DISAPPEAR?}{
+Take \(B=6\), \(C=4\). Three consecutive strict misses arbitrarily far out require \(f\ge3\cdot4\cdot6^2=432\). The denominator \(433\) works with numerator \(-4\). For example, use \(k+2\) any sufficiently large multiple of the multiplicative order of \(6\) modulo \(433\).}
+
+If we ask only for misses of the open interval, each fixed profile has at most one row with equality by page 9. The same denominator threshold therefore applies arbitrarily far out. For a run starting at the origin the endpoint can change the answer by a factor of two on a logarithmic scale.
+
+\see{The condition in (H) is a lower bound on the size of a rational that can produce a finite run. The construction proves sharpness with a single rational per denominator, even if several different run lengths are considered.}
+\nextpagechapter
+
+% Page 12
+\head{ROW SAMPLING  /  SHARP HEIGHT DEPENDENCE}{The first visit can take twice as long}
+Continue with \(B\) even, \(C=2^L\), \(B<3C\). Let \(J(u/f)\) be the first row \(j\ge0\) that hits the \emph{open} middle third. Put \(c=C/\gcd(C,B)\). Restrict to reduced fractions with \(f>1\), \((f,B)=1\) and \(\max(|u|,f)\le H\).
+
+\card{lite}{teal}{THEOREM 4 \quad SHARP FIRST-VISIT ASYMPTOTICS}{
+For fixed \(B,C\), the worst delay satisfies
+\[
+ \max_{u/f} J(u/f)=
+ \begin{cases}
+   2\log_B H+O_{B,C}(1)&3\mid B\ \text{and } c<B,\\
+   \log_B H+O_{B,C}(1)&\text{otherwise}.
+ \end{cases}
+\]
+Thus one additional doubling can change the leading coefficient even after the integer-recognition threshold has been crossed.}
+
+\proof Suppose all rows through \(n\) miss the open middle. Without an endpoint, their common representative must be zero, by the initial row. Then \(CB^n\mid u\) and \(CB^n\le H\).
+
+An endpoint in row \(k\) requires \(3\mid B\) and \(B^k\mid3u\), so \(B^k\le3|u|\). Thus \(k=n\) entails the smaller upper bound. Otherwise the strict rows \(k+1,\ldots,n\) share some \(a\) with \(3|a|<B^{k+1}\). This \(a\) reduces to the endpoint, so \(b=3a/B^k\) is a nonzero integer with \(|b|<B\). Since \(k\ge1\), the preceding strict rows give \(CB^{k-1}\mid a\). Hence \(C\mid b B/3\). Because \(C\) is a power of two, this implies \(c\mid b\), so \(c<B\) is necessary. Finally
+\[
+             CB^n\le |fa-u|\le (1+Bf)|u|\le (1+BH)H .
+\]
+The nonzero difference follows from \(f>1\). These bounds give the stated upper coefficients, allowing one further row for the hit.
+
+\sub{Matching examples}
+The fraction \(CB^k/(B+1)\) vanishes on every row through \(k\). In the double-delay case take
+\[
+             u=c B^k/3,\qquad f=1+3(C/c) B^k,\qquad k\ge1.
+\]
+This is reduced and \(f\) is coprime to \(B\). Since \(CB^{2k}\mid(f-1)u\), the rational has the same readings as \(u\) through \(2k\). Before \(k\) all are zero because \(C\mid c B/3\). In row \(k\), the phases \(c/(3\cdot2^h)\) modulo one are either endpoints or within \(1/6\) of zero. Later, \(3u<B^{k+1}\), so the readings still miss. Both families have height comparable to \(B^k\). Choosing the largest admissible \(k\) gives the matching bounds for all large \(H\).\qed
+
+\see{For \(B=6\), widths \(C=4,8\) both give the larger coefficient. At \(C=16\) it drops to one. The factor \(\gcd(C,B)\) accounts for lifts of an endpoint that become interior on doubling.}
+\nextpagechapter
+
+% Page 13
+\head{ROW SAMPLING  /  THE ENDPOINT ROW}{Counting every initial miss}
+The change in the first-visit coefficient has an exact finite counterpart. Keep \(B\) even and \(B<3C\), \(C=2^L\). Count residues modulo \(CB^n\) whose entire strip through row \(n\) misses the open middle third. Let \(n\ge1\).
+
+\thm{Theorem 5}{Every surviving residue}If \(3\nmid B\), only zero survives. Otherwise put \(g=\gcd(C,B)\) and
+\[
+  \mathcal D=\{C/2^j: 0\le j\le\log_2 g\},\qquad
+  \mathcal U=\{d,3C-d:d\in\mathcal D\}\cap(0,B).
+\]
+The list has no repetitions and consists of
+\[
+  0,\qquad \pm dB^n/3\quad(d\in\mathcal D),\qquad
+  \pm bB^k/3\quad(b\in\mathcal U,\ 1\le k<n).
+\]
+There are \(1+2|\mathcal D|+2(n-1)|\mathcal U|\) residues.
+
+\proof Without endpoints the common representative is zero. Otherwise let \(k\) be the only endpoint row. Earlier rows force zero modulo \(CB^{k-1}\). At the last endpoint in row \(k\), say at offset \(h\), the representative is \(\pm2^h B^k/3\). If there is a further doubling, the lift that is no longer an endpoint keeps this same representative. Later strict doublings preserve it. Divisibility by \(CB^{k-1}\) is exactly \(2^h\in\mathcal D\). This proves the final-row list.
+
+If \(k<n\), later rows share a representative of the form \(bB^k/3\) with \(|b|<B\) and \(b\equiv\pm d\bmod 3C\). Since \(B<3C\), these are exactly the signed values from \(\mathcal U\). Conversely every listed value gives zero before \(k\), endpoints followed by possible strict misses in row \(k\), and strict misses afterwards. The endpoint row is unique. Within each earlier row the signed representatives are shorter than \(B^{k+1}/3\), so distinct values cannot coincide modulo \(CB^n\). The final-row values are distinct modulo \(CB^n\) as well.\qed
+
+\begin{center}\small
+\begin{tabular}{@{}cccl@{}}\toprule
+\(B\)&\(C\)&\(\mathcal U\)&Number surviving through \(n\)\\\midrule
+6&4&\(\{2,4\}\)&\(4n+1\)\\
+6&8&\(\{4\}\)&\(2n+3\)\\
+6&16&\(\varnothing\)&\(5\)\\
+18&8&\(\{4,8,16\}\)&\(6n-1\)\\\bottomrule
+\end{tabular}\end{center}
+\see{The count grows linearly exactly in the double-delay case of Theorem 4. The checker \code{check\_row\_information.py} enumerates lifts using literal remainders and compares the full lists.}
+\nextpagechapter
+
+% Page 14
+\head{ARITHMETIC DYNAMICS}{Seven exceptions and sharp windows}
+{\color{teal}\ui\large Recognizing integers from two-prime residues\par}
+\lead{Write down the least nonnegative residue of an integer modulo each \(2^i3^j\), then divide by that modulus. Which integers fail to visit all three open thirds of the circle?}
+
+\card{lite}{teal}{THEOREM C \quad THE COMPLETE LIST}{
+\[
+                \boxed{\quad 0,\quad \pm1,\quad \pm2,\quad \pm4\quad}
+\]
+More generally, if a compatible pair of a \(2\)-adic and a \(3\)-adic integer never visits one of the thirds, both components must be the same integer in this list. Conversely each listed pair misses a third. The grid begins at \((0,0)\).}
+
+\sub{What happens far from the origin?}
+Take \(p=3\) or \(5\). Look through a square of indices ending at \((n,n)\). Require a visit to each of \(r\) equal open cells, leaving out their endpoints. The sharp recurring side length for \emph{every pair with no common rational} is often much shorter than the size certified by an estimate at a single circle point.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}\toprule
+\(p\)&\(r\)&Earlier size [1]&Best uniform test&\textbf{Sharp recurrence}\\\midrule
+3&3&\(5\times5\)&\(5\times5\)&\itxt{\(3\times3\)}\\
+3&4&\(8\times8\)&\(8\times8\)&\itxt{\(5\times5\)}\\
+5&3&\(10\times10\)&\(10\times10\)&\itxt{\(6\times6\)}\\
+5&4&\(10\times10\)&\(10\times10\)&\itxt{\(6\times6\)}\\
+5&5&\(14\times14\)&\(13\times13\)&\itxt{\(6\times6\)}\\\bottomrule
+\end{tabular}
+\end{center}
+\thm{Theorem D}{Sharp recurrence}Each last-column size works infinitely often. At every smaller size uncountably many pairs with no common rational eventually fail. The proof keeps track of which unsuccessful readings can follow one another.
+
+At the optimal sizes the exact obstruction is particularly simple. For the two rows with \(p=3\), failure of recurrence means that the pair comes from a single integer. For the other three rows it means the pair comes from a single element of \(\frac13\Z\).
+
+\see{Theorem C has a short proof and a Lean formalization. Theorem D uses finite integer certificates with independent checks. The uniform test is defined on page 23. All page references without brackets are internal.}
+\nextpagechapter
+
+% Page 15
+\head{THEOREM C  /  A FINITE COVER}{The upper third forces small residues}
+Say a modulus \(m\) is \emph{low} if its least residue satisfies \(3r_m\le 2m\). Suppose that every modulus \(2^i3^j\) is low. We will squeeze the remainders through one repeated group of divisors.
+
+\thm{Lemma 1}{A finite cover}Let \(N\) be any positive integer. If \(mN\) is low for each entry \(m\) used below, including \(432\), then
+\[
+                        0\le r_{72N}<12N.                           \tag{1}
+\]
+\proof Put \(u=r_{432N}/N\), so \(0\le u\le288\). For \(m\mid432\) and \(k\ge0\), compatibility and the low condition give the implication
+\[
+                  u<(k+1)m\quad\Longrightarrow\quad
+                  u\le (k+2/3)m.                                  \tag{2}
+\]
+Indeed \(u=\ell m+r_{mN}/N\) with \(\ell\le k\). Apply (2) from left to right in each line.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Condition&Successive \((m,k)\)&Successive upper bounds\\\midrule
+\(u<288\)&\((144,1),(27,8),(48,4)\)&\(240,234,224\)\\
+\(u<216\)&\((216,0)\)&\(144\)\\
+\(u<144\)&\((144,0),(108,0)\)&\(96,72\)\\
+\(u<72\)&\((72,0),(54,0),(48,0),(36,0)\)&\(48,36,32,24\)\\
+\(u\le24\)&\((27,0),(24,0),(18,0),(16,0)\)&\(18,16,12,32/3\)\\\bottomrule
+\end{tabular}
+\end{center}
+Thus \(u\) lies in
+\[
+        [0,32/3]\ \cup\ \{72,144\}\ \cup\ [216,224]\ \cup\ \{288\}.
+\]
+Its remainder modulo \(72\) is \(<12\), proving (1). The isolated possibilities account for equality at an endpoint of the open arc.\qed
+
+\sub{Why the residues stabilize}
+Set \(N=6^v\). At the next scale the bound is strictly less than \(72N\), the current modulus. The two nonnegative residues agree modulo \(72N\), so they coincide. Consequently \(r_{72\cdot6^v}=a\) at every scale for a single integer \(0\le a<12\). Every \(2^i3^j\) divides a sufficiently large \(72\cdot6^v\), giving the same common integer on both components.
+
+\see{Checked in Lean by \code{missesHigh.small} and \code{missesHigh.stable}. The displayed finite lemma also works with \(N\) having other prime factors. Its specialization to powers of six is the one used in Lean.}
+\nextpagechapter
+
+% Page 16
+\head{THEOREM C  /  CLASSIFICATION}{Why there are seven exceptions}
+\sub{Eliminating the remaining candidates}
+Eight of the twelve possible nonnegative integers from page 15 are ruled out by the following small moduli. Each indicated residue is strictly above two thirds of its modulus.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Modulus &4&6&8&9&12\\\midrule
+Candidates excluded &\(3,7,11\)&\(5\)&\(6\)&\(8\)&\(9,10\)\\\bottomrule
+\end{tabular}
+\end{center}
+This leaves \(0,1,2,4\). Each avoids \((2/3,1)\) for \(m=1,2,3,4\) by direct reduction, and for \(m\ge6\) because \(4\le2m/3\). The only remaining modulus \(5\) is absent from the grid. Negating the profile exchanges the upper and lower thirds, giving \(0,-1,-2,-4\) for avoidance of \((0,1/3)\).
+
+\thm{Lemma 2}{The middle cell}For every positive integer \(p\), the entire \(2^i p^j\) grid misses \(\arc\) exactly for the zero restriction.
+\proof First consider all \(2^i\). A centered representative with magnitude \(\le 2^i/3\) satisfies strict inequality because \(3\nmid2^i\). At consecutive doubles these representatives are congruent and differ by less than the smaller modulus. They all equal zero.
+
+For \(p=3\) a direct proof now finishes Theorem C. If the \(3\)-adic component is nonzero, let its valuation be \(v\). In modulus \(4\cdot3^{v+2}\) the phase is \(k/9\) with \(3\nmid k\), since the \(2\)-adic component is zero. The phases after doubling once and twice are also on the grid. Among \(k,2k,4k\pmod9\) one is \(4\) or \(5\), a contradiction. The converse is immediate. For general \(p\), the strip theorem on page 9 gives a common integer, and its restriction to the powers of two just proved forces it to be zero.\qed
+
+\card{lite}{teal}{CONCLUSION}{The three lists together give Theorem C. In particular, among natural numbers the complete list is \(0,1,2,4\) if zero is included. For the profile of \(4\), the phase \(t_6=2/3\) explains the open-endpoint convention.}
+
+\see{The Lean result \code{seven\_iff} combines the three alternatives. Its middle-cell proof uses the general strip argument. Pages 15 and 16 give a separate elementary proof for \(p=3\).}
+\nextpagechapter
+
+% Page 17
+\head{A FINITE VERSION OF THEOREM C}{Eighteen exceptional residues}
+An infinite miss is more restrictive than a miss on a finite rectangle. The difference can be counted exactly.
+
+\thm{Theorem E}{Finite rectangles}Let \(Q=2^a3^b\), with \(a\ge5,\ b\ge3\). Among residues modulo \(Q\), precisely 18 miss at least one open third on the grid of all divisors of \(Q\). The list, read modulo \(Q\), is
+\[
+ \boxed{\ \left\{kQ/6:0\le k<6\right\}
+       \ \cup\ \left\{s+t:s\in\{0,Q/2\},\ t\in\{\pm1,\pm2,\pm4\}\right\}.\ } \tag{3}
+\]
+For \(a=4,\ b\ge3\) omit \(Q/2\pm4\), giving 16 residues.
+
+\proof For a miss of the upper third set \(N=Q/432\). Lemma 1 holds at every divisor \(N'\mid N\). Starting from \(1\) and successively multiplying by \(2\) or \(3\) up to \(N\), the same strict bounds force \(r_{72N'}\) to stay constant. Page 16 rules out all but \(t=0,1,2,4\), so \(r_Q=kQ/6+t\).
+
+For \(t=0\), the values \(k=0,1,2,3,4\) work since all multiples of their phases stay among \(0,1/6,1/3,1/2,2/3\) under powers of \(2,3\). The value \(k=5\) fails at \(Q\). For \(t>0\), the same \(k=5\) fails, and \(k=1,2,4\) fail at \(Q/4,Q/2,Q\), respectively, where the unshifted phase is \(2/3\). The case \(k=0\) works. For \(k=3\), a divisor of \(Q/2\) sees just \(t\). Every other divisor \(m\) has phase \(1/2+t/m\) with \(m\ge2^a\). This allows all three positive shifts for \(a\ge5\), and only \(1,2\) for \(a=4\). Reflection gives lower-third avoidance.
+
+Finally, middle avoidance forces \(2^a\mid r_Q\) by the doubling argument. If \(3^{b-1}\nmid r_Q\), use \(v=v_3(r_Q)\le b-2\) and the same three phases of denominator \(9\) as on page 16. The remaining possibilities \(0,Q/3,2Q/3\) already occur in (3). Counting the distinct residues gives the result.\qed
+
+\see{For \(Q=6^5=7776\) the exact missed proportion is \(18/7776=1/432\). Only seven compatible profiles survive forever. This page is a written proof, separate from the formalization of Theorem C.}
+\nextpagechapter
+
+% Page 18
+\head{THEOREM D  /  DYNAMICS}{From missed windows to a finite graph}
+Fix \(B=2p\) and a finite list of open arcs with endpoints on the \(1/M\) grid. A square of \emph{width} \(w\) has side \(w+1\). It succeeds at \(n\ge w\) if the points \(2^ip^j y_n\), \(0\le i,j\le w\), hit every arc. Let \(E_w\) be the closed set of corner phases that fail this requirement.
+
+\sub{Why we may use open cells}
+Put \(S=MB^w\), enlarging \(S\) by a factor \(B\) if necessary so \(B\mid S\). Membership in \(E_w\) is constant inside each \(J_i=(i/S,(i+1)/S)\). For a nonzero profile in \(\ZB\), all sufficiently late \(y_n\) lie in such open cells. Otherwise \(B^n\mid S\alpha\) in \(\ZB\) for unbounded \(n\), hence \(S\alpha=0\). Each prime component is torsion-free, giving \(\alpha=0\).
+
+\thm{Theorem F}{A finite decision for recurrent visits}Take as vertices those \(i\) with \(J_i\subset E_w\). Draw an edge \(i\to j\) when both are vertices and
+\[
+                  j\equiv Bi+h\pmod S,\qquad 0\le h<B.
+\]
+Every profile with no common rational succeeds infinitely often if and only if each strongly connected component containing a cycle is a simple cycle. If the condition fails, there are uncountably many counterexamples with no common rational.
+
+\proof A strongly connected component is a maximal set of mutually reachable vertices. Each edge describes one entire inverse branch. Multiplication by \(B\) sends \(J_i\) across \(B\) consecutive cells, so each point of \(J_j\) has exactly one preimage in \(J_i\). The digit added to go from \(j\) back to \(i\) is \(\lfloor Bi/S\rfloor\). Thus eventual failure is a walk following edges backwards. The finite graph of components has no cycles, so the walk eventually stays in one component.
+
+On a simple cycle the digits repeat. Summing the resulting geometric series in \(\ZB\) gives a rational with denominator dividing \(B^t-1\) for period \(t\). If a component branches, in the reversed graph a vertex has two distinct outgoing edges within it. Follow either edge and return by a first-return path. Choose a starting residue inside that vertex at some sufficiently late level. Concatenating the two loops arbitrarily gives distinct digit tails, since every successive reading determines its cell. Only countably many can be rational.\qed
+
+\see{The construction uses the usual finite coding of an expanding map. The criterion here concerns compatible inverse readings. For related forward avoidance problems see [3].}
+\nextpagechapter
+
+% Page 19
+\head{THEOREM D  /  UPPER BOUNDS}{The five sharp upper bounds}
+For \(r\) equal open cells take \(S=rB^w\). On each \(J_i\) the list of cell indices read from a corner point \(x\) is exactly
+\[
+    \left\{\left\lfloor\frac{i}{S/(r\,2^a p^b)}\right\rfloor\bmod r:
+              0\le a,b\le w\right\}.                                   \tag{4}
+\]
+The inner denominator is integral. A vertex is bad precisely when a label is absent. This yields a short integer calculation, reproduced without any interval routines by \code{direct\_bad}.
+
+\sub{Removing vertices with no continuation}
+Repeatedly keep only vertices with at least one incoming and one outgoing neighbor in the current set. Every cycle survives. The middle column below counts survivors, beginning with the full bad set. The last column gives all final vertices.
+\begin{center}
+\small
+\begin{tabular}{@{}crll@{}}\toprule
+\((p,r,w)\)&\(S\)&Successive counts&Final indices\\\midrule
+\((3,3,2)\)&108&\(10,2\)&\(0,107\)\\
+\((3,4,4)\)&5184&\(74,6,2\)&\(0,5183\)\\
+\((5,3,5)\)&300000&\(318,72,24,12,8,6\)&\(0,99999,100000,\)\\[-2pt]
+&&&\(199999,200000,299999\)\\
+\((5,4,5)\)&400000&\(528,94,32,10,6,4\)&\(0,133333,266666,399999\)\\
+\((5,5,5)\)&500000&\(944,166,36,10,6,4\)&\(0,166666,333333,499999\)\\\bottomrule
+\end{tabular}
+\end{center}
+In each final graph every edge is a self-loop. This proves the upper bounds by Theorem F. It also identifies the exact obstruction.
+
+\thm{Corollary 3}{All profiles at the optimal size}For \(p=3\) the only eventually failing pairs are common integers. For \(p=5\) they are the common elements of \(\frac13\Z\).
+
+\proof The only possible eventual digits are \(0,5\) in base six or \(0,3,6,9\) in base ten. A constant digit \(d\) contributes \(-dB^n/(B-1)\) after the initial \(n\) digits. Conversely, common integers approach zero on the circle, missing a cell away from it. For \(p=5\), a nonintegral \(u/3\) approaches the two phases \(1/3,2/3\) on the grid, with a shift of fixed sign \(u/(3N)\). In the joint tail it can meet at most two cells.\qed
+
+\see{The five finite computations use \code{check\_recurrent\_windows.py}. The graph and an independent closed-interval calculation return the same bad vertices before pruning.}
+\nextpagechapter
+
+% Page 20
+\head{THEOREM D  /  LOWER BOUNDS}{How the smaller windows fail}
+One step below each proposed optimum, vertex \(0\) has a self-loop and a second return route. Below, arrows run in the direction of increasing \(n\), opposite to the arrows on page 18.
+
+\begin{center}
+\small
+\begin{tabular}{@{}crrl@{}}\toprule
+\((p,r,w)\)&\(S\)&\(k\)&Return route from vertex zero\\\midrule
+\((3,3,1)\)&18&1&\(0,3,0\)\\
+\((3,4,3)\)&864&2&\(0,288,48,8,1,0\)\\
+\((5,3,4)\)&30000&25&\(0,15000,7500,750,75,7,0\)\\
+\((5,4,4)\)&40000&25&\(0,20000,10000,1000,100,10,1,0\)\\
+\((5,5,4)\)&50000&25&\(0,25000,12500,1250,125,12,1,0\)\\\bottomrule
+\end{tabular}
+\end{center}
+For verification, append the base-\(B\) digits of \(k\), least significant first, then zeros. From vertex \(i\) the digit \(d\) takes us to \(\lfloor(i+Sd)/B\rfloor\). Formula (4) verifies each vertex. This also constructs counterexamples directly.
+
+\card{lite}{teal}{ONE EXPLICIT FAMILY}{
+Choose \(n_0\) with \(B^{n_0}>S\). Begin at the point \(1/B^{n_0}\) of vertex \(0\). Select an infinite increasing sequence \(u_s\ge n_0\) whose successive gaps tend to infinity and are at least the length of the tabulated loop. In \(\ZB\) set
+\[
+                         \alpha=1+\sum_{s\ge1} k B^{u_s}.
+\]
+Every block returns to zero's cell. The other digits stay there. All windows of the indicated width fail from \(n_0\) onwards.}
+
+\sub{Why the example has no common rational}
+If \(\alpha=a/f\) with \((f,B)=1\), then \(f r_{B^n}=a+z_n B^n\) for an integer \(z_n\) in a bounded set. The digit \(d_n\) is determined by \(z_n+fd_n\equiv0\bmod B\), and \(z_{n+1}=(z_n+fd_n)/B\). The digits are eventually periodic. The examples have arbitrarily long zero gaps and infinitely many nonzero digits. The free choices of the gaps yield uncountably many such profiles.
+
+Smaller squares at the same corner are subsets of these failed squares. This proves all lower bounds in Theorem D.\qed
+
+\see{Minimality is for recurring squares ending on the diagonal. The calculation makes no optimality assertion about arbitrary off-diagonal placements or general sets of probes.}
+\nextpagechapter
+
+% Page 21
+\head{FINITE COUNTS  /  EXACT DECAY}{Counting the tails that fail}
+A graph supplies a second measurement. Fix the present phase in a bad open cell. Of the \(B^\ell\) possible next \(\ell\) digits, how many keep \emph{every} successive window bad?
+
+\thm{Theorem G}{Exact survival counts}Let \(A_{ij}\) be the adjacency matrix on page 18. The column \(c_\ell=(A^{\mathsf T})^\ell\mathbf1\) gives the answer in each starting cell. For all five optimal graphs the vector is eventually constant. The following entries give \(\sum_i c_\ell(i)\) from \(\ell=0\) through the first verified vector equality \(c_{\ell+1}=c_\ell\).
+\begin{center}
+\small
+\begin{tabular}{@{}clrr@{}}\toprule
+\((p,r)\)&Successive totals&Stable from&Max.\ per cell\\\midrule
+\((3,3)\)&\(10,12\)&1&2\\
+\((3,4)\)&\(74,90\)&1&5\\
+\((5,3)\)&\(318,364,402,468,432,432\)&5&12\\
+\((5,4)\)&\(528,642,794,1022,1034,1088,1128\)&6&18\\
+\((5,5)\)&\(944,1170,1508,1942,1974,2062,2140\)&6&19\\\bottomrule
+\end{tabular}
+\end{center}
+\proof From each starting point the compatible continuations are in bijection with incoming edges. No child of a point inside an open cell is a grid endpoint. Summing the previous counts over incoming edges gives the recurrence with initial value one. The vector equalities are integer comparisons, and applying \(A^{\mathsf T}\) propagates them forever.\qed
+
+\sub{A probability and its pole}
+If the future digits are independent and uniform, the conditional probability is \(c_\ell(i)/B^\ell\). For example, at \(p=r=5\) there are at most 19 unsuccessful continuations from any one bad interior point for every \(\ell\ge6\). With the initial phase uniform on the circle, the probability of failure at all \(\ell+1\) positions is \(\mathbf1^{\mathsf T}c_\ell/(SB^\ell)\). Its generating function is
+\[
+             \frac1S\,\mathbf1^{\mathsf T}(I-tA^{\mathsf T}/B)^{-1}\mathbf1 .
+\]
+For each table entry a nonzero constant numerator survives after the finite initial segment. The only pole is simple at \(t=B\). Positivity rules out cancellation. At the next smaller side there are two loops at zero. Padding the shorter to the longer length gives at least \(2^m\) bad words in \(m\) such blocks.
+
+\see{The geometric-series calculation is elementary. Reference [6] motivates comparing independent descriptions of a rate. These are counts of residue continuations, with no prime-correlation estimate assumed or obtained.}
+\nextpagechapter
+
+% Page 22
+\head{RECURRENCE  /  MISSING READINGS}{Many disjoint successful squares}
+\thm{Theorem H}{Sparse deletions}For each row of Theorem D, outside the exceptional pairs of Corollary 3, there are arbitrarily large \(n\) for which at least
+\[
+             1+\left\lfloor\frac{\lfloor n/2\rfloor}{w+L+1}\right\rfloor
+\]
+pairwise disjoint successful squares of width \(w\) lie in \([0,2n]^2\). Their indices are at least \(\lceil n/2\rceil-w\). The parameter \(L\) is zero for \(p=3\) and four for \(p=5\).
+
+\sub{When several consecutive squares fail}
+From the bad set \(V\) of open cells, set \(U_0=V\) and \(U_{t+1}=\{j:\exists i\in U_t,\ i\to j\}\). If all \(L+1\) squares at \((i+h,j+h)\), \(0\le h\le L\), fail, the phase at \((i,j)\) lies in a cell of \(U_L\), once both indices are large. The endpoint argument on page 18 works jointly. The following maximum is over the \emph{closures} of those cells.
+\begin{center}
+\small
+\begin{tabular}{@{}clrr@{}}\toprule
+\((p,r)\)&Sizes of \(U_0,\ldots,U_L\)&\(D\)&\(\max\dist{Dx}\)\\\midrule
+\((3,3)\)&10&2&\(2/27\)\\
+\((3,4)\)&74&6&\(1/48\)\\
+\((5,3)\)&318, 226, 166, 110, 70&15&\(1/125\)\\
+\((5,4)\)&528, 374, 276, 184, 118&15&\(321/40000\)\\
+\((5,5)\)&944, 662, 496, 336, 220&15&\(201/25000\)\\\bottomrule
+\end{tabular}
+\end{center}
+Every maximum is \(<\tau=1/(B+1)\). Call a point large if \(\dist{D x_{i,j}}\ge\tau\).
+
+\proof Large diagonal points occur infinitely often. Otherwise the centered representatives of \(D\alpha\bmod B^n\) eventually agree at consecutive levels since their difference is \(<(1+B)\tau B^n=B^n\). This would make \(D\alpha\) ordinary in \(\ZB\), giving precisely the excluded denominators.
+
+Around a large \((n,n)\), each square boundary of radius \(s\le n/2\) contains a large point. Otherwise the same congruence argument along adjacent edges forces one common representative. Its size at the lower corner and congruence at the upper corner contradict largeness at the center. Take radii \(0,w+L+1,2(w+L+1),\ldots\). Each yields a successful square contained within offsets \([-w,L]^2\) of its large point. These boxes are disjoint and obey the claimed bounds for large \(n\).\qed
+
+\see{Deleting \(o(N)\) entries in \([0,N]^2\) still leaves infinitely many intact successful squares. The proof adapts the boundary argument of [1, p. 5] to batches of several windows.}
+\nextpagechapter
+
+% Page 23
+\head{UNIFORM CERTIFICATES  /  EXISTENCE}{The uniform multiplier problem}
+A stronger test than recurrence asks for a statement at every real corner phase, including all isolated bad points. We now allow any integer \(p\ge2\) multiplicatively independent of \(2\). Let \(B=2p\) and \(\tau=1/(B+1)\).
+
+\sub{Two commuting refinements}
+For each of finitely many nonempty open arcs \(I\) with endpoints on the \(1/M\) grid, put
+\[
+ E_{a,b}(I)=\{x\in\T:2^i p^j x\notin I\text{ for }0\le i\le a,\ 0\le j\le b\},
+ \qquad E_{a,b}=\bigcup_I E_{a,b}(I).
+\]
+A positive integer \(D\) \emph{works} at \((a,b)\) if \(\dist{Dx}<\tau\) throughout \(E_{a,b}\). Equivalently every input with \(\dist{Dx}\ge\tau\) visits all targets. Enlarging a side maintains success for the same \(D\). At fixed \(I\) increasing \(a\) replaces \(E\) by \(E\cap[2]^{-1}E\), where \([g]x=gx\). Increasing \(b\) uses the same rule with \(p\). Start at \(\T\setminus I\). Keep singleton intervals.
+
+\thm{Theorem I}{Eventual classification}There are effectively computable integers \(d\ge1,\ H,W\ge0\) such that for all \(a,b\ge W\) the complete list is
+\[
+     \boxed{\quad D=dh,\quad h\in\Z_{\ge1},\quad
+                     (B+1)h H<M2^a p^b.\quad}                         \tag{5}
+\]
+In particular, if \(H=0\) every positive multiple of \(d\) works.
+
+\proof Put \(F_I=\bigcap_n E_{n,n}(I)\). This proper closed set is invariant in the forward direction under both powers. Furstenberg's closed-set theorem [2] makes \(F_I\) finite. Its elements are rational since every doubling orbit in it repeats. Take \(d\) to be the least common multiple of their reduced denominators over all \(I\), with empty value one.
+
+If \(D\) works at any size then \(\dist{2^k Dz}<\tau\) for every \(k\ge0\) and \(z\in F_I\). A nonzero distance doubles until reaching \(\tau\), so \(Dz=0\) and \(d\mid D\). Conversely compactness puts every \(E_{a,b}(I)\) within strict distance \(\tau/d\) of its own \(F_I\) once both indices are large. An empty \(F_I\) means eventual emptiness. Thus \(d\) itself works eventually.
+
+\see{This is the single-point certificate of [1, p. 4], generalized to rectangles. The least multiplier and the exact growth law in (5) will follow from the normalized intervals on the next page.}
+\nextpagechapter
+
+% Page 24
+\head{UNIFORM CERTIFICATES  /  CLASSIFICATION}{A bounded set of scaled errors}
+Continue the proof with \(s=M2^ap^b\). For each \(I,z\) with \(z\in F_I\), take all signed short differences from \(z\) of points of \(E_{a,b}(I)\) assigned to that center. Each assignment is unique. Multiply the differences by \(ds\), giving \(Y_{a,b}(I,z)\).
+
+\sub{A finite calculation independent of later sizes}
+These sets consist of closed intervals with integer endpoints. Indeed the original endpoints lie on the \(1/s\) grid and \(z\) is on the \(1/d\) grid. Strict containment creates no cutoff points. For an increase in one coordinate with multiplier \(g=2\) or \(p\), the exact update is
+\[
+                   Y'(I,z)=gY(I,z)\cap Y(I,gz).                        \tag{6}
+\]
+When \(x,gx\) belong to the old set, their respective centers must be \(z,gz\). Otherwise two distinct \(1/d\)-grid points are at distance \(<(g+1)\tau/d\le1/d\). Taking signed lifts now gives (6) in both directions.
+
+Let \(Y_{a,b}\) be the union over all labels. It decreases under either update because the right-hand side lies in an old set. All future labeled states therefore use only the integer endpoints in one bounded region. Iterate diagonal updates to the first repetition of a labeled state. The union is constant along the resulting cycle by monotonicity. Squeezing rectangles between squares makes it constant on a final quadrant \(a,b\ge W\). Denote it by \(Y\) and put \(H=\max_{y\in Y}|y|\), with value zero for an empty set.
+
+\sub{Why very large multipliers cannot return}
+Since the same \(x\) at size \((a+1,b)\) belongs at size \((a,b)\) with the same center, \(Y/2\subset Y\). For \(D=dh\), the phase \(Dx\) equals \(hy/s\) modulo one. Thus (5) suffices. For necessity when \(H>0\), success implies \(\dist{hH/(2^j s)}<\tau\) for every \(j\ge0\). Begin at large \(j\), where the actual value is \(<\tau\). Each doubling stays below \(\tau\), since \(2\tau\le1-\tau\) and the next circle distance must again be strictly less than \(\tau\). This proves (5).
+
+To compute the constants, test \(D\le 2^w\) at successive squares \(w\). After a success, all centers lie on the \(1/D\) grid. For each arc discard grid points in it and repeatedly discard any remaining point whose double or \(p\)-multiple is absent. The result equals \(F_I\). Compute \(d\), refine to localization, and iterate (6) to repetition.\qed
+
+\see{All comparisons in this construction use rational endpoints. The repetition index \(W\) is a certified starting point and may exceed the first working width. See \code{check\_rectangular\_windows.py}.}
+\nextpagechapter
+
+% Page 25
+\head{UNIFORM CERTIFICATES  /  FIVE EXAMPLES}{All multipliers at every square width}
+\thm{Theorem J}{Complete square table}For \(r\) equal cells put \(S=rB^w\). No multiplier works for \(w<w_0\). At every \(w\ge w_0\) the exact conditions are
+\[
+                    d_w\mid D,\qquad (B+1)D Z<S.                       \tag{7}
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrrl@{}}\toprule
+\(p\)&\(r\)&\(w_0\)&\(d_w\)&\(Z\)&Chain ending at \(Z\)\\\midrule
+3&3&4&6&12&\(1,2,12\)\\
+3&4&7&48&144&\(1,6,36,144\)\\
+5&3&9&120&32&\(1,2,16,32\)\\
+5&4&9&120&48&\(1,6,48\)\\
+5&5&12&see below&32000&\(1,8,80,800,8000,32000\)\\\bottomrule
+\end{tabular}
+\end{center}
+For the last row \(d_{12}=3000,\ d_{13}=600,\ d_w=120\) for \(w\ge14\). In particular, the first successful width has 4734 multipliers for the last row.
+
+\proof For the first two rows the entire forward orbit of \(1/6\) or \(1/48\), respectively, misses the last cell. For the last three rows use both \(1/8\) and \(1/15\). Closing each finite orbit under \(2,p\) verifies this. The doubling argument forces the indicated divisibility by \(6,48,120\). In the last row \(13/200\) still misses at width 13. Multiplying by 120 gives \(4/5\) modulo one, forcing another factor 5. At width 12 use \(1/1000\) and \(600/1000=3/5\) for the next factor.
+
+For necessity of the size bound, \([0,1/S]\subset E_{w,w}\) forces \(D/S<\tau\). Each chain point \(z/S\) misses the last cell, as verified by \(z\bmod(rT)\le(r-1)T\) for \(T=2^i p^j<z\). Larger \(T\) are automatic. Each chain ratio is at most \(B\). Thus \(Dz/S<\tau\) at one point forces the ordinary value at the next below \(\tau\), since \(B\tau=1-\tau\).
+
+For sufficiency the interval calculation gives maximum \(d_w Z/S\) at the starting width and at the two changes of divisor. From \(w\) to \(w+1\), both \(x,Bx\) are old bad points for the same missed cell. The old bound \(<\tau\) prevents wrap, so the bound shrinks by \(B\). Multiples follow by the triangle inequality.
+
+\see{For \(p=r=5\), at \(w=12\) the maximum for \(D=3000\) is \(3/156250<1/11\). The earlier \(D=600\) first works at \(w=13\). The following page completes the proof for all smaller widths.}
+\nextpagechapter
+
+% Page 26
+\head{UNIFORM CERTIFICATES  /  LOWER BOUNDS}{Ruling out every smaller width}
+It remains to exclude \(w=w_0-1\) in Theorem J. All smaller widths follow by nesting. Here is a short finite certificate that rules out unbounded \(D\), without a cutoff on the multiplier search.
+
+\sub{A chain of distances}
+At width \(w_0-1\) use \(d=6,48,120,120,120\) respectively. Write \(D=dh\). If \([0,z/S]\subset E_{w,w}\), success implies \(hdz/S<\tau\). Form pairs \((c_i,x_i)\) with \(x_i/S\in E_{w,w}\) and
+\[
+       c_i=S\dist{d x_i/S},\quad c_0=dz,\quad
+       c_i<c_{i+1}\le B c_i,\quad c_{\rm last}/S\ge\tau.
+\]
+The same no-wrap argument as on page 25 would keep \(h c_i/S<\tau\) to the end. This contradicts \(h\ge1\).
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrrrr@{}}\toprule
+\(p\)&\(r\)&\(w\)&\(S\)&\(z\)&Number of pairs&Final \(c_i\)\\\midrule
+3&3&3&648&2&3&216\\
+3&4&6&186624&6&5&62208\\
+5&3&8&300000000&2&8&60000000\\
+5&4&8&400000000&6&8&80000160\\
+5&5&11&500000000000&8&11&120000000000\\\bottomrule
+\end{tabular}
+\end{center}
+For example the first row uses \((12,2),(72,636),(216,612)\). For each row all pairs are recorded in \code{checks/window\_law.txt}. They can also be recovered by taking the first closed component through zero and iterating the following rule. For each endpoint \(x/S\) of a bad interval compute \(c=\min(dx\bmod S,-dx\bmod S)\). Keep the largest \(c\le Bc_i\). The checker verifies strict progress and retests each missed cell directly by modular multiplication. This proves the table.\qed
+
+\sub{A separate check on the upper bounds}
+To maximize \(\dist{Dx}\) on a closed interval, test whether the dilated interval contains a half-integer. If it does, the maximum is \(1/2\). Otherwise use both endpoints. A singleton is still tested. These operations and the interval intersections on page 23 require only integers with a common denominator.
+
+\see{The two types of optimality can differ greatly. A single nonzero rational point may invalidate a uniform test forever at a fixed width, even though a given nonzero profile can hit that point only at finitely many diagonal levels.}
+\nextpagechapter
+
+% Page 27
+\head{UNIFORM CERTIFICATES  /  RATIONAL PROFILES}{Rational profiles behind a finite miss}
+Take the constants from Theorem I. For square width \(n\ge W\), merge the scaled intervals over the targets for each center \(c/d\) separately, obtaining \(Y_{n,c}\). For missing centers use the empty set. Put \(d=ef\), with \((f,B)=1\) and \(e\mid B^k\) for some \(k\).
+
+\thm{Theorem K}{Counting and precision}The number \(C_n\) of bad residues modulo \(B^n\) on the grid from the origin is eventually periodic. At \(n\ge\max(W,k)\) it equals
+\[
+ C_n=\sum_{c=0}^{d-1}\#\{\ell\in\Z:M\ell\in Y_{n,c},\
+                                  \ell\equiv-cB^n\bmod d\}.           \tag{8}
+\]
+The distinct \(t=\ell/d\) so listed are exactly the infinite exceptions \(R_\infty\). For the set \(A_n\) of profiles missing an arc on that square,
+\[
+ \bigcup_{t\in R_\infty}(t+B^n\ZB)\ \subseteq\ A_n\ \subseteq\
+ \bigcup_{t\in R_\infty}(t+(B^n/e)\ZB).                                \tag{9}
+\]
+\proof The signed lift at \(r/B^n\) gives \(\ell=dr-cB^n\), allowing \(r\) to change by a whole modulus at the cut. Conversely each pair determines one residue by this equation. Distinct centers have disjoint neighborhoods. The state and \(B^n\bmod d\) are periodic from the stated level, the latter by reduction modulo \(e,f\).
+
+We have \(e\mid\ell\) and \(r\equiv t\pmod{B^n/e}\). Every pair recurs arbitrarily far out with the same missed target. Hence \(t\) itself misses that target on every finite square. Conversely an infinite exception must equal some such \(t\), by taking a constant subsequence of the bounded \(\ell\)'s. At each cyclic level its own residue \(r\) has center \((r-t)/B^n\) on the \(1/f\) grid. The estimate \(|t|\le H/(Md)\) places it within the strict localization radius since \(H<MB^n\tau\). Uniqueness gives \(\ell=dt\). This also proves (9).\qed
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+\((p,r)\)&\((3,3)\)&\((3,4)\)&\((5,3)\)&\((5,4)\)&\((5,5)\)\\\midrule
+Certified \(n\) onwards&5&8&9&9&17\\
+\(C_n\)&18&120&90&150&538\\
+\(\#R_\infty\)&7&19&23&37&101\\
+Ordinary members&7&19&9&19&67\\\bottomrule
+\end{tabular}\end{center}
+\see{In these five cases the counts are constant after the displayed cutoffs. For arbitrary rational arcs (8) gives a finite recipe. The precision loss in (9) is at most \(k\) rows. See \code{check\_window\_shadows.py}.}
+\nextpagechapter
+
+% Page 28
+\head{RECURRENCE  /  ALL ODD FACTORS}{An exact answer for two halves}
+Write \(W(p,r)\) for the least side of a diagonal square guaranteeing infinitely many visits to \emph{all} \(r\) equal open cells inside the same square, for every element of \(\Z_{2p}\) with no common rational. Here \(p\ge3\) may be any odd integer.
+
+\card{lite}{teal}{THEOREM 6 \quad ALL ODD FACTORS}{
+\[
+                     \boxed{\ W(p,2)=1+\lceil\log_4 p\rceil.\ }
+\]
+More generally a rectangle ending at \((n,n)\), with widths \(a,b\ge1\) in the \(2,p\) directions, works exactly when \(2^{a+b}\ge p\). Below threshold an eventual miss has \(\lceil p/2^{a+b}\rceil\) choices per step from each nonzero interior state of a fixed sign.}
+
+\proof Put \(B=2p\). All sufficiently late grid readings avoid \(0,1/2\) unless the restricted profile is zero, as in the endpoint argument on page 18. Suppose all sufficiently late rectangles miss a half. Each rectangle then lies entirely in one open half. Adjacent rectangles overlap, so their choices of half agree. Reflect the profile if necessary to arrange the lower half.
+
+At any sufficiently high fixed \(p\)-exponent \(j\), the union of these rectangles covers precisely the \(2\)-exponents \(j-a,\ldots,j+b\). At consecutive doubles, least residues in the lower half must coincide. Thus row \(j\) has one positive representative \(v_j\) at \(E_j=2^b B^j\), with
+\[
+                0<v_j< B^j/2^{a+1},\qquad v_{j+1}=v_j+k E_j.
+\]
+Conversely these relations put every late rectangle in the lower half. Set \(K=2^{a+b}\). Since \(0<v_j/E_j<1/(2K)\), the admissible jumps are exactly
+\[
+                     0\le k< p/K,\qquad k\in\Z.
+\]
+Indeed the distance from \(p/K\) to any smaller integer is at least \(1/K\). If \(K\ge p\) the representatives are constant, giving a common integer. Otherwise start sufficiently late with \(v_j=1\). Every sequence of admissible jumps is realized by nested residues. There are continuum many paths and only countably many common rationals. This proves both directions. A square of side one cannot cover two cells.\qed
+
+\see{Every equal partition into \(r\ge2\) cells includes cells on opposite sides of \(1/2\). Hence \(W(p,r)\ge\max\{1+\lceil\log_4 p\rceil,\lceil\sqrt r\rceil\}\), the second bound being the number of available readings.}
+\nextpagechapter
+
+% Page 29
+\head{RECURRENCE  /  GENERAL DECISION}{An algorithm for arbitrary resolution}
+There is a terminating integer procedure for all odd \(p\ge3\) and \(r\ge2\). Its complexity can be large. Page 18 gives the graph and page 23 gives the finiteness input.
+
+\thm{Theorem 7}{An exact return-walk formula}At width \(w\ge1\), let \(A_w\) be the adjacency matrix of the graph of bad open cells, and \(v_w\) its number of vertices. Then
+\[
+ W(p,r)=1+\min\left\{ w\ge1:
+   (A_w^k)_{ii}\le1\ \text{for all }i,\ 1\le k\le2v_w\right\}.
+\]
+An empty graph passes the test. The criterion also works for any finite list of nonempty rational open arcs, including the case \(w=0\) with the refinement on page 18.
+
+\proof If each cyclic component is simple, no closed walk can leave it, and a starting vertex and length specify at most one closed walk. Conversely a nonsimple strongly connected component with a cycle has a vertex with two different successors within the component. Follow each edge by a shortest route back. These two loops, each of length at most \(v_w\), can be concatenated in either order to give distinct closed walks of the same length. Apply Theorem F.
+
+The minimum exists. A multiplier \(D\) from Theorem I works at a sufficiently large square. Eventual failure there would give \(\dist{D y_n}<1/(2p+1)\) eventually. Short representatives would stabilize by consecutive divisibility, making \(D\alpha\) an integer. Cancelling the factors of \(D\) supported on \(2p\) gives a common rational, a contradiction.\qed
+
+\sub{Further exact values}
+\begin{center}\small
+\begin{tabular}{@{}c|rrrrrrr@{}}\toprule
+\(p\ \backslash\ r\)&2&3&4&5&6&7&8\\\midrule
+3&2&3&5&9&9&11&11\\
+5&3&6&6&6&&&\\
+7&3&8&8&&&&\\
+11&3&5&5&&&&\\
+13&3&12&&&&&\\\bottomrule
+\end{tabular}\end{center}
+Even at \(r=3\) the answer drops from \(8\) to \(5\) as \(p\) goes from \(7\) to \(11\). The formula does not require monotonicity in \(p\). Blank entries were not needed for these comparisons.
+
+\see{The command \code{python3 scripts/window\_size.py 7 3} tests successive sides by strongly connected components. The checker \code{check\_general\_windows.py} independently tests a lower witness and traverses the unpruned graph at the claimed threshold.}
+\nextpagechapter
+
+% Page 30
+\head{GLOBAL SAMPLING  /  ONE READING}{One modulus per dyadic interval}
+\thm{Theorem L}{A fixed global test [1]}There is an explicit sequence \(q_n\) with exactly one term in each interval \([2^n,2^{n+1})\). For \(\alpha\in\Zh\),
+\[
+      \alpha\in\Z\quad\Longleftrightarrow\quad
+              t_{q_n}(\alpha)\notin\arc\text{ for all sufficiently large }n.
+\]
+Every fixed positive integer divides all sufficiently late terms.
+
+\sub{The construction and its size}
+Use rows \(k\ge1\), with \(Q_1=1\), \(m_k=k\lceil2^k/k\rceil\), and \(Q_{k+1}=m_k Q_k\). Row \(k\) consists of \(2^h Q_k\), \(0\le h<k\). Set \(s_k=k(k-1)/2\) and \(q_{s_k+h}=2^hQ_k\).
+\begin{center}
+\small
+\begin{tabular}{@{}rrl@{}}\toprule
+\(k\)&First index&Moduli\\\midrule
+1&0&1\\
+2&1&2, 4\\
+3&3&8, 16, 32\\
+4&6&72, 144, 288, 576\\
+5&10&1152, 2304, 4608, 9216, 18432\\\bottomrule
+\end{tabular}
+\end{center}
+\proof Since \(2^k\le m_k\le2^k+k-1\), the ratio \(b_k=Q_k/2^{s_k}\) is at least one. Directly \(b_1,\ldots,b_5<2\), and \(b_5=9/8\). For \(k\ge5\), induction gives \(b_k\le2-2k/2^{k-1}\). Indeed this holds at \(5\), and
+\[
+ b_{k+1}\le b_k+2(k-1)/2^k\le 2-2(k+1)/2^k .
+\]
+Thus \(2^n\le q_n<2^{n+1}\). Also \((k-1)!\mid Q_k\) because \(k\mid m_k\).
+
+Endpoint equality is impossible in sufficiently late rows since \(v_3(Q_k)\to\infty\). Horizontal doubling then gives one centered \(a_k\) with \(|a_k|<Q_k/3\). The last modulus of a row divides the next last modulus. Their representatives differ by less than \((1+m_k)Q_k/3\le2^{k-1}Q_k\), using \(k\le2^{k-1}\). This forces equality. Eventual divisibility by every fixed modulus makes this a global integer. The converse follows from \(\dist{t_N}\to0\) for ordinary integers.\qed
+
+\see{Lean uses row index \(i=k-1\). See \code{Schedule.one\_per\_interval}, \code{Schedule.integer\_iff} and \code{Schedule.infinite\_returns}.}
+\nextpagechapter
+
+% Page 31
+\head{GLOBAL SAMPLING  /  SIMULTANEOUS VISITS}{Four readings for all three thirds}
+\thm{Theorem M}{A global four-reading test}Use the fixed sequence on page 30. At each \(N=q_n\) divisible by six take the four moduli
+\[
+                       2N,\quad N,\quad 2N/3,\quad N/2 .               \tag{10}
+\]
+A global profile is nonordinary if and only if these four readings jointly visit all three open thirds for infinitely many \(n\). For any prescribed integer \(M\ge1\) one may retain only groups for which all four moduli are divisible by \(M\).
+
+\proof Let \(x=t_{2N}(\alpha)\). The four readings are \(x,2x,3x,4x\) modulo one. Suppose \(2x\in\arc\). Then \(x\in(1/6,1/3)\) or \(x\in(2/3,5/6)\).
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}\toprule
+Range of \(x\)&First third&Middle third&Last third\\\midrule
+\(1/6<x\le2/9\)&\(x\)&\(2x\)&\(4x\)\\
+\(2/9<x<1/3\)&\(x\)&\(2x\)&\(3x\)\\
+\(2/3<x<7/9\)&\(3x\)&\(2x\)&\(x\)\\
+\(7/9\le x<5/6\)&\(4x\)&\(2x\)&\(x\)\\\bottomrule
+\end{tabular}
+\end{center}
+In the first case \(2/3<4x\le8/9\). In the second \(2/3<3x<1\). Reflection supplies the last two cases. Theorem L gives infinitely many such \(N\) for each nonordinary profile. Eventually \(6M\mid N\), as required. For an ordinary integer all four distances to zero tend to zero.\qed
+
+\sub{The budget in actual moduli}
+The union of all groups (10) contains at most three distinct moduli in any dyadic interval. Indeed consecutive \(q_n\)'s have ratio at least two. The family \(2q_n/3\) contributes at most one per interval. The other three types in block \(j\) can only be \(2q_{j-1},q_j,q_{j+1}/2\), omitting unavailable terms. At least one adjacent ratio equals two, because two row transitions cannot be consecutive. Hence at most two distinct values remain.
+
+\card{shade}{teal}{A CONCRETE READING}{At modulus \(2N=144\), take residue \(29\). The four readings are \(29/144,\ 29/72,\ 29/48,\ 29/36\). The first, second and fourth occupy the three open thirds.}
+
+\see{The four-reading implication and the infinite return with any prescribed divisor are in Lean as \code{packet\_of\_center} and \code{Schedule.recurring\_packets}. The count of actual moduli is the argument on this page.}
+\nextpagechapter
+
+% Page 32
+\head{DENSE READINGS  /  A LINEAR BUDGET}{Several targets at one time}
+A single fixed interval can recognize ordinary integers. To reach every open arc, one needs more readings. We count distinct moduli in each \([2^n,2^{n+1})\), including every quotient used in a group.
+
+\thm{Theorem N}{Finite resolution}Fix \(m\ge2\). A set with at most \(6m\) moduli per dyadic interval gives every nonordinary profile infinitely many groups forming \(1/m\)-nets of the circle. All moduli in sufficiently late groups are divisible by any prescribed positive integer.
+
+For \(k\ge4m\), put \(N_k=k!\), \(H_k=\lceil\log_2(m(k+2))\rceil\), \(E_k=2^{H_k}N_k\). Use the centers \(q=2^h N_k\), \(0\le h\le H_k\). At each center take the single group
+\[
+                          q,\ q/2,\ \ldots,\ q/(3m).
+\]
+All the divisions are exact. Eventually \(k!\) is divisible by every \(jM\), \(1\le j\le3m\), for fixed \(M\). For a fixed \(j\), centers whose quotients \(q/j\) fall in one dyadic interval lie in a half-open interval \([A,2A)\). It meets at most one center per row and at most two rows since
+\[
+            E_k<2m(k+2)k!,\qquad N_{k+2}=(k+1)(k+2)k!>2E_k .
+\]
+This gives the cap \(6m\).
+
+\sub{One sufficient condition for a net}
+Let \(t=t_q(\alpha)\). We will show that at infinitely many centers
+\[
+                      \min_{1\le d\le m}\dist{dt}\ge1/(3m).           \tag{11}
+\]
+Among \(0,t,\ldots,3mt\) two have distance at most \(1/(3m+1)\), using the circular gaps. Hence \(|bt-a|\le1/(3m+1)\) with \(1\le b\le3m\), \(a\in\Z\). Write \(a/b=u/d\) in lowest terms. By (11) we have \(m<d\le3m\). For \(1\le j\le d\), \(jt\) is within \(1/(3m+1)\) of \(ju/d\). These rational points permute the \(d\)-grid. Thus the covering radius of the readings \(t_{q/j}=jt\) is at most
+\[
+                  \frac1{2d}+\frac1{3m+1}<\frac5{6m}.
+\]
+\see{The size of this group grows linearly with resolution. The least common multiple needed for the rigidity proof on the next page contributes no additional readings.}
+\nextpagechapter
+
+% Page 33
+\head{DENSE READINGS  /  EXACT BUDGET CRITERION}{When does a budget give dense tails?}
+\sub{Proof of (11)}
+Suppose (11) fails at every sufficiently late center. Choose
+\[
+  1\le d_q\le m,\qquad z_q\equiv d_q\alpha\bmod q,\qquad
+             |z_q|<q/(3m),\qquad e_q=z_q/d_q .
+\]
+If \(q\mid q'\), the integer \(d_qd_{q'}(e_{q'}-e_q)\) is divisible by \(q\). For \(q'=2q\) it has magnitude below \((2d_q+d_{q'})q/(3m)\le q\). All centers in a row therefore share one rational \(e_k\) with \(|e_k|<N_k/(3m)\).
+
+Since \(E_k\mid E_{k+1}\), the same cross product for the two last centers is divisible by \(E_k\). Its magnitude is below
+\[
+     m^2 (N_k+N_{k+1})/(3m)=m(k+2)N_k/3\le E_k/3 .
+\]
+The rational \(e\) is constant on a tail. Put \(D=\lcm(1,\ldots,m)\). Then \(De\in\Z\) and \(D\alpha\equiv De\bmod N_k\). Taking \(D\mid N_k\) gives \(D\mid De\), whence \(e\in\Z\). Taking \(Dn\mid N_k\) for each \(n\) gives \(\alpha=e\). This proves Theorem N by contraposition.\qed
+
+\card{lite}{teal}{THEOREM O \quad ALL RESOLUTIONS}{
+Let \(g(n)\) be a nondecreasing positive integer budget. There exists a fixed set with at most \(g(n)\) moduli in \([2^n,2^{n+1})\) giving every nonordinary profile dense tails if and only if \(g(n)\to\infty\). The positive direction still holds on restricting to multiples of any fixed integer.}
+
+\proof For \(m=2,4,8,\ldots\), retain only moduli from Theorem N in intervals whose budgets satisfy \(g(n)\ge12m\). This removes a finite prefix at each resolution. At any interval with largest active parameter \(m_*\), the total is \(<12m_*\le g(n)\) by geometric summation. If none is active the cost is zero.
+
+For finitely many prescribed open arcs choose \(m\) so each contains a ball of radius \(1/m\). Infinitely many whole groups of the remaining readings hit every arc in the list. A bounded budget cannot suffice by Theorem P on the next page.\qed
+\see{Reference [1] counts the readings issued at a step. Here the budget is charged at the dyadic interval of the actual modulus. No assertion about arbitrary oscillating budgets is implicit.}
+\nextpagechapter
+
+% Page 34
+\head{DENSE READINGS  /  THE CONVERSE}{Avoiding moving targets}
+Suppose \(\mathcal Q\) is infinite with at most \(K\) moduli per dyadic interval. For each \(q\in\mathcal Q\), prescribe a finite or countable list of targets \(u_{\ell,q}\in\T\), using a common index set. The argument below adapts the dyadic method in [4, \S3].
+
+\thm{Theorem P}{Simultaneous avoidance}Take \(1/2<\lambda<1\) and positive integers \(r_\ell\) with
+\[
+                 8K\sum_\ell(2\lambda)^{-r_\ell}\le1-\lambda .        \tag{12}
+\]
+There is a single \(\alpha\in\Zh\) satisfying
+\[
+     \dist{t_q(\alpha)-u_{\ell,q}}\ge 2^{-r_\ell-1}
+          \quad(q\in\mathcal Q,\ q\ge2^{r_\ell}).                     \tag{13}
+\]
+
+\proof First use only blocks \(2^n\le q<2^{n+1}\), \(0\le n\le N\), and the indicated pairs in (13). There are finitely many by (12). Set \(P=2^{N+1}\), \(j=N-n\). Then \(2^j<P/q\le2^{j+1}\). At level \(s=j+r_\ell+1\) remove every half-open dyadic interval in \([0,1)\) of length \(2^{-s}\) meeting
+\[
+                      \{z:\dist{zP/q-u_{\ell,q}}<2^{-r_\ell}\}.
+\]
+Each such interval lies in the set with twice the radius, since \(zP/q\) varies there by at most \(2^{-r_\ell}\). On a level-\(j\) interval this map travels a distance in \((1,2]\). Splitting the image into at most two intervals of length at most one shows that the enlarged target occupies length at most \(8\cdot2^{-r_\ell}\). This also bounds the fraction removed from each level-\(j\) interval.
+
+Let \(\mu_s\) be the surviving length after all removals through level \(s\), with \(\mu_0=1\). The survivors at level \(j\) are unions of whole intervals of that level. For fixed \(\ell,s\) at most \(K\) moduli contribute. Thus
+\[
+ \mu_s\ge\mu_{s-1}
+     -8K\sum_{\ell:\ r_\ell+1\le s}2^{-r_\ell}\mu_{s-r_\ell-1}.
+\]
+Inductively \(\mu_s\ge\lambda\mu_{s-1}\), since each earlier length in the sum is at most \(\lambda^{-r_\ell}\mu_{s-1}\). Use (12). Round \(Pz\) for a survivor to the nearest integer. The error in each relevant phase is at most \(1/(2q)\le2^{-r_\ell-1}\), giving (13). Compactness passes from all finite stages to one global profile.\qed
+\see{Taking a single target zero with a sufficiently large \(r\) produces a nonordinary profile whose tail misses a neighborhood of zero. Finite sets cannot give dense tails either. This completes the converse in Theorem O.}
+\nextpagechapter
+
+% Page 35
+\head{DENSE READINGS  /  CONSEQUENCES}{What a bounded sampler can miss}
+\sub{How many readings for one resolution?}
+For one target, take \(r\ge4\), \(2^r\ge64Kr\), and \(\lambda=1-1/(r+1)\). Since \(\lambda^{-r}<3\), condition (12) holds. Taking the least such \(r\) shows that a profile can keep every sufficiently late phase a distance \(\gg1/(K\log(2K))\) from zero. This profile is nonordinary. Thus any budget that guarantees arbitrarily late \(1/m\)-nets for every nonordinary profile must satisfy
+\[
+                    K\gg m/\log(2m).
+\]
+Theorem N supplies \(K=6m\). The logarithmic gap remains. With two targets one can avoid fixed neighborhoods of both \(0\) and \(1/2\).
+
+\sub{Making every limit point uniformly hard to approximate}
+Fix \(\eps>0\). There is \(c=c(K,\eps)>0\) such that for uncountably many profiles, every accumulation point \(y\) along \(\mathcal Q\) as \(q\to\infty\) satisfies
+\[
+               \dist{y-a/d}\ge c\,d^{-2-\eps}
+                  \qquad(d\ge1,\ a\in\Z).                            \tag{14}
+\]
+Use constant targets \(a/d\) for \(0\le a<d\) and put
+\[
+                    r_{a,d}=R+\lceil(2+\eps)\log_2 d\rceil .
+\]
+Choose \(\lambda<1\) sufficiently close to one that \((2+\eps)\log_2(2\lambda)>2\). The sum in (12) is bounded by
+\[
+               (2\lambda)^{-R}
+                   \sum_{d\ge1}d^{1-(2+\eps)\log_2(2\lambda)}.
+\]
+Choose \(R\) large enough to spend at most half the allowance. Each fixed target's cutoff disappears along any subsequence tending to infinity. Formula (13) gives (14) with \(c=2^{-R-2}\).
+
+For any countable list of profiles \(\alpha_i\), spend the remaining allowance on the moving targets \(t_q(\alpha_i)\) with exponents increasing sufficiently rapidly. Equation (13) excludes every member of this list, keeping the same \(c\). Hence the family satisfying (14) is uncountable.\qed
+
+\see{The exponent in (14) is asserted for each chosen positive \(\eps\). The profile may depend on \(\eps\). The argument does not give the endpoint exponent two.}
+\nextpagechapter
+
+% Page 36
+\head{READER GUIDE  /  VERIFICATION}{What has been checked?}
+The manuscript gives the arguments throughout. The table distinguishes proofs checked by Lean, results with additional exact finite computations, and arguments on paper. Where a row is only partly formalized, the last column specifies the part.
+
+\begin{center}
+{\fontsize{9.6}{12.1}\selectfont
+\begin{tabular}{@{}P{48pt}P{151pt}P{253pt}@{}}\toprule
+Pages&Claim&Verification\\\midrule
+3--6&1. Optimal count&Written proof. Lean proves the block lemma. Finite tests check lifts and the schedule.\\
+7--8&2. Varying rows&Lean proves the count, nonzero children, path bijection and realization. Rate, dimension and full-rate codes have written proofs.\\
+9--10&A, B. Sharp strip and bits&Lean, including nonrationality and the decoder.\\
+11--13&3--5. Rational heights and lists&Written proofs and finite checks of counts, residues and both height constructions.\\
+14--17&C, E. Fixed thirds&Lean proves the seven exceptions. The finite version has a proof and exact checks.\\
+18--22&D, F--H. Optimal windows&Graph proof with integer calculations. A separate direct enumeration checks the five bad sets.\\
+23--27&I--K. Multiplier tests&Written proofs and closed-interval computations with rational endpoints. The existence proof uses [2].\\
+28--29&6, 7. General resolution&Written proofs. The checker reproduces the table and compares two graph computations.\\
+30--31&L, M. Sparse global tests&Lean proves the sequence test and recurring groups. The cap of three uses the counting argument on page 31.\\
+32--35&N--P. Density and avoidance&Written proofs, including a self-contained version of the dyadic argument inspired by [4].\\\bottomrule
+\end{tabular}}
+\end{center}
+\sub{How to reproduce the checks}
+Use the pinned Lean toolchain and Mathlib revision. On a fresh checkout, fetch the Mathlib build cache with \code{lake exe cache get}, then run
+\begin{quote}
+\ttfamily\small
+lake build\\
+lake env lean TwoPrimeWindows.lean\\
+python3 -B scripts/check\_all.py
+\end{quote}
+The root Lean file prints the axiom dependencies of the main declarations. The Python runner compares every report with its recorded output. It uses only the standard library and ordinary integer and rational arithmetic.
+
+\see{The repository contains the editable source and a build script for this note. Computational checks of examples do not substitute for the infinite arguments. The scripts contributing to the five exact thresholds are identified on pages 19 and 29.}
+\nextpagechapter
+
+% Page 37
+\head{DISCUSSION  /  SCOPE}{The question this answers}
+A compatible system is a point of the profinite completion \(\Zh\). The ordinary signed integers form a countable dense subgroup. Each reading \(t_q\) is a continuous homomorphism to \(\T\), or character. This makes the problem a special case of recognizing a subgroup by a sequence of characters.
+
+\sub{Which part is classical?}
+Beiglböck, Steineder and Winkler [5] give an existence theorem for character sequences on compact metrizable abelian groups. Stronger summability conditions for countable subgroups of the circle occur in [8]. Our setting specifies the ambient group, the particular subgroup, the allowed characters \(x\mapsto t_q(x)\), and the yes-or-no predicate. The cost is the number of distinct denominators through a numerical cutoff.
+
+Theorem 1 gives the leading cost for these restrictions. It also supplies a sequence for which every ordinary integer has \(\sum_{q\in\mathcal Q}\dist{t_q(x)}^\beta<\infty\) for each \(\beta>0\), by applying dyadic summation to \(N(X)=O(\log X)\). Every other profile has infinitely many terms exceeding \(1/s\) before taking the power.
+
+\sub{Which part is specific to this note?}
+The starting strip threshold, the earlier square bounds and the sequence with one reading in every dyadic interval come from [1]. Here we develop the optimal count, branch and coding formulas, finite survivor classifications, height estimates and exact recurring windows. These connect with the classical study of expanding maps with holes [3] and digit sets described by graphs [7]. This note makes no claim of bibliographic priority.
+
+\card{shade}{teal}{THREE QUESTIONS LEFT OPEN HERE}{
+\textbf{Second-order cost.} Can one recognize with \(N(X)=\log_s X+O_s(1)\)? The packing bound (L) would then be tight up to a bounded error.
+
+\textbf{Resolution.} For fixed \(p\), how quickly does \(W(p,r)\) grow with \(r\)? The finite test on page 29 always terminates. A simple asymptotic formula would say more.
+
+\textbf{Dense readings.} Is the least cap for \(1/m\)-nets linear in \(m\)? Pages 32 and 35 leave a logarithmic gap.}
+\see{These are questions arising from the results here. We do not assert they are established named problems. The tests concern infinitely many observations.}
+\nextpagechapter
+
+% Page 38
+\head{SOURCES  /  RESEARCH NOTE}{References}
+{\small
+\setlength{\parskip}{8pt}
+[1]\quad\textit{Two Primes and the Middle Third}. Project research note, 13 December 2026, 8 pages. The starting tests are on pp.~1--2 and 6--8. The five earlier sufficient squares are on p.~4. The proofs needed here have been restated so that the present note is self-contained apart from the classical input on p.~23.
+
+[2]\quad P. Shmerkin, \textit{On Furstenberg's intersection conjecture, self-similar measures, and the \(L^q\) norms of convolutions}, arXiv:1609.07802, \S1.1, p.~2. Source for Furstenberg's closed-set theorem for multiplicatively independent maps.
+
+[3]\quad P. Glendinning and N. Sidorov, \textit{The doubling map with asymmetrical holes}, arXiv:1302.2486. Background on forward orbits with forbidden intervals.
+
+[4]\quad Y. Peres and W. Schlag, \textit{Two Erd\H{o}s problems on lacunary sequences: Chromatic number and Diophantine approximation}, arXiv:0706.0223, \S3. The dyadic argument on page 34 allows shifting targets and gives its constants explicitly.
+
+[5]\quad M. Beiglböck, C. Steineder and R. Winkler, \textit{Sequences and filters of characters characterizing subgroups of compact abelian groups}, arXiv:math/0412447. General context for characterizing subgroups.
+
+[6]\quad J. D. Lichtman, \textit{A short proof of the twin prime and Goldbach conjectures over \(\mathbb F_q[T]\)}, pp.~2--3. The generating-function perspective motivated the check on page 21. No result from that manuscript is used in a proof.
+
+[7]\quad W. Abram and J. C. Lagarias, \textit{\(p\)-adic path set fractals and arithmetic}, arXiv:1210.2478. Related work on graph descriptions and dimension for \(p\)-adic digit sets.
+
+[8]\quad M. Beiglböck, \textit{Strong characterizing sequences of countable groups}. Author's manuscript, pp.~1--2. Summability and subgroup recognition in the circle.
+\par}
+\sub{Reproducible source information}
+Select a reference from [2] through [8] to open its source. The input note [1] is identified by its SHA-256 digest.
+\begin{center}
+{\ttfamily\fontsize{9.1}{11}\selectfont 72c98cdd9a276d0921eabe31e25e81c37e8886f7e133de8d5619b2104b8f3e01}
+\end{center}
+\see{Two-prime windows \quad/\quad Research note \quad/\quad 13 December 2026\par
+Source, formal statements and exact computations at github.com/tomdif/TwoPrimeWindows.}
+
+\end{document}

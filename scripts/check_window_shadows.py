@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact unnormalized exception counts and all infinite rational exceptions.
-See WINDOW_LAW.md, equations (3)--(6). No real-number arithmetic.
+See Theorem K in paper/windows.tex. All calculations are exact.
 """
 from fractions import Fraction as Q
 from math import gcd, lcm

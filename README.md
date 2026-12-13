@@ -1,5 +1,7 @@
 # Two-prime windows
 
+**[Read the paper](output/pdf/Two_Prime_Windows.pdf)** · [Proof guide](PROOFS.md) · [Lean declarations](TwoPrimeWindows.lean) · [Recorded computations](checks/)
+
 A compatible residue system assigns a remainder to every positive modulus. If one modulus divides another, the larger remainder must reduce to the smaller. Such a system need not come from a single signed integer.
 
 ## How many tests force an integer?
@@ -64,8 +66,8 @@ python3 -B scripts/check_all.py
 
 The first command fetches the Mathlib build cache on a fresh checkout. The root file prints the axioms of the principal Lean theorems. The Python checks require Python 3.9 or newer and the standard library. They use exact arithmetic, with a second direct enumeration for the sharp windows. The runner compares the results with the [recorded checks](checks/).
 
-The Lean proofs also cover the [exact strip threshold and hidden binary sequences](TwoPrimeWindows/MiddleHidden.lean), the [global test](TwoPrimeWindows/MiddleGlobal.lean), [one test per dyadic interval](TwoPrimeWindows/OnePerInterval.lean), and [four simultaneous readings for all thirds](TwoPrimeWindows/FourReadings.lean). These are mathematical theorems about infinite profiles. A finite transcript alone can always be matched by an ordinary integer.
+The Lean proofs also cover the [global test](TwoPrimeWindows/MiddleGlobal.lean), [one test per dyadic interval](TwoPrimeWindows/OnePerInterval.lean), and [four simultaneous readings for all thirds](TwoPrimeWindows/FourReadings.lean). These are mathematical theorems about infinite profiles. A finite transcript alone can always be matched by an ordinary integer.
 
 ## Background and scope
 
-This work develops the questions and examples in *Two Primes and the Middle Third*, research note dated 13 December 2026. That note gives the earlier sufficient sizes in the table. The aim here is exact recurrence, classification of exceptions and sparse integer recognition. No priority claim is made.
+This work develops the questions and examples in *Two Primes and the Middle Third*, research note dated 13 December 2026. That note gives the earlier sufficient sizes in the table. The aim here is exact recurrence, classification of exceptions and sparse integer recognition. For context on characterizing subgroups see [Beiglböck, Steineder and Winkler](https://arxiv.org/abs/math/0412447). Here the readings are restricted to normalized remainders and the cost counts distinct moduli. Pages 37 and 38 discuss related work and open questions. No priority claim is made.

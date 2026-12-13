@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact certificates for WINDOW_LAW.md.
+"""Exact certificates for Theorem J in paper/windows.tex.
 Integer grids and rational endpoints only. The proof of necessity for
 unbounded multipliers uses the ladder argument, not a finite D search.
 """

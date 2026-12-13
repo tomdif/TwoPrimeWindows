@@ -1,0 +1,54 @@
+# Proof guide
+
+Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for definitions, proofs and references. The [main argument](OPTIMAL_SAMPLING.md) can also be read on GitHub. This is a research note. A written proof, a finite calculation and a Lean theorem provide different kinds of evidence.
+
+## Results in reading order
+
+| Pages | Question and result | What to inspect |
+|---|---|---|
+| 3–6 | How many moduli suffice? Theorem 1 gives the optimal asymptotic leading constant for every integer $s\ge3$. | Written packing argument and explicit schedule. [Block lemma in Lean](TwoPrimeWindows/RadixBlock.lean) and [finite checks](scripts/check_optimal_sampling.py). |
+| 7–8 | How many choices survive? Theorem 2 gives a product rule for varying rows with nested ends. | [One-step count](TwoPrimeWindows/Branching.lean) and [coding equivalence](TwoPrimeWindows/RowCoding.lean) in Lean. The dimension, rate and nonrational full-rate construction are written arguments. |
+| 9–10 | When does a fixed strip force an integer? Theorems A and B include the equality case and a decoder for arbitrary binary data. | [Lean statements and proofs](TwoPrimeWindows/MiddleHidden.lean). Consult [MiddleStrip](TwoPrimeWindows/MiddleStrip.lean) for the direction above threshold. |
+| 11–13 | How many consecutive misses can a rational sustain? Theorems 3–5 include the optimal logarithmic coefficient for the first visit and the complete lists of surviving residues. | Written proofs and [finite comparisons](scripts/check_row_information.py). |
+| 14–17 | Which pairs miss one of the fixed open thirds? Theorem C gives seven possibilities. Theorem E gives 16 or 18 for large finite rectangles. | [Lean proof of the infinite classification](TwoPrimeWindows/SevenThirds.lean) and [finite enumerator](scripts/check_finite_rectangles.py). |
+| 18–22 | How small are the sharp recurring squares? Theorems D and F–H prove the five main thresholds, counting and resilience under sparse deletions. | [Graph, lower witnesses and direct enumeration](scripts/check_recurrent_windows.py) with written proofs. |
+| 23–27 | Which single multipliers work uniformly? Theorems I–K classify the multipliers, count finite exceptions and identify rational limits. | Written arguments using Furstenberg's theorem and exact [square](scripts/check_window_law.py), [rectangular](scripts/check_rectangular_windows.py) and [rational](scripts/check_window_shadows.py) computations. |
+| 28–29 | What happens at other resolutions? Theorems 6 and 7 give a formula for halves and a terminating test at every resolution. | Written proofs, [calculator](scripts/window_size.py) and [checks of 19 pairs](scripts/check_general_windows.py). |
+| 30–31 | Can we use just one modulus per dyadic interval? Theorems L and M give the schedule and a four-reading consequence. | [Lean sequence theorem](TwoPrimeWindows/OnePerInterval.lean) and [simultaneous visits](TwoPrimeWindows/FourReadings.lean). The counting argument for the union of groups is on page 31. |
+| 32–35 | When can the readings become dense? Theorems N–P classify nondecreasing budgets and give a moving-target obstruction for bounded budgets. | Written proofs. The remaining gap for a single resolution is stated on page 35. |
+| 36–38 | How does this fit the literature? | Verification guide, open questions and references. |
+
+## Scope of the statements
+
+- A profile is specified by compatible integer remainders. In Lean, `Profile.value⁆ can be any representative. The predicates use congruences.
+- A theorem about powers of $B$ constrains only the profinite components supported on $B$. For $B=6$ this is the pair at 2 and 3.
+- Endpoints are excluded from every open cell. The seven-exception result concerns **three fixed thirds**, with endpoints at $0,1/3,2/3$.
+- The sharp square results refer to simultaneous visits inside a square whose upper corner is on the diagonal. The width $w$ in the graph code corresponds to side $w+1$.
+- In the asymptotic sampling theorem the counted quantity is the number of distinct selected moduli no greater than $X$. A bound on each individual dyadic interval is a different requirement.
+- A finite collection of readings can always be realized by an ordinary integer at its least common multiple. All the recognition theorems are statements about infinite sequences.
+
+## How to check
+
+Use the [pinned toolchain](lean-toolchain) and the Mathlib revision in [lake-manifest.json](lake-manifest.json).
+
+```sh
+lake exe cache get
+lake build
+lake env lean TwoPrimeWindows.lean
+python3 -B scripts/check_all.py
+```
+
+The [root file](TwoPrimeWindows.lean) calls `#print axioms⁆ for the main declarations. The [stored output](checks/lean.txt) uses only `propext⁆, `Classical.choice⁆, and `Quot.sound⁆. Axiom output checks dependencies of the formal statements. Read those statements to see their scope.
+
+The Python runner compares each report with the checked-in text under [checks](checks/). Use Python 3.9 or later with assertions enabled. These scripts have no third-party dependencies. They include both exact certificate calculations and finite sanity checks of infinite theorems. The general calculator accepts any odd second factor of at least three and an integer resolution of at least two. Its interval and graph sizes may be large.
+
+## Rebuild the paper
+
+Install Tectonic and the Python packages listed in [paper/requirements.txt](paper/requirements.txt). Run
+
+```sh
+python3 -m pip install -r paper/requirements.txt
+python3 -B paper/build.py
+```
+
+The [TeX source](paper/windows.tex) supplies the mathematics. The [build script](paper/build.py) draws the examples, sets PDF metadata, adds navigation, and checks page count, margins and reference links. Rebuilds can differ in PDF metadata and internal identifiers. Compare rendered pages or extracted text for the same typesetting environment.
