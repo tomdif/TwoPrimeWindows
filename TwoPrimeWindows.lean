@@ -1,7 +1,8 @@
 module
 public import TwoPrimeWindows.SevenThirds
-public import TwoPrimeWindows.MiddleHidden
-public import TwoPrimeWindows.OnePerInterval
+public import TwoPrimeWindows.RowCoding
+public import TwoPrimeWindows.RadixBlock
+public import TwoPrimeWindows.FourReadings
 
 /-!
 # Two-prime windows
@@ -23,3 +24,12 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Schedule.one_per_interval
 #print axioms Schedule.integer_iff
 #print axioms Schedule.infinite_returns
+#print axioms packet_of_center
+#print axioms Schedule.recurring_packets
+
+#print axioms Rows.rigid_iff
+#print axioms Rows.branchEquiv
+#print axioms Rows.children_nonzero
+#print axioms Rows.Layout.coding
+#print axioms Rows.Layout.independent_symbols
+#print axioms Radix.propagate

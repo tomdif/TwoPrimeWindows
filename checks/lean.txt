@@ -9,3 +9,13 @@
 'LocalTransfer.Dyadic.Profile.Schedule.one_per_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LocalTransfer.Dyadic.Profile.Schedule.integer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LocalTransfer.Dyadic.Profile.Schedule.infinite_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.packet_of_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Schedule.recurring_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Rows.rigid_iff' depends on axioms: [propext, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Rows.branchEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Rows.children_nonzero' depends on axioms: [propext, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Rows.Layout.coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalTransfer.Dyadic.Profile.Rows.Layout.independent_symbols' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalTransfer.Dyadic.Profile.Radix.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
