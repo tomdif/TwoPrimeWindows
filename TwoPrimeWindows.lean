@@ -15,6 +15,7 @@ public import TwoPrimeWindows.ReturnTensor
 public import TwoPrimeWindows.ReturnBudget
 public import TwoPrimeWindows.ReturnTheorem
 public import TwoPrimeWindows.MarkedOne
+public import TwoPrimeWindows.ReturnDensity
 
 /-!
 # Two-prime windows
@@ -175,3 +176,22 @@ open LocalTransfer.Dyadic.Profile
 #print axioms TwoPrimeWindows.Marked.full_closed
 #print axioms TwoPrimeWindows.Marked.one_grid
 #print axioms TwoPrimeWindows.Marked.one_real
+
+#print axioms TwoPrimeWindows.Returns.Kernel.upper_mean_count
+#print axioms TwoPrimeWindows.Returns.Kernel.regular_count
+#print axioms TwoPrimeWindows.Returns.Orbit.total_variation
+#print axioms TwoPrimeWindows.Returns.capture_phases
+#print axioms TwoPrimeWindows.Returns.Orbit.capture
+#print axioms TwoPrimeWindows.Returns.Captured.compare
+#print axioms TwoPrimeWindows.Returns.Captured.code
+#print axioms TwoPrimeWindows.Returns.Captured.hits
+#print axioms TwoPrimeWindows.Returns.Budget.State.deletions
+#print axioms TwoPrimeWindows.Returns.Budget.condition
+#print axioms TwoPrimeWindows.Returns.Budget.proportion
+#print axioms TwoPrimeWindows.Returns.Budget.Capacity.cover
+#print axioms TwoPrimeWindows.Returns.Scale.Fits.capacity
+#print axioms TwoPrimeWindows.Returns.conditional_proportion
+#print axioms TwoPrimeWindows.Returns.uniform_proportion
+#print axioms TwoPrimeWindows.Returns.many_returns
+#print axioms TwoPrimeWindows.Returns.mixed_proportion
+#print axioms TwoPrimeWindows.Returns.binary_proportion

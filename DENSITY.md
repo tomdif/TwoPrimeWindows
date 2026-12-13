@@ -166,6 +166,33 @@ The same damping factor $1-w_j/2$ dominates the modulus and is a nonnegative com
 
 The conditional probability inequality becomes $p(I)\le\lambda^{-|V\setminus I|}p(V)$. There is no need for $|I|\ge D$ once the expectation estimate in Section 3 holds. Run the same proof until $p(I)>2^{-D}$ and absorb $\log_2(1/\lambda)$ into the final constant.
 
-### Verification scope
+## An explicit bound checked in Lean
 
-The [near-quadratic length theorem](TwoPrimeWindows/ReturnTheorem.lean) and its supporting lemmas are checked in Lean. The extension to a uniform proportion and the unequal-probability argument on this page are written proofs.
+Write $h=\lceil\log_2(4r)\rceil$ and $D=(h+6)d$. Using the [same constant as in the length theorem](QUADRATIC.md#an-explicit-version-checked-in-lean), take
+$$
+              F=32^4 C(b,r)d^2(1+\lfloor\log_{16}d\rfloor)^4 .
+$$
+For all $v\ge0$, let $R(I)$ count the subsets of $I$ returning to the open box, and put $V=\{0,\ldots,v-1\}$. Lean proves the following bounds.
+$$
+ \begin{aligned}
+    &\exists I\subseteq V,\qquad
+       |V\setminus I|+D\le F,\qquad 2^{|I|}<2^D R(I),\\
+    &2^v<2^F R(V).
+ \end{aligned}
+$$
+This gives the unconditional probability bound $2^{-F}$ for the uniform distribution. The first line is stronger in another direction. **After fixing at most $F-D$ digits to zero, the exponent is linear in the dimension.** The positions to fix may depend on the orbit. On the examples with only the empty return at length $w$, any such $I$ has $|I|<D$, so one must fix at least $w-D+1$ positions. Thus the quadratic power of $d$ is necessary for conditioning too.
+
+The second line gives at least $2^m$ distinct *nonempty* returning subsets as soon as $v\ge F+m$, by integrality and strict inequality.
+
+### Verification guide
+
+| Step | Lean source |
+|---|---|
+| Count successful words in the kernel estimate | [ReturnMean](TwoPrimeWindows/ReturnMean.lean), `Kernel.upper_mean_count` |
+| Sum variation over intervals and construct the bounded set | [ReturnCapture](TwoPrimeWindows/ReturnCapture.lean), `Orbit.total_variation` and `Orbit.capture` |
+| Compare records and locate single deletions | [ReturnLocalized](TwoPrimeWindows/ReturnLocalized.lean), `Captured.compare` and `Captured.hits` |
+| Bound the number of actual deletions and condition on zeros | [ReturnBudget](TwoPrimeWindows/ReturnBudget.lean), `Budget.State.deletions`, `Budget.condition` and `Budget.proportion` |
+| Apply the selection argument and verify parameters | [ReturnCapacity](TwoPrimeWindows/ReturnCapacity.lean) and [ReturnWide](TwoPrimeWindows/ReturnWide.lean) |
+| Uniform bounds for all lengths and mixed radix weights | [ReturnDensity](TwoPrimeWindows/ReturnDensity.lean), `conditional_proportion`, `uniform_proportion`, `many_returns`, `mixed_proportion` and `binary_proportion` |
+
+The formal proof uses larger constants than the asymptotic proof above. With $X=2^s$ from the [explicit length argument](QUADRATIC.md#an-explicit-version-checked-in-lean), use the parameters for $32s$, except that the digit count parameter stays at $X$. Take $Y=X^{22}$, $\eta=X^{-50}$ and $\tau=X^{-32}$. The constant in the bound for the number of deletions grows by at most $32^4$. The unequal-probability extension in Section 6 has a written proof.

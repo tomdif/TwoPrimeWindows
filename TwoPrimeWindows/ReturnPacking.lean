@@ -160,23 +160,34 @@ lemma norm_unit_multiple {a : ℤ} (ha : a ≠ 0) (hu : |a| ≤ (1:ℤ)) (y : �
   · simp
   · simpa using hw
 
-lemma Packed.binary {v R : ℕ} (h : Packed x B I 1 ε n)
-    (hv : I.card ≤ v) (hn : n ≤ R) (he : 0 ≤ ε) (he' : (v:ℝ)*(2*(R*ε)) ≤ 1/8)
-    (hs : J ⊆ I) (hb : ∀ i, |(k i:ℝ)| ≤ B) (hw : 1/8 < variation x I k)
+lemma peak_of_variation {v R : ℕ} (hv : I.card ≤ v) (he : 0 ≤ ε)
+    (he' : (v:ℝ)*(2*(R*ε)) ≤ 1/8) (hw : 1/8 < variation x I k) :
+    ∃ j ∈ I, 2*(R*ε) < circleDist (dot k (x j)) := by
+  by_contra! h0
+  apply hw.not_ge
+  apply (sum_le_sum h0).trans
+  rw [sum_const,nsmul_eq_mul]
+  exact (mul_le_mul_of_nonneg_right (by exact_mod_cast hv) (by positivity)).trans he'
+
+lemma Packed.binary_peak {R : ℕ} (h : Packed x B I 1 ε n)
+    (hn : n ≤ R) (he : 0 ≤ ε)
+    (hs : J ⊆ I) (hb : ∀ i, |(k i:ℝ)| ≤ B)
+    (hex : ∃ j ∈ I, 2*((R:ℝ)*ε) < circleDist (dot k (x j)))
     (hc : ∀ l ∈ J, circleDist (dot k (x l)) ≤ ε) :
     Packed x B J 1 ε (n+1) := by
-  have hex : ∃ j ∈ I, 2*(R*ε) < circleDist (dot k (x j)) := by
-    by_contra! h0
-    apply hw.not_ge
-    apply (sum_le_sum h0).trans
-    rw [sum_const,nsmul_eq_mul]
-    exact (mul_le_mul_of_nonneg_right (by exact_mod_cast hv) (by positivity)).trans he'
   obtain ⟨j,hj,hj'⟩ := hex
   refine h.advance hs hb hj ?_ hc
   intro a ha hu
   norm_num only [Nat.cast_one,mul_one] at *
   apply lt_of_le_of_lt _ (hj'.trans_le (norm_unit_multiple ha hu _))
   gcongr
+
+lemma Packed.binary {v R : ℕ} (h : Packed x B I 1 ε n)
+    (hv : I.card ≤ v) (hn : n ≤ R) (he : 0 ≤ ε) (he' : (v:ℝ)*(2*(R*ε)) ≤ 1/8)
+    (hs : J ⊆ I) (hb : ∀ i, |(k i:ℝ)| ≤ B) (hw : 1/8 < variation x I k)
+    (hc : ∀ l ∈ J, circleDist (dot k (x l)) ≤ ε) :
+    Packed x B J 1 ε (n+1) := by
+  exact h.binary_peak hn he hs hb (peak_of_variation hv he he' hw) hc
 
 lemma Packed.scaled {R H : ℕ} (h : Packed x B I m ((1/2:ℝ)^H) n)
     (hn : n < R) (hm : 0 < m) (he : 2*((R:ℝ)*m*(1/2:ℝ)^H) ≤ ε)

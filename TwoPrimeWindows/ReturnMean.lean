@@ -5,8 +5,7 @@ public import TwoPrimeWindows.ReturnKernel
 # The initial Fourier estimate from the subset sums
 
 The lower bound on the score follows by computing one sum two ways.
-The upper estimate on the kernel is needed only at nonempty subset
-sums. The proof applies before or after any deletions.
+Count the subsets that return and use the tail bound elsewhere. The proof applies before or after any deletions.
 -/
 @[expose] public section
 namespace TwoPrimeWindows.Returns
@@ -19,6 +18,33 @@ variable {d D r : ℕ} {x : ℕ → Fin d → ℝ} {I A V : Finset ℕ} {k : Fre
 /-- Each nonempty choice fails the strict return test in some coordinate. -/
 def Avoids (x : ℕ → Fin d → ℝ) (r : ℕ) (V : Finset ℕ) : Prop :=
   ∀ A ⊆ V, A.Nonempty → ∃ i, 1/(r:ℝ) ≤ circleDist (pointSum x A i)
+
+/-- All choices returning to the open box, including the empty choice
+when the radius is positive. -/
+def returning (x : ℕ → Fin d → ℝ) (r : ℕ) (I : Finset ℕ) :=
+  I.powerset.filter fun A => ∀ i, circleDist (pointSum x A i) < 1/(r:ℝ)
+
+@[simp] lemma mem_returning : A ∈ returning x r I ↔
+    A ⊆ I ∧ ∀ i, circleDist (pointSum x A i) < 1/(r:ℝ) := by
+  simp only [returning,mem_filter,mem_powerset]
+
+lemma returning_mono (h : I ⊆ V) : returning x r I ⊆ returning x r V := by
+  intro A ha
+  obtain ⟨ha,hr⟩ := mem_returning.mp ha
+  exact mem_returning.mpr ⟨ha.trans h,hr⟩
+
+lemma Avoids.count (ha : Avoids x r V) (hi : I ⊆ V) (hc : D ≤ I.card) :
+    2^D * (returning x r I).card ≤ 2^I.card := by
+  have hs : returning x r I ⊆ {∅} := by
+    intro A hA
+    obtain ⟨hA,hr⟩ := mem_returning.mp hA
+    rw [mem_singleton]
+    by_contra hh
+    obtain ⟨i,he⟩ := ha A (hA.trans hi) (nonempty_iff_ne_empty.mpr hh)
+    exact he.not_gt (hr i)
+  apply (Nat.mul_le_mul_left _ (card_le_card hs)).trans
+  rw [card_singleton,mul_one]
+  exact Nat.pow_le_pow_right (by decide) hc
 
 /-- Sum of the absolute values of the centered scalar representatives. -/
 def variation (x : ℕ → Fin d → ℝ) (I : Finset ℕ) (k : Frequency d) :=
@@ -107,27 +133,33 @@ lemma mean_identity (x : ℕ → Fin d → ℝ) (I : Finset ℕ) :
   simpa only [Complex.ofReal_re,Complex.re_ofReal_mul,Complex.re_sum]
     using congrArg Complex.re hs
 
+/-- The mean can be small even when many subsets return. -/
+lemma upper_mean_count (hl : K.Localized D r)
+    (h : 2^D * (returning x r I).card ≤ 2^I.card) :
+    ∑ k ∈ K.modes, K.weight k * (psi x I k).re ≤ 2 * (1/2:ℝ)^D := by
+  let P := fun A => ∀ i, circleDist (pointSum x A i) < 1/(r:ℝ)
+  have hA (A : Finset ℕ) (_ : A ∈ I.powerset) :
+      K.value (pointSum x A) ≤ (if P A then 1 else 0) + (1/2:ℝ)^D := by
+    split
+    · exact (K.bounds _).2.trans (le_add_of_nonneg_right (by positivity))
+    next hn =>
+      unfold P at hn
+      push Not at hn
+      exact (hl.tail _ hn).trans_eq (zero_add _).symm
+  have hs := sum_le_sum hA
+  rw [K.mean_identity,sum_add_distrib,← sum_filter,sum_const,sum_const,
+    nsmul_eq_mul,nsmul_eq_mul,mul_one,card_powerset] at hs
+  simp only [Nat.cast_pow,Nat.cast_ofNat] at hs
+  have hh : ((I.powerset.filter P).card:ℝ) ≤ (2:ℝ)^I.card * (1/2:ℝ)^D := by
+    rw [div_pow,one_pow,mul_one_div,le_div_iff₀ (by positivity),mul_comm]
+    exact_mod_cast h
+  apply le_of_mul_le_mul_left _ (show 0 < (2:ℝ)^I.card by positivity)
+  linarith only [hs,hh]
+
 lemma upper_mean (hl : K.Localized D r) (ha : Avoids x r V)
     (hi : I ⊆ V) (hc : D ≤ I.card) :
     ∑ k ∈ K.modes, K.weight k * (psi x I k).re ≤ 2 * (1/2:ℝ)^D := by
-  have hA (A : Finset ℕ) (hm : A ∈ I.powerset) :
-      K.value (pointSum x A) ≤ (if A = ∅ then 1 else 0) + (1/2:ℝ)^D := by
-    split
-    · exact (K.bounds _).2.trans (le_add_of_nonneg_right (by positivity))
-    next h =>
-      rw [zero_add]
-      exact hl.tail _ (ha _ ((mem_powerset.mp hm).trans hi) (nonempty_iff_ne_empty.mpr h))
-  have hs := sum_le_sum hA
-  rw [K.mean_identity,sum_add_distrib,sum_ite_eq',sum_const,nsmul_eq_mul,card_powerset] at hs
-  simp only [mem_powerset,empty_subset,ite_true,Nat.cast_pow,Nat.cast_ofNat] at hs
-  have hh : 1 ≤ (2:ℝ)^I.card * (1/2:ℝ)^D := by
-    calc
-      (1:ℝ) = (2:ℝ)^D * (1/2:ℝ)^D := by
-        rw [← mul_pow]
-        norm_num
-      _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) hc) (by positivity)
-  apply le_of_mul_le_mul_left _ (show 0 < (2:ℝ)^I.card by positivity)
-  linarith only [hs,hh]
+  exact K.upper_mean_count hl (ha.count hi hc)
 
 lemma two_scores (x : ℕ → Fin d → ℝ) (I : Finset ℕ) :
     (4/3:ℝ) * K.reserve x I ≤ (K.spectrum x).score I 1 +
@@ -150,22 +182,34 @@ lemma two_scores (x : ℕ → Fin d → ℝ) (I : Finset ℕ) :
     linarith only [(abs_le.mp (hu k)).1]
 
 /-- The initial score bound (4). -/
-theorem start (hl : K.Localized D r) (ha : Avoids x r V)
-    (hi : I ⊆ V) (hc : D ≤ I.card) :
+theorem start_count (hl : K.Localized D r)
+    (h : 2^D * (returning x r I).card ≤ 2^I.card) :
     6 * K.reserve x I / 5 < (K.spectrum x).score I 1 := by
-  linarith only [K.two_scores x I, K.upper_mean hl ha hi hc, K.reserve_min hl x I,
+  linarith only [K.two_scores x I, K.upper_mean_count hl h, K.reserve_min hl x I,
     show 0 < (1/2:ℝ)^D by positivity]
 
-theorem regular (hl : K.Localized D r) (ha : Avoids x r V)
-    (hi : I ⊆ V) (hc : D ≤ I.card) {C : Finset ℕ} (hC : C ⊆ I) {E : ℝ} (he : 30 ≤ E)
+theorem regular_count (hl : K.Localized D r)
+    (h : 2^D * (returning x r I).card ≤ 2^I.card) {C : Finset ℕ} (hC : C ⊆ I) {E : ℝ} (he : 30 ≤ E)
     (low : ∀ k ∈ K.modes, (K.spectrum x).energy C k ≤ E → variation x I k ≤ 1/8) :
     (K.spectrum x).Regular I C D (K.reserve x I) E := by
-  refine ⟨hC,he,?_,?_,(K.start hl ha hi hc).le⟩
+  refine ⟨hC,he,?_,?_,(K.start_count hl h).le⟩
   · linarith only [K.reserve_min hl x I,show 0 < (1/2:ℝ)^D by positivity]
   · apply sum_le_sum_of_subset_of_nonneg _ (fun k hk _ => K.nonneg k (mem_filter.mp hk).1)
     intro k hk
     obtain ⟨hm,hlow⟩ := (K.spectrum x).mem_low.mp hk
     exact mem_filter.mpr ⟨hm,low k hm hlow⟩
+
+/-- The initial score bound (4). -/
+theorem start (hl : K.Localized D r) (ha : Avoids x r V)
+    (hi : I ⊆ V) (hc : D ≤ I.card) :
+    6 * K.reserve x I / 5 < (K.spectrum x).score I 1 := by
+  exact K.start_count hl (ha.count hi hc)
+
+theorem regular (hl : K.Localized D r) (ha : Avoids x r V)
+    (hi : I ⊆ V) (hc : D ≤ I.card) {C : Finset ℕ} (hC : C ⊆ I) {E : ℝ} (he : 30 ≤ E)
+    (low : ∀ k ∈ K.modes, (K.spectrum x).energy C k ≤ E → variation x I k ≤ 1/8) :
+    (K.spectrum x).Regular I C D (K.reserve x I) E := by
+  exact K.regular_count hl (ha.count hi hc) hC he low
 
 end Kernel
 

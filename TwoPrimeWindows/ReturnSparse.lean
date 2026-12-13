@@ -56,12 +56,12 @@ lemma SparseBounds.decay_le (s : SparseBounds d B b v H m R T U ε E) :
   apply le_trans _ (le_mul_of_one_le_left (by positivity) (by norm_num : (1:ℝ) ≤ 2))
   exact le_mul_of_one_le_left (by positivity) (one_le_mul_of_one_le_of_one_le hr hm)
 
-lemma Sparse.adjoin (h : Sparse x B H m R T ε I n a)
+lemma Sparse.adjoin_peak (h : Sparse x B H m R T ε I n a)
     (s : SparseBounds d B b v H m R T U ε E)
-    (hv : I.card ≤ v) (hs : J ⊆ I) (hb : ∀ i, |(k i:ℝ)| ≤ B)
-    (hw : 1/8 < variation x I k) (hc : ∀ l ∈ J, circleDist (dot k (x l)) ≤ ε) :
+    (hs : J ⊆ I) (hb : ∀ i, |(k i:ℝ)| ≤ B)
+    (hw : ∃ l ∈ I, 2*((R:ℝ)*ε) < circleDist (dot k (x l))) (hc : ∀ l ∈ J, circleDist (dot k (x l)) ≤ ε) :
     Sparse x B H m R T ε J (n+1) a := by
-  have h' := h.binary.binary hv h.total.le s.tau s.total hs hb hw hc
+  have h' := h.binary.binary_peak h.total.le s.tau hs hb hw hc
   refine ⟨h',h.scaled.mono hs,Nat.le_succ_of_le h.count,?_,h.rare⟩
   have hl := h.total
   by_contra hn
@@ -70,14 +70,21 @@ lemma Sparse.adjoin (h : Sparse x B H m R T ε I n a)
   rw [he] at hu
   exact s.bcap.not_ge hu
 
-lemma Sparse.adjoin_both (h : Sparse x B H m R T ε I n a)
+lemma Sparse.adjoin (h : Sparse x B H m R T ε I n a)
     (s : SparseBounds d B b v H m R T U ε E)
     (hv : I.card ≤ v) (hs : J ⊆ I) (hb : ∀ i, |(k i:ℝ)| ≤ B)
-    (hw : 1/8 < variation x I k) (hj : j ∈ I) (hl : ε ≤ circleDist (dot k (x j)))
+    (hw : 1/8 < variation x I k) (hc : ∀ l ∈ J, circleDist (dot k (x l)) ≤ ε) :
+    Sparse x B H m R T ε J (n+1) a :=
+  h.adjoin_peak s hs hb (peak_of_variation hv s.tau s.total hw) hc
+
+lemma Sparse.adjoin_both_peak (h : Sparse x B H m R T ε I n a)
+    (s : SparseBounds d B b v H m R T U ε E)
+    (hs : J ⊆ I) (hb : ∀ i, |(k i:ℝ)| ≤ B)
+    (hw : ∃ l ∈ I, 2*((R:ℝ)*ε) < circleDist (dot k (x l))) (hj : j ∈ I) (hl : ε ≤ circleDist (dot k (x j)))
     (hu : (m:ℝ)*circleDist (dot k (x j)) < 1/2)
     (hc : ∀ l ∈ J, circleDist (dot k (x l)) ≤ (1/2:ℝ)^H) :
     Sparse x B H m R T ε J (n+1) (a+1) := by
-  have h' := h.adjoin s hv hs hb hw (fun l hh => (hc l hh).trans s.decay_le)
+  have h' := h.adjoin_peak s hs hb hw (fun l hh => (hc l hh).trans s.decay_le)
   have ha := h.scaled.scaled (h.count.trans_lt h.total) s.digits s.decay hs hb hj hl hu hc
   refine ⟨h'.binary,ha,Nat.succ_le_succ h.count,h'.total,?_⟩
   have hl' := h.rare
@@ -86,6 +93,15 @@ lemma Sparse.adjoin_both (h : Sparse x B H m R T ε I n a)
   have hy := ha.bound
   rw [he] at hy
   exact s.scap.not_ge hy
+
+lemma Sparse.adjoin_both (h : Sparse x B H m R T ε I n a)
+    (s : SparseBounds d B b v H m R T U ε E)
+    (hv : I.card ≤ v) (hs : J ⊆ I) (hb : ∀ i, |(k i:ℝ)| ≤ B)
+    (hw : 1/8 < variation x I k) (hj : j ∈ I) (hl : ε ≤ circleDist (dot k (x j)))
+    (hu : (m:ℝ)*circleDist (dot k (x j)) < 1/2)
+    (hc : ∀ l ∈ J, circleDist (dot k (x l)) ≤ (1/2:ℝ)^H) :
+    Sparse x B H m R T ε J (n+1) (a+1) :=
+  h.adjoin_both_peak s hs hb (peak_of_variation hv s.tau s.total hw) hj hl hu hc
 
 /-- Deleting high phases costs at most the energy times the square
 of the reciprocal distance scale, up to the scalar lower bound. -/
@@ -121,11 +137,11 @@ lemma Orbit.small_run (o : Orbit x b) (hj : j ∈ trim H I)
 
 /-- A moderate phase allows a many-digit packing. First shorten all
 runs, then erase the high phases and shorten the remaining runs. -/
-theorem Sparse.moderate (h : Sparse x B H m R T ε I n a)
+theorem Sparse.moderate_peak (h : Sparse x B H m R T ε I n a)
     (s : SparseBounds d B b v H m R T U ε E) (o : Orbit x b)
-    (p : Models S x B) (hv : I.card ≤ v) (hh : 0 < H)
+    (p : Models S x B) (hh : 0 < H)
     (hk : k ∈ S.modes) (he : S.energy (trim H I) k ≤ E)
-    (hw : 1/8 < variation x I k)
+    (hw : ∃ l ∈ I, 2*((R:ℝ)*ε) < circleDist (dot k (x l)))
     (hj : j ∈ I) (hl : ε ≤ circleDist (dot k (x j)))
     (hu : (m:ℝ)*circleDist (dot k (x j)) < 1/2) :
     ∃ J ⊆ I, J.card < I.card ∧ (ends J).card ≤ (ends I).card + U ∧
@@ -153,16 +169,28 @@ theorem Sparse.moderate (h : Sparse x B H m R T ε I n a)
     rw [two_mul,add_mul]
     have : H*(ends I).card ≤ H*((ends I).card+U) := Nat.mul_le_mul_left H (by omega)
     omega
-  · exact h.adjoin_both s hv (hs.trans hc) (p.box k hk) hw hj hl hu
+  · exact h.adjoin_both_peak s (hs.trans hc) (p.box k hk) hw hj hl hu
       (fun _ hh' => o.small_run hh' (fun _ hA' => (mem_filter.mp hA').2))
+
+theorem Sparse.moderate (h : Sparse x B H m R T ε I n a)
+    (s : SparseBounds d B b v H m R T U ε E) (o : Orbit x b)
+    (p : Models S x B) (hv : I.card ≤ v) (hh : 0 < H)
+    (hk : k ∈ S.modes) (he : S.energy (trim H I) k ≤ E)
+    (hw : 1/8 < variation x I k)
+    (hj : j ∈ I) (hl : ε ≤ circleDist (dot k (x j)))
+    (hu : (m:ℝ)*circleDist (dot k (x j)) < 1/2) :
+    ∃ J ⊆ I, J.card < I.card ∧ (ends J).card ≤ (ends I).card + U ∧
+      (trim H I).card ≤ (trim H J).card + 2*H*((ends I).card+U) + (H+1)*U ∧
+      Sparse x B H m R T ε J (n+1) (a+1) :=
+  h.moderate_peak s o p hh hk he (peak_of_variation hv s.tau s.total hw) hj hl hu
 
 /-- If no moderate phase occurs, retain every small phase. There is
 no split and no need to budget for the discarded ends of short runs. -/
-theorem Sparse.persistent (h : Sparse x B H m R T ε I n a)
+theorem Sparse.persistent_peak (h : Sparse x B H m R T ε I n a)
     (s : SparseBounds d B b v H m R T U ε E) (o : Orbit x b)
-    (p : Models S x B) (hv : I.card ≤ v)
+    (p : Models S x B)
     (hk : k ∈ S.modes) (he : S.energy (trim H I) k ≤ E)
-    (hw : 1/8 < variation x I k)
+    (hw : ∃ l ∈ I, 2*((R:ℝ)*ε) < circleDist (dot k (x l)))
     (hn : ∀ j ∈ I, ε ≤ circleDist (dot k (x j)) →
       1/2 ≤ (m:ℝ)*circleDist (dot k (x j))) :
     ∃ J ⊆ I, J.card < I.card ∧ (ends J).card ≤ (ends I).card ∧
@@ -180,14 +208,11 @@ theorem Sparse.persistent (h : Sparse x B H m R T ε I n a)
     exact hu.trans (mul_le_mul_of_nonneg_left ((o.upper_step k l).trans
       (mul_le_mul_of_nonneg_left (le_of_lt hy) (by positivity))) (by positivity))
   obtain ⟨h₁,h₂⟩ := TwoPrimeWindows.Returns.persistent H hp
-  refine ⟨J,hs,?_,card_le_card h₁,?_,h.adjoin s hv hs (p.box k hk) hw hc⟩
+  refine ⟨J,hs,?_,card_le_card h₁,?_,h.adjoin_peak s hs (p.box k hk) hw hc⟩
   · apply card_lt_card
-    refine ⟨hs,fun hb => hw.not_ge ?_⟩
-    apply (sum_le_sum (fun l hl => hc l (hb hl))).trans
-    rw [sum_const,nsmul_eq_mul]
+    obtain ⟨l,hl,hd⟩ := hw
+    refine ⟨hs,fun hb => hd.not_ge ((hc l (hb hl)).trans ?_)⟩
     have hr : (1:ℝ) ≤ R := by exact_mod_cast s.binary
-    apply le_trans _ s.total
-    apply mul_le_mul (by exact_mod_cast hv) _ s.tau (by positivity)
     linarith only [s.tau,le_mul_of_one_le_left s.tau hr]
   · have ha : ((trim H I \ trim H J).card:ℝ) ≤ (m:ℝ)^2*E := by
       apply p.remove he
@@ -200,6 +225,18 @@ theorem Sparse.persistent (h : Sparse x B H m R T ε I n a)
       exact_mod_cast ha.trans (mul_le_mul_of_nonneg_left s.cheap (sq_nonneg _))
     rw [card_sdiff_of_subset (trim_mono H hs)] at hb
     omega
+
+theorem Sparse.persistent (h : Sparse x B H m R T ε I n a)
+    (s : SparseBounds d B b v H m R T U ε E) (o : Orbit x b)
+    (p : Models S x B) (hv : I.card ≤ v)
+    (hk : k ∈ S.modes) (he : S.energy (trim H I) k ≤ E)
+    (hw : 1/8 < variation x I k)
+    (hn : ∀ j ∈ I, ε ≤ circleDist (dot k (x j)) →
+      1/2 ≤ (m:ℝ)*circleDist (dot k (x j))) :
+    ∃ J ⊆ I, J.card < I.card ∧ (ends J).card ≤ (ends I).card ∧
+      (trim H I).card ≤ (trim H J).card + m^2*U ∧
+      Sparse x B H m R T ε J (n+1) a :=
+  h.persistent_peak s o p hk he (peak_of_variation hv s.tau s.total hw) hn
 
 end
 end TwoPrimeWindows.Returns

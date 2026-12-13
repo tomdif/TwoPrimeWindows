@@ -4,7 +4,7 @@ Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for de
 
 **Current upper bound.** [Recognition with cube-root overhead](TREE.md) improves on the original construction in the paper. The [combined Lean theorem](TwoPrimeWindows/TreeLower.lean) proves recognition on all profiles, an explicit upper bound at every cutoff and a matching lower bound for this schedule. The [module guide](TREE.md#what-lean-proves) lists the intermediate results. It settles the limiting ratio in the [ternary criterion](TERNARY.md). The [independent integer checks](scripts/check_tree.py) cover finite instances.
 
-**Counting returns.** [The uniform proportion theorem](DENSITY.md) extends the finite argument to arbitrarily long inputs. It includes the low-energy capture lemma and a version for independent unequal digit probabilities. These extensions have written proofs.
+**Counting returns.** [The uniform proportion theorem](DENSITY.md) extends the finite argument to arbitrarily long inputs. [Lean checks](TwoPrimeWindows/ReturnDensity.lean) the unconditional count, the stronger bound after conditioning and a mixed radix version. See the [verification guide](DENSITY.md#verification-guide). The extension to unequal probabilities has a written proof.
 
 **A fixed denominator.** [Marked positions](MARKERS.md) gives a two-interval packing, a list of probes for an unrestricted grid, and the effect of adding a single leading zero. See the [Lean proof for one mark](TwoPrimeWindows/MarkedOne.lean), [module guide](MARKERS.md#4-verification) and [integer checks](checks/marked.txt).
 

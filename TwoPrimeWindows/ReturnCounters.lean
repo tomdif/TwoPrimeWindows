@@ -63,7 +63,7 @@ lemma TrimCount.advance (h : TrimCount K x D E I l)
 def SingleCount (x : ℕ → Fin d → ℝ) (δ : ℝ) (V : Finset ℕ)
     (H u L : ℕ) (I : Finset ℕ) (n : ℕ) : Prop :=
   ∃ S W, History (Approx x δ) V H (d*u) L S W n ∧
-    (∀ T ∈ S, trim H I ⊆ T) ∧ Disjoint I W
+    (∀ T ∈ S, trim H I ∩ V ⊆ T) ∧ Disjoint I W
 
 lemma SingleCount.start : SingleCount x δ V H u L I 0 :=
   ⟨∅,∅,.start,by simp,by simp⟩
@@ -71,13 +71,31 @@ lemma SingleCount.start : SingleCount x δ V H u L I 0 :=
 lemma SingleCount.mono (h : SingleCount x δ V H u L I n) (hs : J ⊆ I) :
     SingleCount x δ V H u L J n := by
   obtain ⟨S,W,h,ht,hd⟩ := h
-  exact ⟨S,W,h,fun T hT => (trim_mono H hs).trans (ht _ hT),hd.mono_left hs⟩
+  exact ⟨S,W,h,fun T hT => (inter_subset_inter (trim_mono H hs) subset_rfl).trans (ht _ hT),hd.mono_left hs⟩
 
 lemma SingleCount.limit (h : SingleCount x δ V H u L I n)
     (hu : 1 ≤ ((2^u : ℕ):ℝ)*δ) (hw : V.card+1 ≤ 2^w) :
     n < 2048*(w*(d*u*L)+(2*H+1)*(d*u*L)+1) := by
   obtain ⟨S,W,h,_⟩ := h
   exact torus_history_bound h hu hw
+
+/-- The position chosen may lie outside V. Only the trimmed inputs
+to the history are restricted to the universe of candidates. -/
+theorem SingleCount.advance_of_hits (h : SingleCount x δ V H u L I n)
+    (hh : Hits (band H) I (candidates (Approx x δ) V H (d*u) L {trim H I ∩ V})) :
+    ∃ j ∈ I, SingleCount x δ V H u L (I.erase j) (n+1) := by
+  obtain ⟨S,W,h,ht',hd⟩ := h
+  obtain ⟨j,hj,ha⟩ := h.advance inter_subset_right ht' hd hh
+  refine ⟨j,hj,insert (trim H I ∩ V) S,insert j W,ha,?_,?_⟩
+  · intro T hT
+    apply (inter_subset_inter (trim_mono H (erase_subset j I)) subset_rfl).trans
+    rcases mem_insert.mp hT with rfl|hy
+    · exact subset_rfl
+    exact ht' T hy
+  · rw [disjoint_left]
+    intro l hl hw
+    obtain ⟨hne,hli⟩ := mem_erase.mp hl
+    exact (mem_insert.mp hw).elim hne (fun h => disjoint_left.mp hd hli h)
 
 theorem SingleCount.advance (h : SingleCount x δ V H u L I n)
     (o : Orbit x b) (hs : K.Supported B) (hv : V.card ≤ v)
@@ -86,19 +104,10 @@ theorem SingleCount.advance (h : SingleCount x δ V H u L I n)
     (ht : (K.spectrum x).Level I (K.reserve x I) E t)
     (hq : (K.spectrum x).Level (trim H I) (K.reserve x I) E q) (hh : q < 4*t) :
     ∃ j ∈ I, SingleCount x δ V H u L (I.erase j) (n+1) := by
-  obtain ⟨S,W,h,ht',hd⟩ := h
-  obtain ⟨j,hj,ha⟩ := advance_orbit o (K.models hs x) hv hi p c
-    (K.centered x) hr.pos ht hq hh h ht' hd
-  refine ⟨j,hj,insert (trim H I) S,insert j W,ha,?_,?_⟩
-  · intro T hT
-    apply (trim_mono H (erase_subset j I)).trans
-    rcases mem_insert.mp hT with rfl|hy
-    · exact subset_rfl
-    exact ht' T hy
-  · rw [disjoint_left]
-    intro l hl hw
-    obtain ⟨hne,hli⟩ := mem_erase.mp hl
-    exact (mem_insert.mp hw).elim hne (fun h => disjoint_left.mp hd hli h)
+  apply h.advance_of_hits
+  rw [inter_eq_left.mpr ((trim_sub ..).trans hi)]
+  exact orbit_hits o (K.models hs x) hv hi p c (K.centered x) hr.pos ht hq hh
+
 
 end
 end TwoPrimeWindows.Returns

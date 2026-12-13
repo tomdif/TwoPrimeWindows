@@ -55,7 +55,7 @@ Fix any point in $d$ dimensions and multiply it successively by integers from $2
 $$
                        2^{-C_{b,r}d^2\log^4(2d)} .
 $$
-This lower bound is independent of $v$ and of the starting point. In base three there are examples with proportion $2^{-\Omega(d^2)}$ for every sufficiently large length. The [density proof](DENSITY.md) also covers independent unequal probabilities bounded away from zero and one.
+This lower bound is independent of $v$ and of the starting point. In base three there are examples with proportion $2^{-\Omega(d^2)}$ for every sufficiently large length. [Lean checks](TwoPrimeWindows/ReturnDensity.lean) this count and a stronger conditional result. By fixing at most $O_{b,r}(d^2\log^4(2d))$ digits to zero, one can raise the lower bound to $2^{-(\lceil\log_2(4r)\rceil+6)d}$. The quadratic power is necessary for the number of digits fixed. See [the proof and explicit constants](DENSITY.md#an-explicit-bound-checked-in-lean) and the [extension to independent unequal probabilities](DENSITY.md#6-independent-digits-with-unequal-probabilities).
 
 ## How much does one digit of precision buy?
 
