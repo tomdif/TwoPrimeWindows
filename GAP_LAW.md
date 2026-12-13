@@ -217,6 +217,8 @@ This is one explicit infinite system. Any common rational has eventually periodi
 
 The [independent check](scripts/check_cubic_windows.py) verifies all edges and labels of the repeating pattern and computes the first three blocks again from the actual integer remainders. The [record](checks/cubic_windows.txt) includes successive hits at 511 and 4089 with no intervening success.
 
+[Cubic.lean](TwoPrimeWindows/Cubic.lean) checks the cell formulas and proves the whole failed walk of length $7s$ for every $s\ge7$, including success at the starting and exit cells and the six-digit reset. The centered-change calculation and the limiting exponents use the written argument above.
+
 ## A separate equality for middle-third strips
 
 Take an even $B\ge2$, a fixed $L\ge0$ with $3\cdot2^L>B$, and test the open middle third at $2^hB^j$, $0\le h\le L$. Let success mean at least one visit in the row. For every noninteger $x$,

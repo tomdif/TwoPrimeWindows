@@ -4,6 +4,7 @@ public import TwoPrimeWindows.RowCoding
 public import TwoPrimeWindows.RadixBlock
 public import TwoPrimeWindows.FourReadings
 public import TwoPrimeWindows.StripGaps
+public import TwoPrimeWindows.Cubic
 
 /-!
 # Two-prime windows
@@ -38,3 +39,11 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Gaps.interval_to_integer
 #print axioms Gaps.integer_to_interval
 #print axioms Gaps.excess_iff
+
+#print axioms TwoPrimeWindows.Cubic.cell_update
+#print axioms TwoPrimeWindows.Cubic.cell_label
+#print axioms TwoPrimeWindows.Cubic.no_endpoint
+#print axioms TwoPrimeWindows.Cubic.no_endpoint_step
+#print axioms TwoPrimeWindows.Cubic.entry
+#print axioms TwoPrimeWindows.Cubic.failed_block
+#print axioms TwoPrimeWindows.Cubic.reset

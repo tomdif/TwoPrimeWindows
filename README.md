@@ -59,6 +59,16 @@ For 12 of the 19 sharp squares the largest limiting ratio of successive hit rows
 
 The [gap law](GAP_LAW.md) determines every possible pair of exponents from the graph and gives the Hausdorff and packing dimensions of each level set. The [graph calculations](checks/gap_structure.txt), [independent residue example](scripts/check_cubic_windows.py) and [Lean proof for rigid strips](TwoPrimeWindows/StripGaps.lean) explain what has been checked.
 
+## What changes for algebraic inputs?
+
+If each local component is algebraic and there is no common rational, every sharp square above succeeds at least
+$$
+              \gg \frac{(\log N)^{3/2}}{\sqrt{\log\log N}}
+$$
+times through diagonal row $N$, for all large $N$. The [proof](ALGEBRAIC_RETURNS.md) uses a quantitative Subspace Theorem of Bugeaud and Evertse. It also bounds the number of doubling intervals with few successes in every fixed grid dimension. In two dimensions, deleting $O(N)$ sites from $[0,N]^2$ still leaves an intact successful square for all large $N$.
+
+[The cubic example in Lean](TwoPrimeWindows/Cubic.lean) verifies the grid labels, the unbounded family of failed walks between two successes and the return to the entry cell. The limiting exponents and the algebraic counting theorem have written proofs.
+
 ## Checking the mathematics
 
 Use the Lean version in [lean-toolchain](lean-toolchain) and the pinned Mathlib revision in [lake-manifest.json](lake-manifest.json). From the repository root run
