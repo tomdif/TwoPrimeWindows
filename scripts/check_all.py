@@ -18,6 +18,7 @@ NAMES = (
     "paired",
     "recovery",
     "partial",
+    "phases",
     "returns",
     "marked",
     "completion",

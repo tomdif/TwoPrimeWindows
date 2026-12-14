@@ -1,0 +1,7 @@
+windows 2 families 630 invariant 274
+windows 3 families 7770 invariant 456
+windows 4 families 73815 invariant 152
+width lists 4290 feasible 222 period enumerations 138
+cycle counts vs direct enumeration 880
+period 121330189 counts from 0 through 101
+four-copy reduction on 8 labelled graphs

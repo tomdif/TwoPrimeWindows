@@ -2,6 +2,8 @@
 
 Read [How many tests force an integer?](output/pdf/Two_Prime_Windows.pdf) for definitions, proofs and references. The [main argument](OPTIMAL_SAMPLING.md) can also be read on GitHub. This is a research note. A written proof, a finite calculation and a Lean theorem provide different kinds of evidence.
 
+**Translated windows.** [The cycle criterion and inverse problem](PHASES.md) classify which periodic blocks have constant joint counts under all translations, and which fractions admit a first failure on the full family. Lean proves [the cycle criterion](TwoPrimeWindows/WindowGraph.lean), [the exact inverse theorem](TwoPrimeWindows/WindowInverse.lean) and [the count range](TwoPrimeWindows/WindowCounts.lean). The complexity reduction has a written proof. The [calculator](scripts/phases.py) handles fixed blocks and prescribed fractions.
+
 **Partial recovery.** [The sharp circle inequality and products of savings](PARTIAL.md) show how little information suffices to improve the count. See [ArcConcentration](TwoPrimeWindows/ArcConcentration.lean), [ArcPolygon](TwoPrimeWindows/ArcPolygon.lean), [CostGainBound](TwoPrimeWindows/CostGainBound.lean) and the [optimizer](scripts/partial.py). [CostCofinal](TwoPrimeWindows/CostCofinal.lean) proves divergence on divisible tails or when zero is isolated.
 
 **Recovery without cuts.** [The price of recovering earlier residues](RECOVERY.md) counts disjoint intervals that settle even one of their tested residues. [CostRecovery](TwoPrimeWindows/CostRecovery.lean) requires no reciprocal-sum hypothesis. [CostNoCuts](TwoPrimeWindows/CostNoCuts.lean) attains log-log order in this class with no sufficiently late cuts.

@@ -145,6 +145,14 @@ Write the numbers from $1$ to $s^{2h+1}-1$ in base $s\ge3$. Keep those whose mid
 
 Thus one extra digit of precision can halve the dimension asymptotically. [Proof for arbitrary marked positions](MARKERS.md) · [Lean theorem](TwoPrimeWindows/MarkedOne.lean) · [Integer checks](checks/marked.txt)
 
+## Can every pair look independent?
+
+Yes, even every proper subfamily can. Take four periodic blocks with fractions $1/101$, $1/103$, $1/107$ and $1/109$. All pairs and triples have fixed counts under arbitrary translations. Sliding just one block gives **every fourfold count from 0 to 101**, with mean one.
+
+The [cycle criterion](PHASES.md) decides invariance by pairwise gcds. Two adjacent phase choices per block suffice to detect any variation. If all the reduced denominators have a prime in common, checking pairs suffices. The [inverse theorem](TwoPrimeWindows/WindowInverse.lean) determines exactly which lists of fractions and common periods can hide a dependence from every proper subfamily.
+
+[Proofs and examples](PHASES.md) · [Lean graph criterion](TwoPrimeWindows/WindowGraph.lean) · [Exact count range](TwoPrimeWindows/WindowCounts.lean) · [Calculator](scripts/phases.py) · [Checks](checks/phases.txt)
+
 ## How much information survives?
 
 Test the middle third at $2^h B^j$, for $0\le h\le L$ in every row $j$, with $B\ge2$ even. Eventual avoidance forces a common integer in the base-$B$ system exactly when $3\cdot2^L>B$. When equality holds, **one independent bit per step** survives. In general a nonzero strict interior representative has exactly

@@ -39,6 +39,10 @@ public import TwoPrimeWindows.CostGreedy
 public import TwoPrimeWindows.CostApproximate
 public import TwoPrimeWindows.ArcPolygon
 public import TwoPrimeWindows.CostCofinal
+public import TwoPrimeWindows.WindowGraph
+public import TwoPrimeWindows.WindowMinimal
+public import TwoPrimeWindows.WindowInverse
+public import TwoPrimeWindows.WindowCounts
 
 /-!
 # Two-prime windows
@@ -461,3 +465,67 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Cost.Isolated.cofinal_gains
 #print axioms Cost.cofinal_divergence
 #print axioms Cost.zero_divergence
+
+#print axioms Windows.step
+#print axioms Windows.block_sum
+#print axioms Windows.Sink.rotation
+#print axioms Windows.Sink.average
+#print axioms Windows.Acyclic.product
+#print axioms Windows.Acyclic.flat
+#print axioms Windows.Binary.vanish
+#print axioms Windows.pair_positive
+#print axioms Windows.directed_positive
+#print axioms Windows.Binary.no_pair
+#print axioms Windows.Binary.acyclic
+#print axioms Windows.flat_iff_acyclic
+#print axioms Windows.binary_iff_flat
+#print axioms Windows.Flat.sub
+#print axioms Windows.flat_iff_product
+
+#print axioms Windows.PairwiseFlat.no_pair
+#print axioms Windows.Valid.exponent
+#print axioms Windows.Valid.prime
+#print axioms Windows.Valid.witness
+#print axioms Windows.NoPair.common
+#print axioms Windows.pair_test
+#print axioms Windows.NoPair.period
+#print axioms Windows.PairwiseFlat.period
+#print axioms Windows.extract
+#print axioms Windows.Minimal.outgoing
+#print axioms Windows.Minimal.source
+#print axioms Windows.Minimal.unique
+#print axioms Windows.Minimal.no_pair
+#print axioms Windows.Minimal.bound
+#print axioms Windows.small_test
+
+#print axioms Windows.Tour.minimal
+#print axioms Windows.Minimal.tour
+#print axioms Windows.Tour.assigned
+#print axioms Windows.Tour.pattern
+#print axioms Windows.part_dvd
+#print axioms Windows.part_iff
+#print axioms Windows.HasWidths.denom_eq
+#print axioms Windows.linked_widths
+#print axioms Windows.Tour.valid
+#print axioms Windows.Pattern.edge
+#print axioms Windows.Pattern.follows
+#print axioms Windows.first_iff
+#print axioms Windows.Possible.build
+#print axioms Windows.classify
+#print axioms Windows.minimum
+
+#print axioms Windows.hits_card
+#print axioms Windows.Tour.all
+#print axioms Windows.Linked.same
+#print axioms Windows.Linked.inject
+#print axioms Windows.Linked.upper
+#print axioms Windows.initial
+#print axioms Windows.shifted
+#print axioms Windows.two_remainders
+#print axioms Windows.Linked.interval
+#print axioms Windows.Linked.slide
+#print axioms Windows.Linked.spectrum
+#print axioms Windows.Pattern.linked
+#print axioms Windows.Pattern.not_dvd
+#print axioms Windows.Pattern.slide
+#print axioms Windows.Pattern.spectrum
