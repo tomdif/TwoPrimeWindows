@@ -2,6 +2,8 @@
 
 [Cycle criterion in Lean](TwoPrimeWindows/WindowGraph.lean) · [Inverse theorem](TwoPrimeWindows/WindowInverse.lean) · [Exact counts](TwoPrimeWindows/WindowCounts.lean) · [Calculator](scripts/phases.py)
 
+This chapter treats consecutive blocks. [Arbitrary periodic words](WORDS.md) have a different sharp bound and a test using orders of frequencies.
+
 Four periodically repeating blocks can have the following behavior.
 
 * Every single, pair and triple has exactly the same intersection count after **arbitrary independent shifts**.

@@ -153,6 +153,14 @@ The [cycle criterion](PHASES.md) decides invariance by pairwise gcds. Two adjace
 
 [Proofs and examples](PHASES.md) · [Lean graph criterion](TwoPrimeWindows/WindowGraph.lean) · [Exact count range](TwoPrimeWindows/WindowCounts.lean) · [Calculator](scripts/phases.py) · [Checks](checks/phases.txt)
 
+### What if the patterns have gaps?
+
+[Arbitrary integer words](WORDS.md) admit a test depending only on the number of primes in the common period $N$. If a joint sum changes with the shifts, **some set of at most $2\omega(N)$ words already shows a change**. This is sharp, even for binary words. At every prime power, pairs suffice.
+
+For odd or cube-free $N\ge2$, the exact binary answer is $\max(2,\omega(N)+t)$, where $t$ counts primes whose squares divide $N$. For other periods we are within one. That extra one can matter. At period 7,290 there are five binary words for which all 30 nonempty proper subfamilies are invariant. The joint count takes precisely **41, 43, 45, 47 and 49**. The [count law](WORDS.md#5-the-extra-test-at-an-even-period) gives every probability.
+
+[Lean upper bound](TwoPrimeWindows/WordBound.lean) · [Fixed periods](TwoPrimeWindows/WordBinary.lean) · [Calculator](scripts/words.py) · [Checks](checks/words.txt)
+
 ## How much information survives?
 
 Test the middle third at $2^h B^j$, for $0\le h\le L$ in every row $j$, with $B\ge2$ even. Eventual avoidance forces a common integer in the base-$B$ system exactly when $3\cdot2^L>B$. When equality holds, **one independent bit per step** survives. In general a nonzero strict interior representative has exactly

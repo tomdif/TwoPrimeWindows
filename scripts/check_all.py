@@ -19,6 +19,7 @@ NAMES = (
     "recovery",
     "partial",
     "phases",
+    "words",
     "returns",
     "marked",
     "completion",

@@ -1,0 +1,10 @@
+exact order transitions 2304
+binary triples up to cyclic rotation 10742
+signed triples up to cyclic rotation 26368
+binary quadruples at period six 2380
+packed vs direct autocorrelations 1022
+digit cycles 40 attained counts 132
+period 7290 invariant proper subfamilies 30 fivefold counts 41 43 45 47 49 variance 256/675
+reduced phase choices 145800 probabilities 8/2025 64/2025 209/225 64/2025 8/2025
+period 93750 invariant proper subfamilies 30 fivefold counts 71 73 75 77 79 variance 512/1875
+reduced phase choices 1125000 probabilities 16/9375 256/9375 8831/9375 256/9375 16/9375

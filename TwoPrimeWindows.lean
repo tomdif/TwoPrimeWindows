@@ -43,6 +43,9 @@ public import TwoPrimeWindows.WindowGraph
 public import TwoPrimeWindows.WindowMinimal
 public import TwoPrimeWindows.WindowInverse
 public import TwoPrimeWindows.WindowCounts
+public import TwoPrimeWindows.WordCompress
+public import TwoPrimeWindows.WordBound
+public import TwoPrimeWindows.WordBinary
 
 /-!
 # Two-prime windows
@@ -529,3 +532,49 @@ open LocalTransfer.Dyadic.Profile
 #print axioms Windows.Pattern.not_dvd
 #print axioms Windows.Pattern.slide
 #print axioms Windows.Pattern.spectrum
+
+#print axioms Words.Relation.combine
+#print axioms Words.Relation.scale
+#print axioms Words.Relation.local_global
+#print axioms Words.odd
+#print axioms Words.even
+#print axioms Words.odd_pair
+#print axioms Words.at_two
+#print axioms Words.compress
+
+#print axioms Words.corr_congr
+#print axioms Words.vary
+#print axioms Words.wave_mul
+#print axioms Words.wave_sum
+#print axioms Words.synthesize
+#print axioms Words.isolate
+#print axioms Words.wave_corr
+#print axioms Words.wave_varies
+#print axioms Words.find_modes
+#print axioms Words.use_modes
+#print axioms Words.varies_iff
+#print axioms Words.unit_active
+#print axioms Words.lift_iff
+#print axioms Words.extract_modes
+#print axioms Words.realize_modes
+#print axioms Words.small_of_root
+#print axioms Words.small
+#print axioms Words.test
+#print axioms Words.bound
+
+#print axioms Words.add_units
+#print axioms Words.odd_compress
+#print axioms Words.small_odd
+#print axioms Words.bound_odd
+#print axioms Words.pay
+#print axioms Words.places
+#print axioms Words.labels_card
+#print axioms Words.freq_bounds
+#print axioms Words.uses_label
+#print axioms Words.shared
+#print axioms Words.capacity
+#print axioms Words.First.pair
+#print axioms Words.First.mass
+#print axioms Words.First.omega
+#print axioms Words.few_layers
+#print axioms Words.First.refined
