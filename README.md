@@ -161,6 +161,16 @@ For odd or cube-free $N\ge2$, the exact binary answer is $\max(2,\omega(N)+t)$, 
 
 [Lean upper bound](TwoPrimeWindows/WordBound.lean) · [Fixed periods](TwoPrimeWindows/WordBinary.lean) · [Calculator](scripts/words.py) · [Checks](checks/words.txt)
 
+### What changes with several clocks?
+
+Put 16 slots on a circle, a four-by-four torus or a four-dimensional binary cube. The largest number of patterns that can hide a dependence from every proper subfamily changes from **2 to 4 to 5**.
+
+For $d$ cyclic clocks of orders $p^{e_i}$, let $t$ count those with at least two digits. The [sharp test size](REGISTERS.md) is $d+\max(1,t)$. The upper bound holds for all integer rows. Binary rows attain it with **any** prescribed fractions $k_i/p$ of ones, $1\le k_i<p$. Both directions are proved in Lean.
+
+Testing enough rows and choosing their shifts are different questions. In the binary equality cycle with $t\ge1$, a random translation reveals the dependence with probability exactly $2^{-t}$. When only overlap counts are visible, even adaptive tests can require $2^t$ queries. The [overlap law and search proof](OVERLAP.md) explain why.
+
+[Sharp theorem in Lean](TwoPrimeWindows/RegisterExact.lean) · [Calculator](scripts/registers.py) · [Checks](checks/registers.txt)
+
 ## How much information survives?
 
 Test the middle third at $2^h B^j$, for $0\le h\le L$ in every row $j$, with $B\ge2$ even. Eventual avoidance forces a common integer in the base-$B$ system exactly when $3\cdot2^L>B$. When equality holds, **one independent bit per step** survives. In general a nonzero strict interior representative has exactly

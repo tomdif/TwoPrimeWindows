@@ -21,7 +21,7 @@ variable {K : Type*} [Field K] {ι : Type*} {S T : Finset ι} {n : ℕ}
 
 variable [CharZero K]
 
-private lemma eval_zero (hn : 0 < n) (hz : IsPrimitiveRoot z n) (P : ℤ[X])
+theorem eval_unit_zero (hn : 0 < n) (hz : IsPrimitiveRoot z n) (P : ℤ[X])
     {u : ℕ} (hu : u.Coprime n) (he : aeval (z^u) P = 0) : aeval z P = 0 := by
   have hd := minpoly.isIntegrallyClosed_dvd
     ((hz.pow_of_coprime u hu).isIntegral hn) he
@@ -46,7 +46,7 @@ theorem unit_active (hn : 0 < n) (hz : IsPrimitiveRoot z n) (w : ℕ → ℤ) (k
     rw [show v*((n-1)*k*a) = (n-1)*(k*v)*a by ring]
     simp
   intro h
-  have hv := eval_zero hn hz P hu ((he u).trans h)
+  have hv := eval_unit_zero hn hz P hu ((he u).trans h)
   have hx := he 1
   rw [pow_one,mul_one] at hx
   exact ha (hx.symm.trans hv)

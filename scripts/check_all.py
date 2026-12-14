@@ -20,6 +20,7 @@ NAMES = (
     "partial",
     "phases",
     "words",
+    "registers",
     "returns",
     "marked",
     "completion",

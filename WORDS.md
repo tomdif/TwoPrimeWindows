@@ -2,6 +2,8 @@
 
 [Main bound in Lean](TwoPrimeWindows/WordBound.lean) · [Fixed periods in Lean](TwoPrimeWindows/WordBinary.lean) · [Calculator](scripts/words.py) · [Independent checks](checks/words.txt) · [Consecutive blocks](PHASES.md)
 
+For independent clocks with the same underlying prime, see the [exact threshold for products](REGISTERS.md) and the [overlap law](OVERLAP.md).
+
 Take four patterns of zeroes and ones that repeat every 36 slots. Slide the four independently. It is possible for every single, pair and triple to have the same overlap under every shift, while the fourfold overlap takes **all three values 0, 1 and 2**. Five patterns cannot hide a dependence this way at period 36.
 
 ```sh
